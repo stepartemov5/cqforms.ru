@@ -194,3 +194,19 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .provider-ic svg{width:28px;height:28px}
 @media(max-width:1180px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.checks{grid-template-columns:1fr}}
+
+.provider-btn{--b-bg:var(--surface);height:60px;padding:0 18px 0 10px;border:1px solid var(--line);border-radius:15px;background:transparent;color:var(--text);gap:13px;transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease),transform .18s var(--ease)}
+.provider-btn::before{inset:0;z-index:-2;border:1px solid var(--line);border-radius:inherit;background:var(--surface);transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease)}
+.provider-btn::after{display:none}
+.provider-btn:hover:where(:not(:disabled)){color:var(--text)}
+.provider-btn:hover:where(:not(:disabled))::before{border-color:color-mix(in srgb,#fc3f1d 42%,var(--line-strong));background:var(--surface-2)}
+.provider-btn:active:where(:not(:disabled))::before{transform:scale(.985)}
+.provider-ic{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,#fc3f1d 9%,var(--surface))}
+.provider-ic svg{width:29px;height:29px}
+.provider-lbl{flex:1;margin:0;text-align:left;font-weight:650}
+.provider-arrow{display:grid;place-items:center;width:30px;height:30px;margin-left:auto;border-radius:9px;background:color-mix(in srgb,#fc3f1d 10%,var(--surface));color:#e34a2e;font-size:19px;transition:background-color .2s var(--ease),transform .2s var(--ease)}
+.provider-btn:hover .provider-arrow{background:color-mix(in srgb,#fc3f1d 16%,var(--surface));transform:translateX(2px)}
+.provider-btn.loading .provider-arrow{width:18px;height:18px;margin:0 6px 0 0;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;background:transparent;color:#e34a2e;font-size:0;animation:provider-spin .7s linear infinite}
+.provider-btn.loading:hover .provider-arrow{transform:none}
+.provider-btn:disabled{cursor:wait;opacity:.82}
+@keyframes provider-spin{to{transform:rotate(360deg)}}
