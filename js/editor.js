@@ -124,6 +124,26 @@ window.FormEditor = C => {
   const gap = at => `<div class="gap" data-at="${at}"><button class="gap-btn" type="button" data-ins aria-expanded="false"><i class="bx bx-plus"></i></button><div class="pick" inert><div><div class="type-grid"></div></div></div></div>`;
   const autosize = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
 
+  const cardRects = () => new Map([...pane().querySelectorAll('.qc[data-q]')].map(el => [el.dataset.q, el.getBoundingClientRect()]));
+  const animateCardLayout = before => {
+    if (!before || matchMedia('(prefers-reduced-motion: reduce)').matches || typeof Element.prototype.animate !== 'function') return;
+    pane().querySelectorAll('.qc[data-q]').forEach(el => {
+      const old = before.get(el.dataset.q);
+      if (!old) return;
+      const next = el.getBoundingClientRect();
+      if (!next.width || !next.height) return;
+      const dx = old.left - next.left;
+      const dy = old.top - next.top;
+      const sx = old.width / next.width;
+      const sy = old.height / next.height;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < .01 && Math.abs(sy - 1) < .01) return;
+      el.animate([
+        { transformOrigin: 'top left', transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` },
+        { transformOrigin: 'top left', transform: 'none' }
+      ], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    });
+  };
+
   const outline = () => {
     const all = qs(), plain = all.filter(x => x.type !== 'section');
     const req = plain.filter(x => x.required).length, cond = all.filter(x => x.logic).length;
@@ -326,9 +346,11 @@ window.FormEditor = C => {
 
   const activate = (id, focus) => {
     if (active === id) return;
+    const before = cardRects();
     active = id;
     if (focus) focusNext = `[data-q="${id}"] .qc-title`;
     render();
+    animateCardLayout(before);
   };
 
   const onClick = async e => {
@@ -359,7 +381,12 @@ window.FormEditor = C => {
     const go = t.closest('[data-go]');
     if (go) {
       const id = go.dataset.go;
-      if (active !== id) { active = id; render(); }
+      if (active !== id) {
+        const before = cardRects();
+        active = id;
+        render();
+        animateCardLayout(before);
+      }
       requestAnimationFrame(() => pane().querySelector(`.qc[data-q="${id}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
       return;
     }
