@@ -174,7 +174,8 @@ window.FormShare = C => {
             <pre class="code" id="shHtml">${esc(htmlExample())}</pre>
             <p class="hint">Варианты ответа сопоставляются по тексту. Незнакомое значение сохранится как свой вариант. Скрытое поле _gotcha ловит ботов.</p>
           </div></div>
-        </div>      </article>
+        </div>
+      </article>
     </div>`;
   };
 
