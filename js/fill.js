@@ -7,8 +7,10 @@
   const params = new URLSearchParams(location.search);
   const embed = params.has('embed') || window.self !== window.top;
   if (embed) document.body.classList.add('embed');
-  const seg = location.pathname.replace(/\/+$/, '').split('/').pop();
-  const slug = (params.get('id') || (seg && seg !== 'f' && seg !== 'index.html' ? seg : '') || '').toLowerCase();
+  const pathParts = location.pathname.split('/').filter(Boolean);
+  const fIndex = pathParts.lastIndexOf('f');
+  const pathSlug = fIndex >= 0 ? pathParts[fIndex + 1] || '' : pathParts[pathParts.length - 1] || '';
+  const slug = String(params.get('id') || (pathSlug !== 'index.html' ? pathSlug : '') || '').toLowerCase();
   const started = new Date().toISOString();
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
