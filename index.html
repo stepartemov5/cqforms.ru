@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-boot="auth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Конструктор форм, опросов и тестов для заявок, обратной связи и регистрации на события. Ответы автоматически собираются в понятную сводку.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Liter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/boxicons.min.css?v=20261209-4">
+<link rel="stylesheet" href="css/forms.css?v=20261210-9">
+<link rel="stylesheet" href="css/landing.css?v=20261210-9">
+<link rel="stylesheet" href="css/cq.css?v=20261209-4">
+<script src="js/config.js?v=20261209-4"></script>
+<script src="js/boot.js?v=20261209-4"></script>
+<title>forms</title>
+</head>
+<body class="landing-page">
+<div class="landing-boot" id="landingBoot" aria-hidden="true"><div class="cq-load"><span>загружаются</span><span class="cq-load-words"><span class="cq-load-word">формы</span><span class="cq-load-word">вопросы</span><span class="cq-load-word">ответы</span><span class="cq-load-word">графики</span><span class="cq-load-word">формы</span></span></div></div>
+
+<header class="landing-header" id="top">
+  <div class="landing-wrap header-inner">
+    <a class="brand landing-brand" href="./"><span class="brand-ic" data-logo></span><span>forms</span></a>
+    <div class="header-actions">
+      <button class="icon-btn theme-button" type="button" data-theme-btn><i class="bx bx-sun" data-theme-icon></i></button>
+      <button class="btn solid header-login" type="button" id="topLogin">Войти</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="landing-wrap hero">
+    <h1 data-rise><span>Формы, опросы, тесты.</span><span>Ответы сразу в сводке.</span></h1>
+    <div class="hero-row">
+      <div class="hero-copy" data-rise style="--d:1">
+        <p class="intro-description">Вопросы, ссылка и готовая сводка с графиками. Без таблиц и ручного подсчёта.</p>
+        <div class="intro-auth">
+          <button class="provider-btn" type="button" id="yandex">
+            <span class="provider-ic">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fc3f1d"/><path d="M13.6 18.5h2.1V5.5h-3.1c-3.1 0-4.7 1.6-4.7 3.9 0 1.9.9 3 2.5 4.1l-2.8 5h2.3l3.1-5.4-1.1-.7c-1.3-.9-2-1.6-2-3.1 0-1.3.9-2.2 2.6-2.2h1.1z" fill="#fff"/></svg>
+            </span>
+            <span class="provider-lbl">Войти через Яндекс</span>
+          </button>
+          <p class="note" id="msg" role="status"></p>
+          <p class="terms">Продолжая, вы соглашаетесь с <a href="legal/?doc=privacy" target="_blank" rel="noopener">Политикой конфиденциальности</a> и <a href="legal/?doc=terms" target="_blank" rel="noopener">Условиями использования</a>.</p>
+        </div>
+      </div>
+
+      <div class="demo" id="demo" data-rise style="--d:2">
+        <div class="demo-q">
+          <span class="demo-form"><i class="bx bx-calendar-check"></i>Запись на встречу</span>
+          <h2>Насколько удобно было записаться?</h2>
+          <div class="demo-scale">
+            <button type="button" data-v="1" aria-pressed="false">1</button>
+            <button type="button" data-v="2" aria-pressed="false">2</button>
+            <button type="button" data-v="3" aria-pressed="false">3</button>
+            <button type="button" data-v="4" aria-pressed="false">4</button>
+            <button type="button" data-v="5" aria-pressed="false">5</button>
+          </div>
+          <div class="demo-ends"><span>неудобно</span><span>очень удобно</span></div>
+          <p class="demo-note">Оценка сразу попадает в сводку.</p>
+        </div>
+        <div class="demo-sum">
+          <div class="demo-avg"><b data-avg>4,1</b><span>средняя оценка<br><span data-total>128 ответов</span></span></div>
+          <div class="demo-bars">
+            <div class="demo-bar"><div class="demo-track"><em>4</em><i></i></div><small>1</small></div>
+            <div class="demo-bar"><div class="demo-track"><em>7</em><i></i></div><small>2</small></div>
+            <div class="demo-bar"><div class="demo-track"><em>19</em><i></i></div><small>3</small></div>
+            <div class="demo-bar"><div class="demo-track"><em>46</em><i></i></div><small>4</small></div>
+            <div class="demo-bar"><div class="demo-track"><em>52</em><i></i></div><small>5</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-wrap section" id="how">
+    <div class="section-head">
+      <h2 data-rise>Как это устроено</h2>
+      <p data-rise style="--d:1">Три шага от пустой страницы до готовых ответов.</p>
+    </div>
+    <ol class="steps">
+      <li class="step" data-rise>
+        <span class="step-n">1</span>
+        <h3>Вопросы под задачу</h3>
+        <p>Текст, варианты, шкала, дата, число, файл и ещё несколько типов. Длинную форму удобно разбить на разделы.</p>
+        <div class="frag frag-types">
+          <span><i class="bx bx-text"></i>Короткий текст</span>
+          <span class="on"><i class="bx bx-radio-circle-marked"></i>Один вариант</span>
+          <span><i class="bx bx-slider-alt"></i>Шкала</span>
+          <span><i class="bx bx-paperclip"></i>Файл</span>
+        </div>
+      </li>
+      <li class="step" data-rise style="--d:1">
+        <span class="step-n">2</span>
+        <h3>Простая публикация</h3>
+        <p>Ссылка, QR-код или встраивание прямо на сайт.</p>
+        <div class="frag frag-share">
+          <div class="frag-link"><i class="bx bx-link"></i><span>f/feedback</span><i class="bx bx-copy"></i></div>
+          <div class="frag-ways"><span><i class="bx bx-qr"></i>QR-код</span><span><i class="bx bx-code-alt"></i>Код для сайта</span></div>
+        </div>
+      </li>
+      <li class="step" data-rise style="--d:2">
+        <span class="step-n">3</span>
+        <h3>Ответы в сводке</h3>
+        <p>График по каждому вопросу, отдельные ответы и выгрузка в CSV.</p>
+        <div class="frag frag-sum">
+          <b>Формат встречи</b>
+          <div class="frag-row"><span>Онлайн</span><i style="--w:62%"></i><em>62%</em></div>
+          <div class="frag-row"><span>В офисе</span><i style="--w:38%"></i><em>38%</em></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="landing-wrap section" id="features">
+    <div class="section-head">
+      <h2 data-rise>Всё нужное. Ничего лишнего.</h2>
+      <p data-rise style="--d:1">Вопросы, условия, баллы и графики живут в одном окне, а ответы считаются сами.</p>
+    </div>
+    <ul class="checks">
+      <li class="check" data-rise><span class="check-box"><i class="bx bx-check"></i></span><h3>Логика показа</h3><p>Вопрос или целый раздел появляется только у тех, кому он подходит.</p></li>
+      <li class="check" data-rise style="--d:1"><span class="check-box"><i class="bx bx-check"></i></span><h3>Тесты с баллами</h3><p>Правильные ответы, баллы и результат сразу после отправки.</p></li>
+      <li class="check" data-rise style="--d:2"><span class="check-box"><i class="bx bx-check"></i></span><h3>Файлы в ответах</h3><p>До пяти файлов на вопрос, каждый до 10 МБ.</p></li>
+      <li class="check" data-rise><span class="check-box"><i class="bx bx-check"></i></span><h3>Работа в команде</h3><p>Организации, участники и роли с разным уровнем доступа.</p></li>
+      <li class="check" data-rise style="--d:1"><span class="check-box"><i class="bx bx-check"></i></span><h3>Лимиты приёма</h3><p>Закрытие вручную, по дате или по числу ответов.</p></li>
+      <li class="check" data-rise style="--d:2"><span class="check-box"><i class="bx bx-check"></i></span><h3>Вход через Яндекс</h3><p>Когда важно, чтобы каждый ответил один раз.</p></li>
+    </ul>
+  </section>
+
+  <section class="landing-wrap section" id="use-cases">
+    <div class="section-head">
+      <h2 data-rise>Шаблоны для частых задач</h2>
+      <p data-rise style="--d:1">Готовая основа, которую легко перекроить: добавить вопросы, убрать лишнее, поменять порядок.</p>
+    </div>
+    <div class="tpls" data-rise>
+      <article class="tpl-i"><span class="tpl-ic"><i class="bx bx-message-square-detail"></i></span><h3>Обратная связь</h3><p>Оценки, впечатления и идеи.</p></article>
+      <article class="tpl-i"><span class="tpl-ic"><i class="bx bx-calendar-check"></i></span><h3>Запись на встречу</h3><p>Участники, формат и вопросы заранее.</p></article>
+      <article class="tpl-i"><span class="tpl-ic"><i class="bx bx-briefcase-alt-2"></i></span><h3>Заявки</h3><p>Контакты и описание задачи.</p></article>
+      <article class="tpl-i"><span class="tpl-ic"><i class="bx bx-poll"></i></span><h3>Голосования</h3><p>Варианты и свой ответ.</p></article>
+      <article class="tpl-i"><span class="tpl-ic"><i class="bx bx-bug"></i></span><h3>Сообщения об ошибках</h3><p>Что случилось и как это повторить.</p></article>
+    </div>
+  </section>
+
+  <section class="landing-wrap section faq-layout" id="faq">
+    <div class="faq-intro" data-rise><h2>Частые вопросы</h2><p>Про ответы, файлы, тесты и выгрузку.</p></div>
+    <div class="faq-list" data-rise style="--d:1">
+      <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Нужен ли аккаунт, чтобы ответить?</span><i class="bx bx-chevron-down"></i></button><div class="a"><p>Нет, форма открывается по ссылке. Если важно, чтобы каждый ответил один раз, можно включить вход через Яндекс: тогда в ответах видны имя и почта.</p></div></div>
+      <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Как ограничить приём ответов?</span><i class="bx bx-chevron-down"></i></button><div class="a"><p>Форму можно закрыть вручную, задать дату закрытия или лимит ответов, например по числу мест.</p></div></div>
+      <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Можно ли собирать файлы?</span><i class="bx bx-chevron-down"></i></button><div class="a"><p>Да, до пяти файлов на вопрос, каждый до 10 МБ. Скачать их могут только участники организации, которой принадлежит форма.</p></div></div>
+      <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Как работают тесты?</span><i class="bx bx-chevron-down"></i></button><div class="a"><p>У вопросов есть баллы и правильные ответы. После отправки виден результат и, если включено, разбор ошибок. Проверка идёт на сервере.</p></div></div>
+      <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Как выгрузить ответы?</span><i class="bx bx-chevron-down"></i></button><div class="a"><p>Во вкладке «Ответы» есть выгрузка в CSV, файл открывается в Excel и Google Таблицах.</p></div></div>
+      <div class="qa"><button class="q" type="button" aria-expanded="false"><span>Как встроить форму на сайт?</span><i class="bx bx-chevron-down"></i></button><div class="a"><p>В разделе «Отправка» есть код для вставки. Подойдёт и уже свёрстанная HTML-форма.</p></div></div>
+    </div>
+  </section>
+
+  <section class="landing-wrap">
+    <div class="landing-cta" data-rise>
+      <h2>Первая форма за пару минут.</h2>
+      <button class="btn solid cta-login" type="button" id="ctaLogin"><span>Перейти к forms</span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="landing-footer">
+  <div class="landing-wrap footer-main">
+    <div class="footer-brand-block">
+      <a class="brand landing-brand" href="./"><span class="brand-ic" data-logo></span><span>forms</span></a>
+      <p>Формы, опросы и тесты с понятной сводкой.</p>
+    </div>
+    <div class="footer-col"><h4>Документы</h4><a href="legal/?doc=privacy" target="_blank" rel="noopener">Политика конфиденциальности</a><a href="legal/?doc=terms" target="_blank" rel="noopener">Условия использования</a></div>
+    <div class="footer-col" id="footContacts" hidden><h4>Связь</h4></div>
+  </div>
+  <div class="landing-wrap footer-bottom"><span>© 2026 forms</span><span>Версия 1.8.0</span></div>
+</footer>
+
+<script src="js/vendor/supabase.js"></script>
+<script src="js/ui.js?v=20261210-9"></script>
+<script src="js/landing.js?v=20261210-9"></script>
+<script src="js/auth.js?v=20261209-4"></script>
+</body>
+</html>

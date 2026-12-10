@@ -1,0 +1,17 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://tsnjgxgzytixebuxxbdz.supabase.co wss://tsnjgxgzytixebuxxbdz.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://oauth.yandex.ru https://tsnjgxgzytixebuxxbdz.supabase.co
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/dashboard/*
+  X-Frame-Options: DENY
+
+/live/*
+  X-Frame-Options: DENY
+
+/legal/*
+  X-Frame-Options: DENY
+
+/
+  X-Frame-Options: DENY

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/Liter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/boxicons.min.css?v=20261209-4">
+<link rel="stylesheet" href="../css/forms.css?v=20261210-9">
+<link rel="stylesheet" href="../css/theme.css?v=20261209-4">
+<link rel="stylesheet" href="../css/cq.css?v=20261209-4">
+<script src="../js/config.js?v=20261209-4"></script>
+<script src="../js/boot.js?v=20261209-4"></script>
+<title>Живой экран · forms</title>
+</head>
+<body class="live-page">
+<main class="lvw" id="live">
+  <aside class="lv-side">
+    <a class="brand lv-brand" href="../dashboard/" id="lvBrand"></a>
+    <div class="lv-qr" id="lvQr"></div>
+    <p class="lv-url" id="lvUrl"></p>
+    <div class="lv-count"><b id="lvN">0</b><span id="lvNl">ответов</span></div>
+  </aside>
+  <section class="lv-main">
+    <div class="lv-top">
+      <span class="lv-k" id="lvK"></span>
+      <div class="lv-nav">
+        <button class="icon-btn" id="lvPrev" type="button"><i class="bx bx-chevron-left"></i></button>
+        <button class="icon-btn" id="lvNext" type="button"><i class="bx bx-chevron-right"></i></button>
+        <button class="icon-btn" id="lvFull" type="button"><i class="bx bx-fullscreen"></i></button>
+        <button class="icon-btn" type="button" data-theme-btn><i class="bx bx-sun" data-theme-icon></i></button>
+      </div>
+    </div>
+    <h1 class="lv-q" id="lvQ"></h1>
+    <div class="lv-body" id="lvBody"><div class="fill-boot"><div class="cq-load"><span>загружаются</span><span class="cq-load-words"><span class="cq-load-word">формы</span><span class="cq-load-word">вопросы</span><span class="cq-load-word">ответы</span><span class="cq-load-word">графики</span><span class="cq-load-word">формы</span></span></div></div></div>
+    <div class="lv-dots" id="lvDots"></div>
+  </section>
+</main>
+<script src="../js/vendor/supabase.js"></script>
+<script src="../js/vendor/qrcode.js"></script>
+<script src="../js/ui.js?v=20261210-9"></script>
+<script src="../js/logic.js?v=20261209-4"></script>
+<script src="../js/live.js?v=20261209-4"></script>
+</body>
+</html>

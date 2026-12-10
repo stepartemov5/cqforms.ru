@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/Liter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/boxicons.min.css?v=20261209-4">
+<link rel="stylesheet" href="../css/forms.css?v=20261210-9">
+<link rel="stylesheet" href="../css/workspace.css?v=20261210-9">
+<link rel="stylesheet" href="../css/cq.css?v=20261209-4">
+<script src="../js/config.js?v=20261209-4"></script>
+<script src="../js/boot.js?v=20261209-4"></script>
+<title>forms</title>
+</head>
+<body class="app-page">
+<div class="app-boot" id="boot"><div class="cq-load"><span>загружаются</span><span class="cq-load-words"><span class="cq-load-word">формы</span><span class="cq-load-word">вопросы</span><span class="cq-load-word">ответы</span><span class="cq-load-word">графики</span><span class="cq-load-word">формы</span></span></div></div>
+<div class="app-shell" id="app">
+  <aside class="app-sidebar">
+    <div class="sidebar-top">
+      <a class="brand" href="#/"><span class="brand-ic" data-logo></span><span class="brand-name">forms</span></a>
+      <a class="org-btn" id="swBtn" href="#/team">
+        <span class="org-ava" id="swAva"></span>
+        <span class="org-btn-copy"><b id="swName"></b><small>организация</small></span>
+        <i class="bx bx-chevron-right org-chevron"></i>
+      </a>
+      <nav class="side-nav" id="tabs">
+        <a href="#/" data-r="forms"><i class="bx bx-grid-alt"></i><span>Обзор</span></a>
+        <a href="#/team" data-r="team"><i class="bx bx-group"></i><span>Команда</span></a>
+        <a href="#/profile" data-r="profile"><i class="bx bx-cog"></i><span>Настройки</span></a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-theme">
+        <span class="panel-caption">Тема</span>
+        <div class="theme-seg" id="sideThemeSeg">
+          <button type="button" data-theme-set="light" aria-pressed="false"><i class="bx bx-sun"></i><span>Светлая тема</span></button>
+          <button type="button" data-theme-set="dark" aria-pressed="false"><i class="bx bx-moon"></i><span>Тёмная тема</span></button>
+          <button type="button" data-theme-set="system" aria-pressed="false"><i class="bx bx-desktop"></i><span>Системная тема</span></button>
+        </div>
+      </div>
+      <div class="side-panel" id="sidePanel"><div class="side-panel-in"><div class="side-panel-card">
+        <div class="acct-id"><b id="amName"></b><small id="amMail"></small></div>
+        <a class="panel-link" href="#/profile"><i class="bx bx-cog"></i><span>Настройки</span></a>
+        <button type="button" class="panel-link bad" id="amOut"><i class="bx bx-log-out"></i><span>Выйти</span></button>
+      </div></div></div>
+      <button class="account-button" id="who" type="button" aria-expanded="false"></button>
+      <div class="sidebar-footnote"><span class="sidebar-foot-mark"></span><span>forms</span><span>1.8.0</span></div>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <main class="main" id="ws">
+      <section class="action-panel" id="actionPanel" hidden aria-live="polite"><div class="action-panel-in"><div class="action-panel-card">
+        <div class="action-panel-copy"><h2 id="dlgT"></h2><p class="mut" id="dlgD"></p></div>
+        <label class="field action-panel-field" id="dlgF" hidden><span id="dlgL"></span><input id="dlgIn" autocomplete="off" spellcheck="false"></label>
+        <div class="dlg-act"><button class="btn ghost" id="dlgNo" type="button">Отмена</button><button class="btn solid" id="dlgYes" type="button"></button></div>
+      </div></div></section>
+
+      <section class="view dash-view" data-view="forms" hidden>
+        <header class="page-top">
+          <div class="page-title"><span class="page-ctx" id="formsOrg"></span><h1>Формы</h1></div>
+          <button class="btn solid primary-create" id="newBtn" type="button"><i class="bx bx-plus"></i><span>Создать форму</span></button>
+        </header>
+
+        <div id="invites" class="invites-list"></div>
+
+        <section class="stat-row">
+          <div class="stat"><b id="statForms">0</b><span>Всего форм</span></div>
+          <div class="stat"><b id="statOpen">0</b><span>Принимают ответы</span></div>
+          <div class="stat"><b id="statDraft">0</b><span>Черновики</span></div>
+          <div class="stat"><b id="statResponses">0</b><span>Ответов</span></div>
+        </section>
+
+        <section class="flist">
+          <div class="flist-bar" id="fTool">
+            <div class="seg form-filters" id="fFilter"></div>
+            <label class="search" id="fqBox"><i class="bx bx-search"></i><input id="fq" autocomplete="off" spellcheck="false" placeholder="Найти форму"><span class="search-shortcut">/</span></label>
+          </div>
+          <div class="ftable" id="formList"></div>
+        </section>
+
+        <section class="dash-sec" id="tplSec">
+          <div class="sec-head"><h2>Шаблоны</h2><p>Готовая основа, которую легко перекроить: добавить вопросы, убрать лишнее, поменять порядок.</p></div>
+          <div class="tpl-grid" id="tplGrid"></div>
+        </section>
+      </section>
+
+      <section class="view form-view" data-view="form" hidden>
+        <header class="fhead">
+          <a class="back" href="#/"><i class="bx bx-arrow-back"></i><span>Все формы</span></a>
+          <div class="fhead-row">
+            <div class="fhead-l"><h1 id="fTitle"></h1><div class="fmeta" id="fSub"></div></div>
+            <div class="fhead-r">
+              <span class="save-st" id="saveSt"></span>
+              <a class="btn" id="fOpen" target="_blank" rel="noopener"><i class="bx bx-link-external"></i><span>Открыть</span></a>
+              <button class="btn solid" id="fStatus" type="button"></button>
+            </div>
+          </div>
+          <nav class="form-tabs" id="fTabs">
+            <button type="button" data-t="edit"><i class="bx bx-list-check"></i><span>Вопросы</span></button>
+            <button type="button" data-t="answers"><i class="bx bx-bar-chart-alt-2"></i><span>Ответы</span><b class="cnt" id="fCnt"></b></button>
+            <button type="button" data-t="settings"><i class="bx bx-cog"></i><span>Настройки</span></button>
+            <button type="button" data-t="share"><i class="bx bx-send"></i><span>Отправка</span></button>
+          </nav>
+        </header>
+        <div class="fpane" data-pane="edit" id="paneEdit" hidden></div>
+        <div class="fpane" data-pane="answers" id="paneAnswers" hidden></div>
+        <div class="fpane" data-pane="settings" id="paneSettings" hidden></div>
+        <div class="fpane" data-pane="share" id="paneShare" hidden></div>
+      </section>
+
+      <section class="view team-view" data-view="team" hidden>
+        <header class="page-top">
+          <div class="page-title"><span class="page-ctx">Организации и участники</span><h1>Команда</h1></div>
+          <button class="btn" id="orgNewBtn" type="button"><i class="bx bx-plus"></i><span>Новая организация</span></button>
+        </header>
+        <div id="teamBody" class="team-body"></div>
+      </section>
+
+      <section class="view profile-view" data-view="profile" hidden>
+        <header class="page-top">
+          <div class="page-title"><span class="page-ctx">Аккаунт</span><h1>Настройки</h1></div>
+          <button class="btn" id="out" type="button"><i class="bx bx-log-out"></i><span>Выйти</span></button>
+        </header>
+        <section class="t-sec">
+          <div class="t-head"><h2>Профиль</h2><p>Имя, почту и фото видят участники ваших организаций.</p></div>
+          <div class="t-body">
+            <div class="pf-head">
+              <button type="button" class="ava-btn" id="pfAvaBtn"><span class="pf-ava" id="pfAva"></span><span class="ava-pen"><i class="bx bx-pencil"></i></span></button>
+              <div class="pf-id">
+                <b id="pfShown"></b><small id="pfMail"></small>
+                <div class="ava-acts" id="pfActs" inert><div><span class="row-btns"><label class="btn sm" for="pfFile"><i class="bx bx-image-add"></i><span>Заменить</span></label><button class="btn sm ghost bad" id="pfRm" type="button"><i class="bx bx-trash"></i><span>Удалить</span></button></span><span class="hint">PNG, JPG или WebP до 2 МБ</span></div></div>
+              </div>
+            </div>
+            <div class="fld"><span>Отображаемое имя</span><div class="row-in"><input id="pfName" maxlength="50" autocomplete="name"><button class="btn" id="pfSave" type="button">Сохранить</button></div><p class="note" id="pfMsg" role="status"></p></div>
+            <input type="file" id="pfFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
+          </div>
+        </section>
+        <section class="t-sec">
+          <div class="t-head"><h2>Оформление</h2><p>Тема и акцентный цвет сохраняются в этом браузере.</p></div>
+          <div class="t-body">
+            <div class="fld"><span>Тема</span><div class="theme-pick" id="themeSeg"></div></div>
+            <div class="fld"><span>Акцентный цвет</span><div class="acc-pick" id="accentSeg"></div></div>
+          </div>
+        </section>
+        <section class="t-sec">
+          <div class="t-head"><h2>О приложении</h2></div>
+          <div class="t-body">
+            <dl class="facts">
+              <div><dt>Версия</dt><dd>1.8.0</dd></div>
+              <div><dt>Релиз</dt><dd>4 декабря 2026</dd></div>
+              <div><dt>Документы</dt><dd class="sv-links"><a href="../legal/?doc=privacy" target="_blank" rel="noopener">Политика конфиденциальности</a><a href="../legal/?doc=terms" target="_blank" rel="noopener">Условия использования</a></dd></div>
+              <div id="supRow" hidden><dt>Поддержка</dt><dd class="sv-links"><a id="supMail"></a></dd></div>
+            </dl>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-foot"><div class="app-foot-in"><span>© 2026 forms</span><a href="../legal/?doc=privacy" target="_blank" rel="noopener">Политика конфиденциальности</a><a href="../legal/?doc=terms" target="_blank" rel="noopener">Условия использования</a></div></footer>
+  </div>
+</div>
+
+<div class="sheet" id="orgSheet" inert>
+  <div class="sheet-bar">
+    <button class="icon-btn" id="nsClose" type="button"><i class="bx bx-x"></i></button>
+    <span class="grow"></span>
+    <button class="btn solid" id="nsGo" type="button">Создать организацию</button>
+  </div>
+  <div class="sheet-scroll"><div class="sheet-in">
+    <header class="sheet-head"><h1>Новая организация</h1><p>Команда, отдел или проект. Всё, кроме названия, можно заполнить и позже.</p></header>
+    <section class="t-sec">
+      <div class="t-head"><h2>Основное</h2><p>Название, описание и фото видят все участники.</p></div>
+      <div class="t-body">
+        <div class="ns-id">
+          <button type="button" class="ava-btn" id="nsAvaBtn"><span class="org-ava hero" id="nsAva"></span><span class="ava-pen"><i class="bx bx-pencil"></i></span></button>
+          <div class="fld"><span>Название</span><input id="nsName" class="in" maxlength="60" placeholder="Например, отдел маркетинга" autocomplete="off"></div>
+        </div>
+        <div class="ava-acts" id="nsActs" inert><div><span class="row-btns"><label class="btn sm" for="nsFile"><i class="bx bx-image-add"></i><span>Заменить</span></label><button class="btn sm ghost bad" id="nsRm" type="button"><i class="bx bx-trash"></i><span>Удалить</span></button></span><span class="hint">PNG, JPG или WebP до 2 МБ</span></div></div>
+        <div class="fld" id="nsDescBox"><span>Описание</span><textarea id="nsDesc" class="in" rows="3" maxlength="280" placeholder="Чем занимается команда"></textarea></div>
+        <input type="file" id="nsFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
+      </div>
+    </section>
+    <section class="t-sec">
+      <div class="t-head"><h2>Первые участники</h2><p>Приглашения появятся у людей после входа с этими почтами Яндекса.</p></div>
+      <div class="t-body">
+        <div class="inv-form"><input id="nsMail" type="email" placeholder="login@yandex.ru" autocomplete="off" spellcheck="false"><div class="seg role-seg" id="nsRole"><button type="button" data-v="viewer" aria-pressed="false">Читатель</button><button type="button" data-v="editor" aria-pressed="true">Редактор</button><button type="button" data-v="admin" aria-pressed="false">Админ</button><button type="button" data-v="owner" aria-pressed="false">Владелец</button></div><button class="btn" id="nsAdd" type="button">Добавить</button></div>
+        <ul class="mlist ns-list" id="nsList"></ul>
+      </div>
+    </section>
+  </div></div>
+</div>
+<script src="../js/vendor/supabase.js"></script>
+<script src="../js/vendor/qrcode.js"></script>
+<script src="../js/ui.js?v=20261210-9"></script>
+<script src="../js/logic.js?v=20261209-4"></script>
+<script src="../js/editor.js?v=20261210-9"></script>
+<script src="../js/results.js?v=20261209-4"></script>
+<script src="../js/share.js?v=20261209-4"></script>
+<script src="../js/templates.js?v=20261209-4"></script>
+<script src="../js/app.js?v=20261210-9"></script>
+</body>
+</html>
