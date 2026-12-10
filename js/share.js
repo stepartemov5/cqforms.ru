@@ -20,7 +20,7 @@ window.FormShare = C => {
     const el = $('paneSettings');
     el.innerHTML = `<div class="setp">
       <div class="sgroup"><h2>Приём ответов</h2><div class="slist">
-        <div class="srow"><span class="sl">Статус</span><div class="sv"><div class="seg" id="sStatus">${[['draft', 'Черновик'], ['open', 'Принимает'], ['closed', 'Закрыта']].map(([k, l]) => `<button type="button" data-status="${k}" aria-pressed="${f.status === k}">${l}</button>`).join('')}</div><span class="hint">Черновик видят только участники организации. Закрытую форму можно открыть по ссылке, но ответить нельзя.</span></div></div>
+        <div class="srow"><span class="sl">Статус</span><div class="sv"><div class="seg" id="sStatus">${[['draft', 'Черновик'], ['open', 'Принимает'], ['closed', 'Закрыта']].map(([k, l]) => `<button type="button" data-status="${k}" aria-pressed="${f.status === k}">${l}</button>`).join('')}</div><span class="hint">Черновик доступен только участникам организации. Публичная ссылка начнёт работать после публикации.</span></div></div>
         <div class="srow"><span class="sl">Закрыть автоматически</span><div class="sv"><input type="datetime-local" id="sClose" min="${localDT(new Date().toISOString()).slice(0, 10)}T00:00" value="${localDT(s.close_at)}"><span class="hint">В это время форма перестанет принимать ответы.</span></div></div>
         <div class="srow"><span class="sl">Лимит ответов</span><div class="sv"><div class="row-in narrow"><input type="number" id="sMax" min="1" max="100000" value="${s.max_responses ?? ''}" placeholder="без лимита"></div><span class="hint">Пригодится, когда мест ограниченное число.</span></div></div>
       </div></div>
@@ -149,7 +149,7 @@ window.FormShare = C => {
     const off = f.status !== 'open' || C.statusOf(f) !== 'open';
     const el = $('paneShare');
     el.innerHTML = `<div class="sharep">
-      ${off ? `<div class="card warn-c"><i class="bx bx-info-circle"></i><div><b>${f.status === 'draft' ? 'Форма пока черновик' : 'Форма сейчас не принимает ответы'}</b><p class="mut">По ссылке форма откроется, но ответ не отправится.</p></div>${editor ? `<button class="btn solid acc-btn" type="button" id="shOpen"><i class="bx bx-globe"></i><span>${f.status === 'draft' ? 'Опубликовать' : 'Открыть приём'}</span></button>` : ''}</div>` : ''}
+      ${off ? `<div class="card warn-c"><i class="bx bx-info-circle"></i><div><b>${f.status === 'draft' ? 'Форма пока черновик' : 'Форма сейчас не принимает ответы'}</b><p class="mut">${f.status === 'draft' ? 'Публичная ссылка станет доступна после публикации формы.' : 'Форма откроется по ссылке, но отправить ответ будет нельзя.'}</p></div>${editor ? `<button class="btn solid acc-btn" type="button" id="shOpen"><i class="bx bx-globe"></i><span>${f.status === 'draft' ? 'Опубликовать' : 'Открыть приём'}</span></button>` : ''}</div>` : ''}
       <div class="share-grid">
         <article class="card sh-link"><div class="ib-h"><h3>Ссылка</h3></div>
           <div class="link-box"><code id="shUrl">${esc(link)}</code></div>
