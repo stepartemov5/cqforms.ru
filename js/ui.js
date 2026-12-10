@@ -245,7 +245,17 @@
 
   let tmEl = null, tmFor = null;
   const themeMode = () => { let m = null; try { m = localStorage.getItem('theme'); } catch (e) {} return m || (root.dataset.sys ? 'system' : 'dark'); };
-  const closeTm = () => { if (!tmEl) return; tmEl.remove(); tmEl = null; tmFor?.setAttribute('aria-expanded', 'false'); tmFor?.classList.remove('on'); tmFor = null; };
+  const closeTm = () => {
+    if (!tmEl) return;
+    const panel = tmEl, trigger = tmFor;
+    tmEl = null; tmFor = null;
+    trigger?.setAttribute('aria-expanded', 'false');
+    trigger?.classList.remove('on');
+    panel.classList.add('closing');
+    const remove = () => { if (panel.isConnected) panel.remove(); };
+    panel.addEventListener('transitionend', e => { if (e.target === panel && e.propertyName === 'opacity') remove(); }, { once: true });
+    setTimeout(remove, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220);
+  };
 
   const DP = 'input[type=date], input[type=datetime-local]';
   const enhance = scope => {
