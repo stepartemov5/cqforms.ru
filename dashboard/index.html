@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../fonts/Liter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/boxicons.min.css?v=20261209-4">
-<link rel="stylesheet" href="../css/forms.css?v=20261210-10">
-<link rel="stylesheet" href="../css/workspace.css?v=20261210-10">
+<link rel="stylesheet" href="../css/forms.css?v=20261210-11">
+<link rel="stylesheet" href="../css/workspace.css?v=20261210-11">
 <link rel="stylesheet" href="../css/cq.css?v=20261209-4">
 <script src="../js/config.js?v=20261209-4"></script>
 <script src="../js/boot.js?v=20261209-4"></script>
@@ -104,7 +104,7 @@
         <header class="fhead">
           <a class="back" href="#/"><i class="bx bx-arrow-back"></i><span>Все формы</span></a>
           <div class="fhead-row">
-            <div class="fhead-l"><h1 id="fTitle"></h1><div class="fmeta" id="fSub"></div></div>
+            <div class="fhead-l"><label class="f-title-field"><input id="fTitle" class="f-title-input" type="text" maxlength="200" placeholder="Без названия" autocomplete="off"><i class="bx bx-pencil"></i></label><div class="fmeta" id="fSub"></div></div>
             <div class="fhead-r">
               <span class="save-st" id="saveSt"></span>
               <a class="btn" id="fOpen" target="_blank" rel="noopener"><i class="bx bx-link-external"></i><span>Открыть</span></a>
@@ -146,7 +146,7 @@
                 <div class="ava-acts" id="pfActs" inert><div><span class="row-btns"><label class="btn sm" for="pfFile"><i class="bx bx-image-add"></i><span>Заменить</span></label><button class="btn sm ghost bad" id="pfRm" type="button"><i class="bx bx-trash"></i><span>Удалить</span></button></span><span class="hint">PNG, JPG или WebP до 2 МБ</span></div></div>
               </div>
             </div>
-            <div class="fld"><span>Отображаемое имя</span><div class="row-in"><input id="pfName" maxlength="50" autocomplete="name"><button class="btn" id="pfSave" type="button">Сохранить</button></div><button class="btn ghost bad profile-logout" id="out" type="button"><i class="bx bx-log-out"></i><span>Выйти из аккаунта</span></button><p class="note" id="pfMsg" role="status"></p></div>
+            <div class="fld"><span>Отображаемое имя</span><div class="row-in"><input id="pfName" maxlength="50" autocomplete="name"><div class="profile-actions"><button class="btn" id="pfSave" type="button">Сохранить</button><button class="btn profile-logout" id="out" type="button"><i class="bx bx-log-out"></i><span>Выйти из аккаунта</span></button></div></div><p class="note" id="pfMsg" role="status"></p></div>
             <input type="file" id="pfFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
           </div>
         </section>
@@ -208,10 +208,10 @@
 <script src="../js/vendor/qrcode.js"></script>
 <script src="../js/ui.js?v=20261210-10"></script>
 <script src="../js/logic.js?v=20261209-4"></script>
-<script src="../js/editor.js?v=20261210-10"></script>
+<script src="../js/editor.js?v=20261210-11"></script>
 <script src="../js/results.js?v=20261209-4"></script>
 <script src="../js/share.js?v=20261210-10"></script>
-<script src="../js/templates.js?v=20261209-4"></script>
+<script src="../js/templates.js?v=20261210-11"></script>
 <script src="../js/app.js?v=20261210-10"></script>
 </body>
 </html>
