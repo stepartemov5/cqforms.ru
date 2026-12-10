@@ -458,9 +458,8 @@ html.sheet-on{overflow:hidden}
 .profile-logout{--b-bg:var(--surface);--b-bd:var(--line);--b-fg:var(--muted)}
 .profile-logout:hover:where(:not(:disabled)){--b-bg:var(--surface-2);--b-bd:var(--line-strong);--b-fg:var(--text)}
 .f-title-field{position:relative;display:flex;align-items:center;width:min(100%,760px);min-width:0}
-.f-title-input{width:100%;min-width:0;min-height:48px;margin:-4px 0 -4px -8px;padding:4px 40px 4px 8px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);font:600 clamp(30px,3vw,46px)/1.05 var(--display);letter-spacing:-.04em;outline:none;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
-.f-title-input:hover{border-color:var(--line);background:var(--hover)}
-.f-title-input:focus{border-color:var(--accent);background:var(--surface)}
+.f-title-input{width:100%;min-width:0;min-height:48px;margin:-4px 0 -4px -8px;padding:4px 40px 4px 8px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);font:600 clamp(30px,3vw,46px)/1.05 var(--display);letter-spacing:-.04em;outline:none;transition:color .2s var(--ease)}
+.f-title-input:hover,.f-title-input:focus,.f-title-input:active{border-color:transparent;background:transparent;box-shadow:none}
 .f-title-input::placeholder{color:var(--muted);opacity:.7}
 .f-title-field>.bx{position:absolute;right:12px;color:var(--muted);font-size:17px;opacity:0;pointer-events:none;transition:opacity .18s var(--ease)}
 .f-title-field:hover>.bx,.f-title-input:focus+.bx{opacity:.75}
@@ -477,3 +476,9 @@ html.sheet-on{overflow:hidden}
 #paneEdit .q-quiz,#paneEdit .q-logic{padding-top:14px;border-top:1px solid var(--line)}
 @media(max-width:1099px){#paneEdit .bd-side{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#paneEdit .bd-head{padding:16px}#paneEdit .qc.on{padding:16px}#paneEdit .bd-add{padding:16px}.f-title-input{font-size:28px}.profile-actions{min-width:116px}}
+
+#paneEdit .qc{transform-origin:top left;backface-visibility:hidden}
+#paneEdit .qc:not(.on):focus-visible{border-color:var(--accent);outline-offset:3px}
+#paneEdit .qc.on{gap:13px}
+#paneEdit .qc-title{min-height:30px}
+#paneEdit .qc-desc{min-height:24px}
