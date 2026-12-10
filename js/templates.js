@@ -15,12 +15,12 @@ window.FormTemplates = (uid, opts) => [
       { id: uid('q'), type: 'single', title: 'Формат участия', required: true, options: opts(['Приду лично', 'Подключусь онлайн']) },
       { id: uid('q'), type: 'long', title: 'Есть вопросы заранее?' }
     ] })],
-  ['bug', 'Сообщение об ошибке', 'bx-bug', 'Что случилось, как повторить и скриншот.', () => ({
+  ['bug', 'Сообщение об ошибке', 'bx-bug', 'Описание ошибки и снимок экрана.', () => ({
     title: 'Сообщение об ошибке', description: 'Чем подробнее, тем быстрее получится исправить.',
     questions: [
       { id: uid('q'), type: 'long', title: 'Что случилось?', required: true },
       { id: uid('q'), type: 'select', title: 'Где это произошло', options: opts(['На сайте', 'В мобильной версии', 'В другом месте']) },
-      { id: uid('q'), type: 'long', title: 'Как это повторить?', description: 'Шаги по порядку.' },
+      { id: uid('q'), type: 'long', title: 'Что вы делали перед появлением ошибки?', description: 'Опишите действия, после которых появилась проблема.' },
       { id: uid('q'), type: 'file', title: 'Скриншот' },
       { id: uid('q'), type: 'email', title: 'Почта для ответа' }
     ] })],
