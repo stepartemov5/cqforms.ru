@@ -1,2 +1,1 @@
-/f/:slug /f/index.html 200
-/f/:slug/ /f/index.html 200
+# Public form routes are handled by functions/f/[slug].js
