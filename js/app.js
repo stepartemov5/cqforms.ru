@@ -622,7 +622,8 @@
   const renderFormHead = () => {
     const f = S.form; if (!f) return;
     const st = statusOf(f);
-    $('fTitle').textContent = f.title || 'Без названия';
+    const titleField = $('fTitle');
+    if (document.activeElement !== titleField) titleField.value = f.title || '';
     const qn = f.questions.filter(q => q.type !== 'section').length;
     $('fSub').innerHTML = `<span class="st ${STATUS[st][1]}">${STATUS[st][0]}</span><span>${nf(qn)} ${plural(qn, 'вопрос', 'вопроса', 'вопросов')}</span>${f.settings?.quiz ? '<span class="tagx"><i class="bx bx-trophy"></i>Тест</span>' : ''}`;
     $('fOpen').href = formLink(f);
@@ -649,6 +650,17 @@
       if (status === 'open') toast('Форма открыта для ответов.');
     });
   };
+  $('fTitle').addEventListener('input', e => {
+    if (!S.form) return;
+    S.form.title = e.currentTarget.value;
+    document.title = `${S.form.title || 'Без названия'} · forms`;
+    save();
+  });
+  $('fTitle').addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    e.currentTarget.blur();
+  });
   $('fStatus').onclick = () => C.setStatus(S.form.status === 'open' ? 'closed' : 'open');
 
   let tab = 'edit';
