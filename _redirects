@@ -1,2 +1,1 @@
-/f/:slug/preview /f/?id=:slug&preview=1 200
 /f/:slug /f/?id=:slug 200
