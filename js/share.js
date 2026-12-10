@@ -167,19 +167,14 @@ window.FormShare = C => {
         <p class="mut">Для сайтов, где форма уже свёрстана. Заявки с неё попадут сюда так же, как ответы по ссылке, вместе с файлами.</p>
         <div id="sitePanel" class="own-panel${s.site ? ' open' : ''}"${s.site ? '' : ' inert'}>
           <div class="own-panel-in"><div class="own-panel-content">
-
-          <div class="kv"><span class="lbl">адрес для action</span><div class="link-box"><code id="shAction">${esc(`${cfg.SUPABASE_URL}/functions/v1/submit?f=${f.slug}`)}</code><button class="icon-sm" type="button" data-copy="action"><i class="bx bx-copy"></i></button></div></div>
-          ${editor ? `<div class="own-set">
-            <label class="field"><span>Принимать только с доменов</span><input id="shDomains" value="${esc((s.site_domains || []).join(', '))}" placeholder="example.com, shop.example.com" spellcheck="false"></label>
-            <label class="field"><span>После отправки вести на</span><input id="shRedirect" value="${esc(s.site_redirect || '')}" placeholder="https://example.com/thanks" spellcheck="false"></label>
-          </div><p class="hint">Пусто в первом поле: принимать отовсюду. Пусто во втором: откроется стандартная страница «Спасибо».</p>
+            <div class="kv"><span class="lbl">адрес для action</span><div class="link-box"><code id="shAction">${esc(`${cfg.SUPABASE_URL}/functions/v1/submit?f=${f.slug}`)}</code><button class="icon-sm" type="button" data-copy="action"><i class="bx bx-copy"></i></button></div></div>
+            ${editor ? `<div class="own-set"><label class="field"><span>Принимать только с доменов</span><input id="shDomains" value="${esc((s.site_domains || []).join(', '))}" placeholder="example.com, shop.example.com" spellcheck="false"></label><label class="field"><span>После отправки вести на</span><input id="shRedirect" value="${esc(s.site_redirect || '')}" placeholder="https://example.com/thanks" spellcheck="false"></label></div><p class="hint">Пусто в первом поле: принимать отовсюду. Пусто во втором: откроется стандартная страница «Спасибо».</p>` : ''}
+            <div class="keys"><span class="lbl">поля формы (name)</span>${f.questions.filter(q => q.type !== 'section').map(q => `<div class="key-row"><span class="ell">${esc(q.title || 'Без названия')}</span>${editor ? `<input class="line-in mono" data-key="${q.id}" value="${esc(keyOf(q))}" maxlength="40" spellcheck="false">` : `<code>${esc(keyOf(q))}</code>`}</div>`).join('')}</div>
+            <div class="ib-h"><span class="lbl">пример HTML</span><button class="btn sm" type="button" data-copy="html"><i class="bx bx-copy"></i><span>Скопировать</span></button></div>
+            <pre class="code" id="shHtml">${esc(htmlExample())}</pre>
+            <p class="hint">Варианты ответа сопоставляются по тексту. Незнакомое значение сохранится как свой вариант. Скрытое поле _gotcha ловит ботов.</p>
           </div></div>
-        </div>
-          <div class="keys"><span class="lbl">поля формы (name)</span>${f.questions.filter(q => q.type !== 'section').map(q => `<div class="key-row"><span class="ell">${esc(q.title || 'Без названия')}</span>${editor ? `<input class="line-in mono" data-key="${q.id}" value="${esc(keyOf(q))}" maxlength="40" spellcheck="false">` : `<code>${esc(keyOf(q))}</code>`}</div>`).join('')}</div>
-          <div class="ib-h"><span class="lbl">пример HTML</span><button class="btn sm" type="button" data-copy="html"><i class="bx bx-copy"></i><span>Скопировать</span></button></div>
-          <pre class="code" id="shHtml">${esc(htmlExample())}</pre>
-          <p class="hint">Варианты ответа сопоставляются по тексту. Незнакомое значение сохранится как свой вариант. Скрытое поле _gotcha ловит ботов.</p>` : ''}
-      </article>
+        </div>      </article>
     </div>`;
   };
 
