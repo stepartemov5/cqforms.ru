@@ -743,3 +743,7 @@ input,textarea,select,[contenteditable],.code,.mono,code{-webkit-user-select:tex
 textarea{resize:vertical}
 textarea::-webkit-resizer{width:16px;height:16px;background:radial-gradient(circle at center,var(--muted) 2px,transparent 2.7px);transition:background .18s var(--ease)}
 textarea:hover::-webkit-resizer,textarea:active::-webkit-resizer{background:radial-gradient(circle at center,var(--accent) 2.5px,transparent 3.2px)}
+
+.live-page .lv-nav .icon-btn:disabled{--b-bg:var(--surface);--b-bd:var(--line);color:var(--subtle);opacity:.42;cursor:not-allowed}
+.live-page .lv-nav .icon-btn:disabled:hover{--b-bg:var(--surface);--b-bd:var(--line);color:var(--subtle)}
+.live-page .lv-nav .icon-btn:disabled:active::before{transform:none}
