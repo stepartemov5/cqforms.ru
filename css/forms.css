@@ -701,3 +701,23 @@ input[type=date].fi{color-scheme:inherit;max-width:260px}
 button,label,nav,summary,.btn,.brand,.tagx,.st,.role-tag,.eyebrow,.lbl,.sl,.hint,.sec-h,.sgroup>h2,.fmeta,.save-st,.cnt,.qc-top,.qc-foot,.qc-meta,.qc-n,.qc-type,.ch-y,.ch-x,.tip,.empty-state,.toast,.ed-pal,.ed-props .pp-h,.pp-empty,.fr-head,.fr-d,.fr-st,.fr-ic,.tpl-row,.org-card,.dp-pop,.dp-btn,.tpl,.ib-h,.mt .lbl,.seg,.ptabs,.menu,.cs,.dlg-act,.back,.fill-foot,.fq-n,.req,.pf-ava,.me-dot,.org-ava,.terms,.upd,.empty,.boot,.legal-top,.legal-links{-webkit-user-select:none;user-select:none}
 input,textarea,select,[contenteditable],.code,.mono,code{-webkit-user-select:text;user-select:text}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+.code{font-family:'JetBrains Mono',monospace}
+.tg i{width:40px;height:24px}
+.tg input:checked+i::after{width:20px;height:20px;transform:translateX(16px)}
+.own-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .28s var(--ease),opacity .2s var(--ease)}
+.own-panel.open{grid-template-rows:1fr;opacity:1}
+.own-panel-in{min-height:0;overflow:hidden}
+.own-panel-content{display:grid;gap:14px;min-width:0}
+
+.dp.panel{display:grid;width:100%;max-width:none}
+.dp.panel .dp-btn{width:100%;min-width:0}
+.dp.panel .dp-clear{top:21px}
+.dp.panel .dp-pop{position:relative;top:auto;right:auto;bottom:auto;left:auto;z-index:auto;width:100%;max-height:0;margin-top:0;padding:0 12px;border:0;border-radius:14px;background:var(--surface);overflow:hidden;opacity:0;visibility:hidden;clip-path:none;transform:translateY(-5px);pointer-events:none;transition:max-height .28s var(--ease),margin .28s var(--ease),padding .28s var(--ease),border-color .2s var(--ease),opacity .2s var(--ease),transform .2s var(--ease),visibility .2s}
+.dp.panel.open .dp-pop{max-height:460px;margin-top:8px;padding:12px;border:1px solid var(--line);opacity:1;visibility:visible;transform:none;pointer-events:auto}
+
+.ch>input[type=checkbox]:checked+i{position:relative;display:grid;place-items:center;border:0;background:var(--accent);background-image:none!important}
+.ch>input[type=checkbox]:checked+i::after{content:"";position:absolute;top:50%;left:50%;width:5px;height:9px;border:solid var(--accent-fg);border-width:0 2px 2px 0;transform:translate(-50%,-60%) rotate(45deg)}
+
+.live-page,.live-page *{-webkit-user-select:none;user-select:none}
