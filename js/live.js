@@ -45,7 +45,16 @@
 
   const bump = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
   const optLabel = (q, oid) => q.options?.find(o => o.id === oid)?.label || 'Без текста';
+  const syncNav = () => {
+    const disabled = qs.length <= 1;
+    ['lvPrev', 'lvNext'].forEach(id => {
+      const button = $(id);
+      button.disabled = disabled;
+      button.setAttribute('aria-disabled', String(disabled));
+    });
+  };
   const draw = fresh => {
+    syncNav();
     $('lvN').textContent = nf(rows.length);
     $('lvNl').textContent = plural(rows.length, 'ответ', 'ответа', 'ответов');
     if (fresh) bump($('lvN'));
@@ -102,7 +111,7 @@
   };
 
   const go = i => {
-    if (!qs.length) return;
+    if (qs.length <= 1) return;
     const target = (i + qs.length) % qs.length;
     if (target === navTarget) return;
     navTarget = target;
@@ -135,8 +144,8 @@
       ));
     });
   };
-  $('lvPrev').onclick = () => go(navTarget - 1);
-  $('lvNext').onclick = () => go(navTarget + 1);
+  $('lvPrev').onclick = () => { if (qs.length > 1) go(navTarget - 1); };
+  $('lvNext').onclick = () => { if (qs.length > 1) go(navTarget + 1); };
   $('lvDots').onclick = e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); };
   $('lvFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
   document.addEventListener('fullscreenchange', () => { $('lvFull').firstElementChild.className = 'bx ' + (document.fullscreenElement ? 'bx-exit-fullscreen' : 'bx-fullscreen'); });
