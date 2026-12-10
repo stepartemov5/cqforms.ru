@@ -1,5 +1,5 @@
 .landing-page{background:radial-gradient(960px 440px at 84% -8%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%),var(--bg)}
 #topLogin,.header-login,#ctaLogin,.cta-login,.provider-btn,.btn,.icon-btn{transform:none!important}
 #topLogin:active,.header-login:active,#ctaLogin:active,.cta-login:active,.provider-btn:active,.btn:active,.icon-btn:active{transform:none!important}
-.provider-arrow,.cta-login .bx-right-arrow-alt{display:none!important}
+.cta-login .bx-right-arrow-alt{display:none!important}
 .brand,.intro-facts,.intro-product,.feature-number,.feature-item>.bx,.use-icon,.footer-bottom,.landing-header,.landing-footer h4,.theme-button,.q,.section-intro h2,.faq-intro h2,.landing-cta h2,.intro-copy h1{-webkit-user-select:none;user-select:none}
