@@ -717,7 +717,7 @@ input,textarea,select,[contenteditable],.code,.mono,code{-webkit-user-select:tex
 .dp.panel .dp-btn{width:100%;min-width:0}
 .dp.panel .dp-clear{top:21px}
 .dp.panel .dp-pop{position:relative;top:auto;right:auto;bottom:auto;left:auto;z-index:auto;width:100%;max-height:0;margin-top:0;padding:0 12px;border:0;border-radius:14px;background:var(--surface);overflow:hidden;opacity:0;visibility:hidden;clip-path:none;transform:translateY(-5px);pointer-events:none;transition:max-height .28s var(--ease),margin .28s var(--ease),padding .28s var(--ease),border-color .2s var(--ease),opacity .2s var(--ease),transform .2s var(--ease),visibility 0s linear .28s}
-.dp.panel.open .dp-pop{max-height:460px;margin-top:8px;padding:12px;border:1px solid var(--line);opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.dp.panel.open .dp-pop{max-height:460px;margin-top:8px;padding:12px;border:1px solid var(--line);opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:max-height .28s var(--ease),margin .28s var(--ease),padding .28s var(--ease),border-color .2s var(--ease),opacity .2s var(--ease),transform .2s var(--ease),visibility 0s}
 
 .ch>input[type=checkbox]:checked+i{position:relative;display:grid;place-items:center;border:0;background:var(--accent);background-image:none!important}
 .ch>input[type=checkbox]:checked+i::after{content:"";position:absolute;top:50%;left:50%;width:5px;height:9px;border:solid var(--accent-fg);border-width:0 2px 2px 0;transform:translate(-50%,-60%) rotate(45deg)}
