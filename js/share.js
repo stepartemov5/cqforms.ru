@@ -37,8 +37,8 @@ window.FormShare = C => {
         <div class="srow"><span class="sl">Текст после отправки</span><div class="sv"><label class="field wide"><textarea id="sThanks" maxlength="1000" placeholder="Спасибо! Ответ записан.">${esc(s.thanks || '')}</textarea></label></div></div>
       </div></div>
       <div class="sgroup"><h2>Дополнительные настройки</h2><div class="slist danger-zone">
-        <div class="dz-row"><div class="dz-txt"><h3>Удалить все ответы</h3><p class="mut">Сама форма останется. Ответов сейчас: ${nf(f.response_count)}.</p></div><button class="btn danger" type="button" id="sWipe"${f.response_count ? '' : ' disabled'}>Удалить ответы…</button></div>
-        <div class="dz-row"><div class="dz-txt"><h3>Удалить форму</h3><p class="mut">Вместе с ответами и файлами, без возможности вернуть.</p></div><button class="btn danger" type="button" id="sDel">Удалить…</button></div>
+        <div class="dz-row"><div class="dz-txt"><h3>Удалить все ответы</h3><p class="mut">Сама форма останется. Ответов сейчас: ${nf(f.response_count)}.</p></div><button class="btn danger" type="button" id="sWipe"${f.response_count ? '' : ' disabled'}>Удалить ответы</button></div>
+        <div class="dz-row"><div class="dz-txt"><h3>Удалить форму</h3><p class="mut">Вместе с ответами и файлами, без возможности вернуть.</p></div><button class="btn danger" type="button" id="sDel">Удалить</button></div>
       </div></div>
     </div>`;
   };
@@ -154,7 +154,6 @@ window.FormShare = C => {
         <article class="card sh-link"><div class="ib-h"><h3>Ссылка</h3></div>
           <div class="link-box"><code id="shUrl">${esc(link)}</code></div>
           <div class="row-btns"><button class="btn sm solid acc-btn" type="button" data-copy="link"><i class="bx bx-copy"></i><span>Скопировать</span></button><a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener"><i class="bx bx-link-external"></i><span>Открыть</span></a></div>
-          <p class="hint">Код формы: <b>${esc(f.slug)}</b>. Ссылка остаётся прежней, даже если переименовать форму.</p>
         </article>
         <article class="card sh-qr"><div class="qr" id="shQr">${qrSvg(link)}</div><div class="row-btns"><button class="btn sm" type="button" id="qrPng"><i class="bx bx-download"></i><span>PNG</span></button><button class="btn sm" type="button" id="qrSvg"><i class="bx bx-download"></i><span>SVG</span></button></div></article>
       </div>
@@ -170,7 +169,7 @@ window.FormShare = C => {
             <div class="kv"><span class="lbl">адрес для action</span><div class="link-box"><code id="shAction">${esc(`${cfg.SUPABASE_URL}/functions/v1/submit?f=${f.slug}`)}</code><button class="icon-sm" type="button" data-copy="action"><i class="bx bx-copy"></i></button></div></div>
             ${editor ? `<div class="own-set"><label class="field"><span>Принимать только с доменов</span><input id="shDomains" value="${esc((s.site_domains || []).join(', '))}" placeholder="example.com, shop.example.com" spellcheck="false"></label><label class="field"><span>После отправки вести на</span><input id="shRedirect" value="${esc(s.site_redirect || '')}" placeholder="https://example.com/thanks" spellcheck="false"></label></div><p class="hint">Пусто в первом поле: принимать отовсюду. Пусто во втором: откроется стандартная страница «Спасибо».</p>` : ''}
             <div class="keys"><span class="lbl">поля формы (name)</span>${f.questions.filter(q => q.type !== 'section').map(q => `<div class="key-row"><span class="ell">${esc(q.title || 'Без названия')}</span>${editor ? `<input class="line-in mono" data-key="${q.id}" value="${esc(keyOf(q))}" maxlength="40" spellcheck="false">` : `<code>${esc(keyOf(q))}</code>`}</div>`).join('')}</div>
-            <div class="ib-h"><span class="lbl">пример HTML</span><button class="btn sm" type="button" data-copy="html"><i class="bx bx-copy"></i><span>Скопировать</span></button></div>
+            <div class="ib-h"><span class="lbl">html</span><button class="btn sm" type="button" data-copy="html"><i class="bx bx-copy"></i><span>Скопировать</span></button></div>
             <pre class="code" id="shHtml">${esc(htmlExample())}</pre>
             <p class="hint">Варианты ответа сопоставляются по тексту. Незнакомое значение сохранится как свой вариант. Скрытое поле _gotcha ловит ботов.</p>
           </div></div>
