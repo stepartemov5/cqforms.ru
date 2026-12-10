@@ -739,3 +739,7 @@ input,textarea,select,[contenteditable],.code,.mono,code{-webkit-user-select:tex
 .q-logic-panel .q-logic{margin:0}
 
 @media(max-width:600px){.fill{padding-inline:12px}}
+
+textarea{resize:vertical}
+textarea::-webkit-resizer{width:16px;height:16px;background:radial-gradient(circle at center,var(--muted) 2px,transparent 2.7px);transition:background .18s var(--ease)}
+textarea:hover::-webkit-resizer,textarea:active::-webkit-resizer{background:radial-gradient(circle at center,var(--accent) 2.5px,transparent 3.2px)}
