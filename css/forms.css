@@ -731,3 +731,16 @@ input,textarea,select,[contenteditable],.code,.mono,code{-webkit-user-select:tex
 .qc.qc-enter{animation:qcEnter .32s var(--ease-out) both}
 @keyframes qcEnter{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.qc.qc-enter,.tg input:checked+i::after{animation:none}}
+
+.tg i{width:42px;height:26px;padding:3px}
+.tg i::after{width:20px;height:20px;transform:translateX(0) scale(1);transition:transform .22s var(--ease-out),scale .22s var(--ease-out),background-color .18s var(--ease)}
+.tg input:checked+i::after{transform:translateX(16px) scale(1)}
+.tg:active i::after,.tg:has(input:checked):active i::after{scale:1.14}
+.q-logic-slot{display:grid;gap:0;min-width:0}
+.logic-trigger{width:fit-content;max-width:100%;max-height:36px;overflow:hidden;opacity:1;transition:max-height .26s var(--ease),opacity .2s var(--ease),margin .26s var(--ease)}
+.q-logic-slot.open:not(.closing) .logic-trigger{max-height:0;margin:0;opacity:0;pointer-events:none}
+.q-logic-panel{max-height:0;min-width:0;overflow:hidden;opacity:0;transform:translateY(-5px);transition:max-height .28s var(--ease),opacity .2s var(--ease),transform .26s var(--ease)}
+.q-logic-slot.open:not(.closing) .q-logic-panel{max-height:480px;opacity:1;transform:none}
+.q-logic-slot.closing .logic-trigger{max-height:36px;opacity:1;pointer-events:auto}
+.q-logic-slot.closing .q-logic-panel{max-height:0;opacity:0;transform:translateY(-5px)}
+.q-logic-panel .q-logic{margin:0}
