@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../fonts/Liter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/boxicons.min.css?v=20261209-4">
-<link rel="stylesheet" href="../css/forms.css?v=20261210-9">
-<link rel="stylesheet" href="../css/workspace.css?v=20261210-9">
+<link rel="stylesheet" href="../css/forms.css?v=20261210-10">
+<link rel="stylesheet" href="../css/workspace.css?v=20261210-10">
 <link rel="stylesheet" href="../css/cq.css?v=20261209-4">
 <script src="../js/config.js?v=20261209-4"></script>
 <script src="../js/boot.js?v=20261209-4"></script>
@@ -25,11 +25,19 @@
   <aside class="app-sidebar">
     <div class="sidebar-top">
       <a class="brand" href="#/"><span class="brand-ic" data-logo></span><span class="brand-name">forms</span></a>
-      <a class="org-btn" id="swBtn" href="#/team">
-        <span class="org-ava" id="swAva"></span>
-        <span class="org-btn-copy"><b id="swName"></b><small>организация</small></span>
-        <i class="bx bx-chevron-right org-chevron"></i>
-      </a>
+      <div class="org-switch" id="orgSwitcher">
+        <button class="org-btn" id="swBtn" type="button" aria-expanded="false" aria-controls="orgSwitchPanel">
+          <span class="org-ava" id="swAva"></span>
+          <span class="org-btn-copy"><b id="swName"></b></span>
+          <i class="bx bx-chevron-down org-chevron"></i>
+        </button>
+        <div class="org-switch-panel" id="orgSwitchPanel" inert>
+          <div class="org-switch-panel-in">
+            <div class="org-options" id="orgOptions"></div>
+            <a class="org-switch-settings" id="swSettings" href="#/team"><i class="bx bx-cog"></i><span>Настройки организации</span></a>
+          </div>
+        </div>
+      </div>
       <nav class="side-nav" id="tabs">
         <a href="#/" data-r="forms"><i class="bx bx-grid-alt"></i><span>Обзор</span></a>
         <a href="#/team" data-r="team"><i class="bx bx-group"></i><span>Команда</span></a>
@@ -118,7 +126,7 @@
 
       <section class="view team-view" data-view="team" hidden>
         <header class="page-top">
-          <div class="page-title"><span class="page-ctx">Организации и участники</span><h1>Команда</h1></div>
+          <div class="page-title"><h1>Команда</h1></div>
           <button class="btn" id="orgNewBtn" type="button"><i class="bx bx-plus"></i><span>Новая организация</span></button>
         </header>
         <div id="teamBody" class="team-body"></div>
@@ -126,8 +134,7 @@
 
       <section class="view profile-view" data-view="profile" hidden>
         <header class="page-top">
-          <div class="page-title"><span class="page-ctx">Аккаунт</span><h1>Настройки</h1></div>
-          <button class="btn" id="out" type="button"><i class="bx bx-log-out"></i><span>Выйти</span></button>
+          <div class="page-title"><h1>Настройки</h1></div>
         </header>
         <section class="t-sec">
           <div class="t-head"><h2>Профиль</h2><p>Имя, почту и фото видят участники ваших организаций.</p></div>
@@ -139,7 +146,7 @@
                 <div class="ava-acts" id="pfActs" inert><div><span class="row-btns"><label class="btn sm" for="pfFile"><i class="bx bx-image-add"></i><span>Заменить</span></label><button class="btn sm ghost bad" id="pfRm" type="button"><i class="bx bx-trash"></i><span>Удалить</span></button></span><span class="hint">PNG, JPG или WebP до 2 МБ</span></div></div>
               </div>
             </div>
-            <div class="fld"><span>Отображаемое имя</span><div class="row-in"><input id="pfName" maxlength="50" autocomplete="name"><button class="btn" id="pfSave" type="button">Сохранить</button></div><p class="note" id="pfMsg" role="status"></p></div>
+            <div class="fld"><span>Отображаемое имя</span><div class="row-in"><input id="pfName" maxlength="50" autocomplete="name"><button class="btn" id="pfSave" type="button">Сохранить</button></div><button class="btn ghost bad profile-logout" id="out" type="button"><i class="bx bx-log-out"></i><span>Выйти из аккаунта</span></button><p class="note" id="pfMsg" role="status"></p></div>
             <input type="file" id="pfFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
           </div>
         </section>
@@ -151,7 +158,7 @@
           </div>
         </section>
         <section class="t-sec">
-          <div class="t-head"><h2>О приложении</h2></div>
+          <div class="t-head"><h2>О приложении</h2><p>Версия и релиз</p></div>
           <div class="t-body">
             <dl class="facts">
               <div><dt>Версия</dt><dd>1.8.0</dd></div>
@@ -184,12 +191,12 @@
           <div class="fld"><span>Название</span><input id="nsName" class="in" maxlength="60" placeholder="Например, отдел маркетинга" autocomplete="off"></div>
         </div>
         <div class="ava-acts" id="nsActs" inert><div><span class="row-btns"><label class="btn sm" for="nsFile"><i class="bx bx-image-add"></i><span>Заменить</span></label><button class="btn sm ghost bad" id="nsRm" type="button"><i class="bx bx-trash"></i><span>Удалить</span></button></span><span class="hint">PNG, JPG или WebP до 2 МБ</span></div></div>
-        <div class="fld" id="nsDescBox"><span>Описание</span><textarea id="nsDesc" class="in" rows="3" maxlength="280" placeholder="Чем занимается команда"></textarea></div>
+        <div class="fld" id="nsDescBox"><span>Описание (необязательно)</span><textarea id="nsDesc" class="in" rows="3" maxlength="280" placeholder="Чем занимается команда"></textarea></div>
         <input type="file" id="nsFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
       </div>
     </section>
     <section class="t-sec">
-      <div class="t-head"><h2>Первые участники</h2><p>Приглашения появятся у людей после входа с этими почтами Яндекса.</p></div>
+      <div class="t-head"><h2>Первые участники</h2><p>Приглашения появятся у людей после входа с этими почтами.</p></div>
       <div class="t-body">
         <div class="inv-form"><input id="nsMail" type="email" placeholder="login@yandex.ru" autocomplete="off" spellcheck="false"><div class="seg role-seg" id="nsRole"><button type="button" data-v="viewer" aria-pressed="false">Читатель</button><button type="button" data-v="editor" aria-pressed="true">Редактор</button><button type="button" data-v="admin" aria-pressed="false">Админ</button><button type="button" data-v="owner" aria-pressed="false">Владелец</button></div><button class="btn" id="nsAdd" type="button">Добавить</button></div>
         <ul class="mlist ns-list" id="nsList"></ul>
@@ -199,12 +206,12 @@
 </div>
 <script src="../js/vendor/supabase.js"></script>
 <script src="../js/vendor/qrcode.js"></script>
-<script src="../js/ui.js?v=20261210-9"></script>
+<script src="../js/ui.js?v=20261210-10"></script>
 <script src="../js/logic.js?v=20261209-4"></script>
-<script src="../js/editor.js?v=20261210-9"></script>
+<script src="../js/editor.js?v=20261210-10"></script>
 <script src="../js/results.js?v=20261209-4"></script>
-<script src="../js/share.js?v=20261209-4"></script>
+<script src="../js/share.js?v=20261210-10"></script>
 <script src="../js/templates.js?v=20261209-4"></script>
-<script src="../js/app.js?v=20261210-9"></script>
+<script src="../js/app.js?v=20261210-10"></script>
 </body>
 </html>
