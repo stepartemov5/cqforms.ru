@@ -182,3 +182,15 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .qa[data-open] .a{grid-template-rows:1fr}
 .a>p{min-height:0;padding:0;overflow:hidden;opacity:0;transition:padding .28s var(--ease),opacity .2s var(--ease)}
 .qa[data-open] .a>p{padding-bottom:22px;opacity:1}
+
+.landing-brand .brand-ic{width:34px;height:34px;border:0;border-radius:0;background:transparent}
+.landing-brand .brand-ic svg{width:27px;height:27px}
+.checks{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,56px)}
+.check{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 0;padding:22px 0 24px}
+.check h3{font-size:17px}
+.check p{max-width:48ch}
+.provider-btn{height:54px;border-radius:13px}
+.provider-btn::before{border-radius:inherit}
+.provider-ic svg{width:28px;height:28px}
+@media(max-width:1180px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.checks{grid-template-columns:1fr}}
