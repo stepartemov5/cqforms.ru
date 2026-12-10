@@ -153,8 +153,9 @@
     if (inp.dataset.dp) return;
     inp.dataset.dp = '1';
     const withTime = inp.type === 'datetime-local';
+    const panel = !!inp.closest('.setp');
     const wrap = document.createElement('div');
-    wrap.className = 'dp' + (inp.classList.contains('fi') ? ' full' : '');
+    wrap.className = 'dp' + (inp.classList.contains('fi') ? ' full' : '') + (panel ? ' panel' : '');
     inp.parentNode.insertBefore(wrap, inp);
     wrap.appendChild(inp);
     inp.tabIndex = -1;
@@ -211,7 +212,7 @@
         wrap.querySelector('.dp-mi').value = t ? t[2] : '00';
       }
       draw();
-      float(wrap, btn, pop);
+      if (!panel) float(wrap, btn, pop);
       wrap.classList.add('open');
       btn.setAttribute('aria-expanded', 'true');
       openDp = wrap;
@@ -265,7 +266,7 @@
   addEventListener('scroll', closeTm, { passive: true });
   addEventListener('scroll', e => {
     if (openCs && !openCs.contains(e.target)) anchor(openCs, openCs.querySelector('.cs-btn'), openCs.querySelector('.cs-menu'));
-    if (openDp && !openDp.contains(e.target)) anchor(openDp, openDp.querySelector('.dp-btn'), openDp.querySelector('.dp-pop'));
+    if (openDp && !openDp.classList.contains('panel') && !openDp.contains(e.target)) anchor(openDp, openDp.querySelector('.dp-btn'), openDp.querySelector('.dp-pop'));
   }, { capture: true, passive: true });
   document.addEventListener('click', e => { if (tmEl && !e.target.closest('.tm') && !e.target.closest('[data-theme-btn]')) closeTm(); }, true);
 
