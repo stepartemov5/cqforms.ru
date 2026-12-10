@@ -36,7 +36,7 @@ window.FormShare = C => {
         <div class="srow"><span class="sl">Цвет формы</span><div class="sv"><div class="acc-pick" id="sAccent">${C.ACCENTS.map(([k, l, c]) => `<button type="button" data-acc="${k}" aria-pressed="${(s.accent || 'mono') === k}"><i style="--c:${c[document.documentElement.dataset.theme === 'dark' ? 0 : 1]}"></i>${l}</button>`).join('')}</div></div></div>
         <div class="srow"><span class="sl">Текст после отправки</span><div class="sv"><label class="field wide"><textarea id="sThanks" maxlength="1000" placeholder="Спасибо! Ответ записан.">${esc(s.thanks || '')}</textarea></label></div></div>
       </div></div>
-      <div class="sgroup"><h2>Опасная зона</h2><div class="slist danger-zone">
+      <div class="sgroup"><h2>Дополнительные настройки</h2><div class="slist danger-zone">
         <div class="dz-row"><div class="dz-txt"><h3>Удалить все ответы</h3><p class="mut">Сама форма останется. Ответов сейчас: ${nf(f.response_count)}.</p></div><button class="btn danger" type="button" id="sWipe"${f.response_count ? '' : ' disabled'}>Удалить ответы…</button></div>
         <div class="dz-row"><div class="dz-txt"><h3>Удалить форму</h3><p class="mut">Вместе с ответами и файлами, без возможности вернуть.</p></div><button class="btn danger" type="button" id="sDel">Удалить…</button></div>
       </div></div>
@@ -165,12 +165,16 @@ window.FormShare = C => {
         <pre class="code" id="shEmbed">${esc(`<iframe src="${link}?embed=1" width="100%" height="760" style="border:0;max-width:760px" loading="lazy"></iframe>`)}</pre></article>
       <article class="card own"><div class="ib-h"><h3><i class="bx bx-code-block"></i> Своя форма на сайте</h3>${editor ? tg('site', s.site, s.site ? 'Включено' : 'Выключено') : ''}</div>
         <p class="mut">Для сайтов, где форма уже свёрстана. Заявки с неё попадут сюда так же, как ответы по ссылке, вместе с файлами.</p>
-        ${s.site ? `
+        <div id="sitePanel" class="own-panel${s.site ? ' open' : ''}"${s.site ? '' : ' inert'}>
+          <div class="own-panel-in"><div class="own-panel-content">
+
           <div class="kv"><span class="lbl">адрес для action</span><div class="link-box"><code id="shAction">${esc(`${cfg.SUPABASE_URL}/functions/v1/submit?f=${f.slug}`)}</code><button class="icon-sm" type="button" data-copy="action"><i class="bx bx-copy"></i></button></div></div>
           ${editor ? `<div class="own-set">
             <label class="field"><span>Принимать только с доменов</span><input id="shDomains" value="${esc((s.site_domains || []).join(', '))}" placeholder="example.com, shop.example.com" spellcheck="false"></label>
             <label class="field"><span>После отправки вести на</span><input id="shRedirect" value="${esc(s.site_redirect || '')}" placeholder="https://example.com/thanks" spellcheck="false"></label>
-          </div><p class="hint">Пусто в первом поле: принимать отовсюду. Пусто во втором: откроется стандартная страница «Спасибо».</p>` : ''}
+          </div><p class="hint">Пусто в первом поле: принимать отовсюду. Пусто во втором: откроется стандартная страница «Спасибо».</p>
+          </div></div>
+        </div>
           <div class="keys"><span class="lbl">поля формы (name)</span>${f.questions.filter(q => q.type !== 'section').map(q => `<div class="key-row"><span class="ell">${esc(q.title || 'Без названия')}</span>${editor ? `<input class="line-in mono" data-key="${q.id}" value="${esc(keyOf(q))}" maxlength="40" spellcheck="false">` : `<code>${esc(keyOf(q))}</code>`}</div>`).join('')}</div>
           <div class="ib-h"><span class="lbl">пример HTML</span><button class="btn sm" type="button" data-copy="html"><i class="bx bx-copy"></i><span>Скопировать</span></button></div>
           <pre class="code" id="shHtml">${esc(htmlExample())}</pre>
@@ -212,7 +216,15 @@ window.FormShare = C => {
     });
     el.addEventListener('change', e => {
       const t = e.target;
-      if (t.dataset.s === 'site') { if (t.checked) st().site = true; else delete st().site; C.save(); return render(); }
+      if (t.dataset.s === 'site') {
+        if (t.checked) st().site = true; else delete st().site;
+        const panel = $('sitePanel');
+        const label = t.closest('.tg')?.querySelector('span');
+        if (label) label.textContent = t.checked ? 'Включено' : 'Выключено';
+        panel.inert = !t.checked;
+        requestAnimationFrame(() => panel.classList.toggle('open', t.checked));
+        return C.save();
+      }
       if (t.id === 'shDomains') {
         const list = t.value.split(/[\s,;]+/).map(x => x.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '')).filter(x => /^(\*\.)?[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(x)).slice(0, 20);
         if (list.length) st().site_domains = list; else delete st().site_domains;
