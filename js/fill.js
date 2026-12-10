@@ -49,12 +49,13 @@
   const { data: { session } } = await sb.auth.getSession();
   const { data: form, error } = await sb.rpc('get_form', { p_slug: slug });
   if (error || !form) return card(...ERR.not_found);
+  const previewMode = params.has('preview') || form.reason === 'draft';
   const s = form.settings || {};
   root.dataset.accent = s.accent || 'mono'; root.dataset.lockAccent = '1';
   document.title = `${form.title || 'Форма'} · forms`;
   const qs = form.questions || [];
 
-  if (form.reason === 'closed' || form.reason === 'full') return card(...ERR[form.reason]);
+  if (!previewMode && (form.reason === 'closed' || form.reason === 'full')) return card(...ERR[form.reason]);
   const doneKey = 'forms:done:' + form.slug;
   const loginBtn = '<button class="btn solid ya" type="button" id="yaGo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fc3f1d"/><path d="M13.6 18.5h2.1V5.5h-3.1c-3.1 0-4.7 1.6-4.7 3.9 0 1.9.9 3 2.5 4.1l-2.8 5h2.3l3.1-5.4-1.1-.7c-1.3-.9-2-1.6-2-3.1 0-1.3.9-2.2 2.6-2.2h1.1z" fill="#fff"/></svg><span>Войти</span></button>';
   const wireLogin = () => {
@@ -70,8 +71,8 @@
     card('bx-user', form.title || 'Форма', 'Чтобы ответить, нужно войти. Один ответ от человека, автор формы видит имя и почту.', `<div class="fill-login">${loginBtn}</div>`);
     return wireLogin();
   }
-  if (s.login && form.answered) return card('bx-check-circle', 'Ответ уже отправлен', 'Форма принимает один ответ на аккаунт.');
-  if (s.once && !s.login && store.get(doneKey) && form.reason !== 'draft') return card('bx-check-circle', 'Ответ уже отправлен', 'С этого устройства форма уже заполнена.');
+  if (s.login && form.answered && !previewMode) return card('bx-check-circle', 'Ответ уже отправлен', 'Форма принимает один ответ на аккаунт.');
+  if (s.once && !s.login && store.get(doneKey) && !previewMode) return card('bx-check-circle', 'Ответ уже отправлен', 'С этого устройства форма уже заполнена.');
 
   const A = {};
   const files = {};
@@ -112,12 +113,12 @@
   };
 
   const required = qs.some(q => q.required);
-  box.innerHTML = `${form.reason === 'draft' ? '<div class="card fill-note"><i class="bx bx-show"></i><span>Предпросмотр: форма ещё черновик, ответ не отправится.</span></div>' : ''}
+  box.innerHTML = `${previewMode ? '<div class="card fill-note"><i class="bx bx-show"></i><span>Предпросмотр формы. Ответы не отправляются.</span></div>' : ''}
     <section class="card fill-head"><h1>${esc(form.title || 'Без названия')}</h1>${form.description ? `<p class="fq-d">${esc(form.description)}</p>` : ''}${required ? '<p class="hint"><span class="req">*</span> обязательные вопросы</p>' : ''}</section>
     <form class="fill-form" id="ff" novalidate>
       ${qs.map(qCard).join('')}
       <input class="hp" name="website" id="hp" tabindex="-1" autocomplete="off">
-      <div class="fill-send"><button class="btn solid acc-btn" type="submit" id="send"${form.reason === 'draft' ? ' disabled' : ''}><span>Отправить</span></button><button class="btn ghost" type="button" id="clear">Очистить</button></div>
+      <div class="fill-send"><button class="btn solid acc-btn" type="submit" id="send"${previewMode ? ' disabled' : ''}><span>Отправить</span></button><button class="btn ghost" type="button" id="clear">Очистить</button></div>
     </form>`;
 
   const cardOf = id => box.querySelector(`[data-q="${id}"]`);
@@ -226,7 +227,7 @@
   };
   const addFiles = async (q, list, inputEl) => {
     if (inputEl) inputEl.value = '';
-    if (form.reason === 'draft') return toast('В предпросмотре файлы не загружаются.', 'bad');
+    if (previewMode) return toast('В предпросмотре файлы недоступны.', 'bad');
     const cur = files[q.id] = files[q.id] || [];
     for (const f of list) {
       if (cur.length >= 5) { toast('Не больше пяти файлов.', 'bad'); break; }
@@ -288,7 +289,7 @@
 
   ff.addEventListener('submit', async e => {
     e.preventDefault();
-    if (form.reason === 'draft') return;
+    if (previewMode) return;
     const vis = apply();
     const bad = validate(vis);
     if (bad) { cardOf(bad).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
