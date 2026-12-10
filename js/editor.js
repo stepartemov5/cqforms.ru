@@ -4,6 +4,8 @@ window.FormEditor = C => {
   let active = null;
   let focusNext = null;
   let entering = null;
+  const logicOpening = new Set();
+  const logicClosing = new Set();
   const outMQ = matchMedia('(min-width: 1100px)');
 
   const QUIZ_TYPES = ['single', 'multi', 'select', 'text', 'number', 'scale'];
@@ -70,25 +72,34 @@ window.FormEditor = C => {
     const i = idx(q.id);
     const before = qs().slice(0, i).filter(x => x.type !== 'section' && x.type !== 'file');
     const l = q.logic;
-    if (!l?.q) return before.length ? `<div class="q-logic"><button class="lnk" type="button" data-act="logic-on"><i class="bx bx-git-branch"></i>${q.type === 'section' ? 'Показывать раздел по условию' : 'Показывать по условию'}</button></div>` : '';
-    const ref = find(l.q);
-    const refIdx = idx(l.q);
-    const bad = !ref || refIdx > i;
-    const ops = L.opsFor(ref?.type);
-    const op = ops.some(o => o[0] === l.op) ? l.op : ops[0][0];
-    const needV = !['answered', 'empty'].includes(op);
-    let valCtl = '';
-    if (needV) {
-      if (ref && L.CHOICE.includes(ref.type)) valCtl = `<select class="sel" data-f="logic.v">${(ref.options || []).map(o => `<option value="${o.id}"${o.id === l.v ? ' selected' : ''}>${esc(o.label || 'Без текста')}</option>`).join('')}</select>`;
-      else valCtl = `<input class="line-in" data-f="logic.v" value="${esc(l.v ?? '')}" placeholder="Значение" maxlength="200"${ref?.type === 'date' ? ' type="date"' : ''}>`;
+    if (!l?.q && !before.length) return '';
+    let panel = '';
+    if (l?.q) {
+      const ref = find(l.q);
+      const refIdx = idx(l.q);
+      const bad = !ref || refIdx > i;
+      const ops = L.opsFor(ref?.type);
+      const op = ops.some(o => o[0] === l.op) ? l.op : ops[0][0];
+      const needV = !['answered', 'empty'].includes(op);
+      let valCtl = '';
+      if (needV) {
+        if (ref && L.CHOICE.includes(ref.type)) valCtl = `<select class="sel" data-f="logic.v">${(ref.options || []).map(o => `<option value="${o.id}"${o.id === l.v ? ' selected' : ''}>${esc(o.label || 'Без текста')}</option>`).join('')}</select>`;
+        else valCtl = `<input class="line-in" data-f="logic.v" value="${esc(l.v ?? '')}" placeholder="Значение" maxlength="200"${ref?.type === 'date' ? ' type="date"' : ''}>`;
+      }
+      panel = `<div class="q-logic on"><div class="q-row"><i class="bx bx-git-branch"></i><span>${q.type === 'section' ? 'Показывать раздел, если' : 'Показывать, если'}</span>
+        <select class="sel" data-f="logic.q">${before.map(x => `<option value="${x.id}"${x.id === l.q ? ' selected' : ''}>${numOf(x.id)}. ${esc((x.title || 'Без названия').slice(0, 60))}</option>`).join('')}${bad ? '<option selected value="">Вопрос не найден</option>' : ''}</select>
+        <select class="sel" data-f="logic.op">${ops.map(([k, t]) => `<option value="${k}"${k === op ? ' selected' : ''}>${cap(t)}</option>`).join('')}</select>
+        ${valCtl}
+        <button class="icon-sm" type="button" data-act="logic-off"><i class="bx bx-x"></i></button></div>
+        ${bad ? '<p class="hint bad">Условие ссылается на вопрос ниже или удалённый вопрос, поэтому не сработает.</p>' : ''}
+        ${q.type === 'section' ? '<p class="hint">Условие действует на все вопросы раздела, до следующего раздела.</p>' : ''}</div>`;
     }
-    return `<div class="q-logic on"><div class="q-row"><i class="bx bx-git-branch"></i><span>${q.type === 'section' ? 'Показывать раздел, если' : 'Показывать, если'}</span>
-      <select class="sel" data-f="logic.q">${before.map(x => `<option value="${x.id}"${x.id === l.q ? ' selected' : ''}>${numOf(x.id)}. ${esc((x.title || 'Без названия').slice(0, 60))}</option>`).join('')}${bad ? '<option selected value="">Вопрос не найден</option>' : ''}</select>
-      <select class="sel" data-f="logic.op">${ops.map(([k, t]) => `<option value="${k}"${k === op ? ' selected' : ''}>${cap(t)}</option>`).join('')}</select>
-      ${valCtl}
-      <button class="icon-sm" type="button" data-act="logic-off"><i class="bx bx-x"></i></button></div>
-      ${bad ? '<p class="hint bad">Условие ссылается на вопрос ниже или удалённый вопрос, поэтому не сработает.</p>' : ''}
-      ${q.type === 'section' ? '<p class="hint">Условие действует на все вопросы раздела, до следующего раздела.</p>' : ''}</div>`;
+    const state = l?.q && !logicOpening.has(q.id) ? ' open' : '';
+    const closing = logicClosing.has(q.id) ? ' closing' : '';
+    return `<div class="q-logic-slot${state}${closing}" data-logic="${q.id}">
+      <button class="lnk logic-trigger" type="button" data-act="logic-on"><i class="bx bx-git-branch"></i>${q.type === 'section' ? 'Показывать раздел по условию' : 'Показывать по условию'}</button>
+      <div class="q-logic-panel">${panel}</div>
+    </div>`;
   };
 
   const card = q => {
@@ -173,6 +184,11 @@ window.FormEditor = C => {
       ${qs().length ? `<div class="qlist" id="qList">${list}</div>` : '<div class="empty-q"><b>Вопросов пока нет</b><span>Первый вопрос добавляется ниже.</span></div>'}
       <section class="bd-add"><div class="bd-add-h"><b>Добавить вопрос</b><span>Новый вопрос появится в конце формы.</span></div><div class="type-grid">${chips(qs().length, true)}</div></section>
     </div></div>`;
+    for (const id of [...logicOpening]) {
+      const slot = el.querySelector(`.q-logic-slot[data-logic="${id}"]`);
+      logicOpening.delete(id);
+      if (slot) requestAnimationFrame(() => { if (slot.isConnected) slot.classList.add('open'); });
+    }
     if (entering) {
       const added = el.querySelector(`.qc[data-q="${entering}"]`);
       entering = null;
@@ -415,12 +431,39 @@ window.FormEditor = C => {
       return changed(true);
     }
     if (act === 'logic-on') {
+      if (logicClosing.has(q.id)) return;
       const before = qs().slice(0, i).filter(x => x.type !== 'section' && x.type !== 'file');
       const ref = before[before.length - 1];
+      if (!ref) return;
       q.logic = { q: ref.id, op: L.opsFor(ref.type)[0][0], v: L.CHOICE.includes(ref.type) ? ref.options?.[0]?.id || '' : '' };
+      logicOpening.add(q.id);
       return changed(true);
     }
-    if (act === 'logic-off') { delete q.logic; return changed(true); }
+    if (act === 'logic-off') {
+      if (logicClosing.has(q.id)) return;
+      const slot = cardEl.querySelector('.q-logic-slot');
+      if (!slot) { delete q.logic; return changed(true); }
+      const formId = S.form?.id;
+      logicClosing.add(q.id);
+      slot.classList.add('closing');
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        logicClosing.delete(q.id);
+        if (S.form?.id !== formId) return;
+        const current = find(q.id);
+        if (!current) return;
+        delete current.logic;
+        changed(true);
+      };
+      const panel = slot.querySelector('.q-logic-panel');
+      panel?.addEventListener('transitionend', e => {
+        if (e.propertyName === 'max-height') finish();
+      }, { once: true });
+      setTimeout(finish, matchMedia('(prefers-reduced-motion: reduce)').matches ? 40 : 340);
+      return;
+    }
     if (act === 'up' && i > 0) { [qs()[i - 1], qs()[i]] = [qs()[i], qs()[i - 1]]; return changed(true); }
     if (act === 'down' && i < qs().length - 1) { [qs()[i + 1], qs()[i]] = [qs()[i], qs()[i + 1]]; return changed(true); }
     if (act === 'dup') {
