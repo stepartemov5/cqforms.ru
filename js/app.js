@@ -255,7 +255,7 @@
     if (id && S.form?.id !== id) return;
     const el = $('saveSt');
     el.dataset.st = st;
-    el.textContent = st === 'saving' ? 'Сохранение…' : st === 'saved' ? 'Сохранено' : st === 'error' ? 'Не сохранилось' : '';
+    el.textContent = st === 'saving' ? 'Сохранение' : st === 'saved' ? 'Сохранено' : st === 'error' ? 'Не сохранилось' : '';
   };
   const scheduleSave = (id, delay) => {
     clearTimeout(saveTimers.get(id));
@@ -628,6 +628,8 @@
     $('fSub').innerHTML = `<span class="st ${STATUS[st][1]}">${STATUS[st][0]}</span><span>${nf(qn)} ${plural(qn, 'вопрос', 'вопроса', 'вопросов')}</span>${f.settings?.quiz ? '<span class="tagx"><i class="bx bx-trophy"></i>Тест</span>' : ''}`;
     $('fOpen').href = formLink(f);
     $('fOpen').hidden = !f.slug;
+    $('fPreview').href = formLink(f) + '/preview';
+    $('fPreview').hidden = !f.slug;
     $('fCnt').textContent = f.response_count ? nf(f.response_count) : '';
     const sb2 = $('fStatus');
     sb2.hidden = !can('editor');
@@ -838,7 +840,7 @@
         <div class="t-head"><h2>Дополнительные настройки</h2></div>
         <div class="t-body"><div class="dz-list">
           <div class="dz-row"><div class="dz-txt"><h3>Выйти из организации</h3><p>${mine === 'owner' && owners <= 1 ? 'Других владельцев нет. Сначала нужен ещё один владелец, либо организацию можно удалить целиком.' : 'Формы организации пропадут из списка. Вернуться получится только по новому приглашению.'}</p></div><button class="btn danger" type="button" id="orgLeave"${mine === 'owner' && owners <= 1 ? ' disabled' : ''}${me ? ` data-me="${me.id}"` : ''}>Выйти</button></div>
-          ${mine === 'owner' ? `<div class="dz-row"><div class="dz-txt"><h3>Удалить организацию</h3><p>Вместе с ней удалятся формы (${nf(o.forms)}) и все ответы, без возможности вернуть.</p></div><button class="btn danger" type="button" id="orgDel">Удалить…</button></div>` : ''}
+          ${mine === 'owner' ? `<div class="dz-row"><div class="dz-txt"><h3>Удалить организацию</h3><p>Вместе с ней удалятся формы (${nf(o.forms)}) и все ответы, без возможности вернуть.</p></div><button class="btn danger" type="button" id="orgDel">Удалить</button></div>` : ''}
         </div></div>
       </section>`;
     paintPeople($('teamBody'));
