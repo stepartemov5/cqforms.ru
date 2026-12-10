@@ -3,7 +3,7 @@ window.FormEditor = C => {
   const pane = () => $('paneEdit');
   let active = null;
   let focusNext = null;
-  const wideMQ = matchMedia('(min-width: 1560px)');
+  let entering = null;
   const outMQ = matchMedia('(min-width: 1100px)');
 
   const QUIZ_TYPES = ['single', 'multi', 'select', 'text', 'number', 'scale'];
@@ -101,14 +101,14 @@ window.FormEditor = C => {
         <span class="qc-grip" data-grip><i class="bx bx-grid-vertical"></i></span>${mark}<div class="qc-t"><b>${esc(q.title || (sec ? 'Раздел без названия' : 'Без названия'))}</b><span class="qc-meta">${sec ? '<span>Раздел</span>' : `<span><i class="bx ${ic}"></i>${cap(tl)}</span>`}${badges(q)}</span></div>
       </article>`;
     }
-    const i = idx(q.id), wide = wideMQ.matches;
+    const i = idx(q.id);
     return `<article class="qc on${sec ? ' sec' : ''}" data-q="${q.id}">
-      <div class="qc-top"><span class="qc-grip" data-grip><i class="bx bx-grid-vertical"></i></span>${mark}${sec ? '<span class="qc-kind">Раздел</span>' : wide ? `<span class="qc-kind"><i class="bx ${ic}"></i>${cap(tl)}</span>` : `<select class="sel type-sel" data-f="type">${typeOptions(q.type)}</select>`}
-        <span class="grow"></span>${sec || wide ? (q.required && !sec ? '<span class="tagx">Обязательный</span>' : '') : `<label class="tg"><input type="checkbox" data-f="required"${q.required ? ' checked' : ''}><i></i><span>Обязательный</span></label>`}</div>
+      <div class="qc-top"><span class="qc-grip" data-grip><i class="bx bx-grid-vertical"></i></span>${mark}${sec ? '<span class="qc-kind">Раздел</span>' : `<select class="sel type-sel" data-f="type">${typeOptions(q.type)}</select>`}
+        <span class="grow"></span>${sec ? '' : `<label class="tg"><input type="checkbox" data-f="required"${q.required ? ' checked' : ''}><i></i><span>Обязательный</span></label>`}</div>
       <textarea class="qc-title" data-f="title" rows="1" maxlength="500" placeholder="${sec ? 'Название раздела' : 'Вопрос'}">${esc(q.title || '')}</textarea>
       <textarea class="qc-desc" data-f="description" rows="1" maxlength="2000" placeholder="Пояснение, если нужно">${esc(q.description || '')}</textarea>
       ${sec ? '' : `<div class="qc-body">${body(q)}</div>`}
-      ${wide ? '' : (sec ? '' : quizBlock(q)) + logicBlock(q)}
+      ${(sec ? '' : quizBlock(q)) + logicBlock(q)}
       <div class="qc-foot">
         <button class="icon-sm" type="button" data-act="up"${i === 0 ? ' disabled' : ''}><i class="bx bx-up-arrow-alt"></i></button>
         <button class="icon-sm" type="button" data-act="down"${i === qs().length - 1 ? ' disabled' : ''}><i class="bx bx-down-arrow-alt"></i></button>
@@ -140,32 +140,27 @@ window.FormEditor = C => {
     return `<div class="ed-side"><div class="rail-h"><b>Структура</b><span>${facts.join(', ')}</span></div>${all.length ? `<nav class="ol-list">${items}</nav>` : '<p class="rail-empty">Вопросы появятся здесь.</p>'}</div>`;
   };
 
-  const props = () => {
-    const q = active && find(active);
-    if (!q) return '<aside class="bd-props"><div class="pp-empty"><i class="bx bx-slider-alt"></i><span>Здесь появятся настройки выбранного вопроса.</span></div></aside>';
-    const sec = q.type === 'section', lg = logicBlock(q), qz = sec ? '' : quizBlock(q);
-    return `<aside class="bd-props" data-q="${q.id}">
-      <div class="pp-h"><b>${sec ? 'Раздел' : 'Вопрос ' + numOf(q.id)}</b><span>${sec ? 'Группа вопросов до следующего раздела' : 'Настройки вопроса'}</span></div>
-      ${sec ? '' : `<div class="pp-f"><span class="lbl">Тип</span><select class="sel type-sel blk" data-f="type">${typeOptions(q.type)}</select></div>
-      <div class="pp-f"><label class="tg"><input type="checkbox" data-f="required"${q.required ? ' checked' : ''}><i></i><span>Обязательный вопрос</span></label></div>`}
-      ${qz ? `<div class="pp-f"><span class="lbl">Баллы</span>${qz}</div>` : ''}
-      <div class="pp-f"><span class="lbl">Условие показа</span>${lg || '<p class="hint">Условие можно задать, когда выше есть другой вопрос.</p>'}</div>
-    </aside>`;
-  };
-
   const render = () => {
     const f = S.form; if (!f) return;
     if (!active || !find(active)) active = qs()[0]?.id || null;
     const el = pane();
     const scroll = scrollY;
-    const wide = wideMQ.matches, side = outMQ.matches;
+    const side = outMQ.matches;
     const list = qs().map((q, i) => (i ? gap(i) : '') + card(q)).join('');
-    el.innerHTML = `<div class="bd${wide ? ' bd-wide' : side ? ' bd-side' : ''}">${side ? `<aside class="bd-rail">${outline()}</aside>` : ''}<div class="bd-main">
+    el.innerHTML = `<div class="bd${side ? ' bd-side' : ''}">${side ? `<aside class="bd-rail">${outline()}</aside>` : ''}<div class="bd-main">
       ${f.response_count ? `<p class="ed-note"><i class="bx bx-info-circle"></i>Уже есть ответы (${C.nf(f.response_count)}): удалённый вопрос или вариант пропадёт и из сводки.</p>` : ''}
-      <header class="bd-head"><textarea class="qh-title" data-h="title" rows="1" maxlength="200" placeholder="Название формы">${esc(f.title)}</textarea><textarea class="qh-desc" data-h="description" rows="1" maxlength="4000" placeholder="Описание, если нужно">${esc(f.description)}</textarea></header>
+      <header class="bd-head"><textarea class="qh-desc" data-h="description" rows="1" maxlength="4000" placeholder="Описание, если нужно">${esc(f.description)}</textarea></header>
       ${qs().length ? `<div class="qlist" id="qList">${list}</div>` : '<div class="empty-q"><b>Вопросов пока нет</b><span>Первый вопрос добавляется ниже.</span></div>'}
       <section class="bd-add"><div class="bd-add-h"><b>Добавить вопрос</b><span>Новый вопрос появится в конце формы.</span></div><div class="type-grid">${chips(qs().length, true)}</div></section>
-    </div>${wide ? props() : ''}</div>`;
+    </div></div>`;
+    if (entering) {
+      const added = el.querySelector(`.qc[data-q="${entering}"]`);
+      entering = null;
+      if (added && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        added.classList.add('qc-enter');
+        added.addEventListener('animationend', () => added.classList.remove('qc-enter'), { once: true });
+      }
+    }
     el.querySelectorAll('textarea').forEach(autosize);
     scrollTo({ top: scroll });
     if (focusNext) {
@@ -185,7 +180,6 @@ window.FormEditor = C => {
     }
     if (!structural) {
       const side = pane().querySelector('.ed-side'); if (side) side.outerHTML = outline();
-      if (q && wideMQ.matches) { const top = pane().querySelector(`.qc.on[data-q="${q.id}"] .qc-top`); if (top) { const tag = top.querySelector('.tagx'); if (q.required && !tag) top.insertAdjacentHTML('beforeend', '<span class="tagx">Обязательный</span>'); if (!q.required && tag) tag.remove(); } }
     }
   };
 
@@ -200,6 +194,7 @@ window.FormEditor = C => {
     const i = active ? idx(active) : -1;
     qs().splice(at !== undefined ? at : i >= 0 ? i + 1 : qs().length, 0, q);
     active = q.id;
+    entering = q.id;
     focusNext = `[data-q="${q.id}"] .qc-title`;
     changed(true);
     requestAnimationFrame(() => pane().querySelector(`[data-q="${q.id}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
@@ -412,6 +407,7 @@ window.FormEditor = C => {
       delete copy.key;
       qs().splice(i + 1, 0, copy);
       active = copy.id;
+      entering = copy.id;
       focusNext = `[data-q="${copy.id}"] .qc-title`;
       return changed(true);
     }
@@ -432,7 +428,6 @@ window.FormEditor = C => {
   const wire = () => {
     if (wired) return;
     wired = true;
-    wideMQ.addEventListener('change', () => { if (S.form && !pane().hidden) render(); });
     outMQ.addEventListener('change', () => { if (S.form && !pane().hidden) render(); });
     const el = pane();
     el.addEventListener('input', onInput);
