@@ -1,1 +1,2 @@
-/f/:slug /f/?id=:slug 200
+/f/:slug /f/index.html 200
+/f/:slug/ /f/index.html 200
