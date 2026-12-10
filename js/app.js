@@ -117,17 +117,36 @@
   });
   const sidePanel = $('sidePanel');
   const who = $('who');
+  const orgSwitcherPanel = $('orgSwitchPanel');
+  const setOrgPanel = on => {
+    orgSwitcherPanel.classList.toggle('open', on);
+    orgSwitcherPanel.inert = !on;
+    $('swBtn').setAttribute('aria-expanded', String(on));
+  };
   const themeQuick = $('sideThemeSeg');
   const setPanel = on => { sidePanel.classList.toggle('open', on); who.setAttribute('aria-expanded', String(on)); };
   const paintThemeSeg = () => themeQuick.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === UI.themeMode())));
   who.onclick = () => setPanel(!sidePanel.classList.contains('open'));
+  $('swBtn').onclick = () => setOrgPanel(!orgSwitcherPanel.classList.contains('open'));
+  orgSwitcherPanel.addEventListener('click', e => {
+    const b = e.target.closest('[data-switch-org]');
+    if (b) {
+      const id = b.dataset.switchOrg;
+      if (id === S.org) return setOrgPanel(false);
+      return withBusy(b, async () => { await switchOrg(id); setOrgPanel(false); });
+    }
+    if (e.target.closest('#swSettings')) setOrgPanel(false);
+  });
+  document.addEventListener('click', e => {
+    if (orgSwitcherPanel.classList.contains('open') && !e.target.closest('#orgSwitcher')) setOrgPanel(false);
+  });
   themeQuick.addEventListener('click', e => {
     const t = e.target.closest('[data-theme-set]');
     if (t) UI.setTheme(t.dataset.themeSet);
   });
   sidePanel.addEventListener('click', e => { if (e.target.closest('a')) setPanel(false); });
   document.addEventListener('click', e => { if (sidePanel.classList.contains('open') && !e.target.closest('#sidePanel') && !e.target.closest('#who')) setPanel(false); });
-  addEventListener('hashchange', () => setPanel(false));
+  addEventListener('hashchange', () => { setPanel(false); setOrgPanel(false); });
   document.addEventListener('themechange', paintThemeSeg);
   paintThemeSeg();
   $('amOut').onclick = e => signOut(e.currentTarget);
@@ -372,11 +391,15 @@
     const o = org();
     orgAva($('swAva'), o);
     $('swName').textContent = o?.name || '';
+    const options = $('orgOptions');
+    options.innerHTML = S.orgs.map(x => '<button type="button" class="org-option" data-switch-org="' + esc(x.id) + '" aria-pressed="' + (x.id === S.org) + '"><span class="org-ava" data-switch-avatar="' + esc(x.id) + '"></span><span class="org-option-copy"><b>' + esc(x.name) + '</b><small>' + (ROLE_NAME[x.role] || x.role) + '</small></span>' + (x.id === S.org ? '<i class="bx bx-check org-option-check"></i>' : '') + '</button>').join('');
+    options.querySelectorAll('[data-switch-avatar]').forEach(el => orgAva(el, S.orgs.find(x => x.id === el.dataset.switchAvatar)));
   };
   document.addEventListener('click', e => {
     if (!e.target.closest('.menu-wrap')) closeMenus();
   });
   const switchOrg = async id => {
+    setOrgPanel(false);
     if (id === S.org) return;
     await flush();
     S.org = id; store.set('org', id); S.forms = []; S.people = null;
@@ -782,7 +805,7 @@
         </div>
       </section>
       <section class="t-sec">
-        <div class="t-head"><h2>Участники</h2><p>${admin ? 'Приглашение появится у человека после входа с этой почтой Яндекса.' : 'Люди, у которых есть доступ к формам организации.'}</p></div>
+        <div class="t-head"><h2>Участники</h2><p>${admin ? 'Приглашение появится у человека после входа с этой почтой.' : 'Люди, у которых есть доступ к формам организации.'}</p></div>
         <div class="t-body">
           ${admin ? `<div class="inv-form"><input id="invMail" type="email" placeholder="login@yandex.ru" autocomplete="off" spellcheck="false"><div class="seg role-seg" id="invRole">${roles.map(r => `<button type="button" data-v="${r}" aria-pressed="${r === 'editor'}">${ROLE_NAME[r]}</button>`).join('')}</div><button class="btn solid" id="invGo" type="button">Пригласить</button></div>` : ''}
           <div class="mlist">${rows}</div>
@@ -796,11 +819,11 @@
         <div class="t-head"><h2>Организация</h2><p>${S.hasDesc === false ? 'Название' : 'Название и описание'} видят все участники.</p></div>
         <div class="t-body">
           <div class="fld"><span>Название</span><div class="row-in"><input id="orgName" maxlength="60" value="${esc(o.name)}"><button class="btn" id="orgSave" type="button" disabled>Сохранить</button></div></div>
-          ${S.hasDesc === false ? '' : `<div class="fld"><span>Описание</span><textarea id="orgDesc" class="in" rows="3" maxlength="280" placeholder="Чем занимается команда">${esc(o.description || '')}</textarea><div class="fld-act"><button class="btn" id="orgDescSave" type="button" disabled>Сохранить описание</button></div></div>`}
+          ${S.hasDesc === false ? '' : `<div class="fld"><span>Описание (необязательно)</span><textarea id="orgDesc" class="in" rows="3" maxlength="280" placeholder="Чем занимается команда">${esc(o.description || '')}</textarea><div class="fld-act"><button class="btn" id="orgDescSave" type="button" disabled>Сохранить описание</button></div></div>`}
         </div>
       </section>` : ''}
       <section class="t-sec">
-        <div class="t-head"><h2>Опасная зона</h2></div>
+        <div class="t-head"><h2>Дополнительные настройки</h2></div>
         <div class="t-body"><div class="dz-list">
           <div class="dz-row"><div class="dz-txt"><h3>Выйти из организации</h3><p>${mine === 'owner' && owners <= 1 ? 'Других владельцев нет. Сначала нужен ещё один владелец, либо организацию можно удалить целиком.' : 'Формы организации пропадут из списка. Вернуться получится только по новому приглашению.'}</p></div><button class="btn danger" type="button" id="orgLeave"${mine === 'owner' && owners <= 1 ? ' disabled' : ''}${me ? ` data-me="${me.id}"` : ''}>Выйти</button></div>
           ${mine === 'owner' ? `<div class="dz-row"><div class="dz-txt"><h3>Удалить организацию</h3><p>Вместе с ней удалятся формы (${nf(o.forms)}) и все ответы, без возможности вернуть.</p></div><button class="btn danger" type="button" id="orgDel">Удалить…</button></div>` : ''}
