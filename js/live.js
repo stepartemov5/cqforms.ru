@@ -29,6 +29,8 @@
   const qs = form.questions.filter(q => !['section', 'file'].includes(q.type));
   let rows = [];
   let cur = Math.max(0, qs.findIndex(q => q.id === location.hash.slice(3)));
+  let navTarget = cur;
+  let navToken = 0;
   let lastAt = null;
 
   const load = async () => {
@@ -101,20 +103,47 @@
 
   const go = i => {
     if (!qs.length) return;
-    cur = (i + qs.length) % qs.length;
-    history.replaceState(null, '', '#q=' + qs[cur].id);
-    $('lvBody').dataset.q = '';
-    draw();
+    const target = (i + qs.length) % qs.length;
+    if (target === navTarget) return;
+    navTarget = target;
+    const token = ++navToken;
+    const nodes = [$('lvK'), $('lvQ'), $('lvBody'), $('lvDots')];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) {
+      nodes.forEach(el => el.getAnimations?.().forEach(a => a.cancel()));
+      cur = target;
+      history.replaceState(null, '', '#q=' + qs[cur].id);
+      $('lvBody').dataset.q = '';
+      draw();
+      return;
+    }
+    const fades = nodes.map(el => {
+      el.getAnimations().forEach(a => a.cancel());
+      return el.animate(
+        [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-9px)' }],
+        { duration: 130, easing: 'cubic-bezier(.4,0,.2,1)' }
+      ).finished.catch(() => {});
+    });
+    Promise.all(fades).then(() => {
+      if (token !== navToken) return;
+      cur = target;
+      history.replaceState(null, '', '#q=' + qs[cur].id);
+      $('lvBody').dataset.q = '';
+      draw();
+      nodes.forEach(el => el.animate(
+        [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }
+      ));
+    });
   };
-  $('lvPrev').onclick = () => go(cur - 1);
-  $('lvNext').onclick = () => go(cur + 1);
+  $('lvPrev').onclick = () => go(navTarget - 1);
+  $('lvNext').onclick = () => go(navTarget + 1);
   $('lvDots').onclick = e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); };
   $('lvFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
   document.addEventListener('fullscreenchange', () => { $('lvFull').firstElementChild.className = 'bx ' + (document.fullscreenElement ? 'bx-exit-fullscreen' : 'bx-fullscreen'); });
   addEventListener('keydown', e => {
     if (e.target.closest('input, textarea')) return;
-    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
-    if (e.key === 'ArrowLeft') go(cur - 1);
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(navTarget + 1); }
+    if (e.key === 'ArrowLeft') go(navTarget - 1);
     if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') $('lvFull').click();
   });
 
