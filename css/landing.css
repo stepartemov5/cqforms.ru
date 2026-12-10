@@ -164,3 +164,21 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
   .cta-login{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.rise-on [data-rise]{opacity:1;transform:none}}
+
+
+.provider-btn{--b-bg:var(--surface);position:relative;gap:12px;height:56px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--text);font:600 15px/1 var(--ui);transition:border-color .2s var(--ease),color .2s var(--ease)}
+.provider-btn::before{inset:0;z-index:-2;border:1px solid var(--line);background:var(--surface);transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease)}
+.provider-btn::after{display:none}
+.provider-btn:hover:where(:not(:disabled)){color:var(--text)}
+.provider-btn:hover:where(:not(:disabled))::before{border-color:var(--line-strong);background:var(--surface-2)}
+.provider-btn:active:where(:not(:disabled))::before{transform:scale(.985)}
+.provider-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.provider-ic{width:34px;height:34px;border-radius:9px;background:transparent}
+.provider-ic svg{width:30px;height:30px}
+.provider-lbl{flex:1;margin:0;text-align:left}
+.provider-arrow{flex:none;color:var(--muted);font-size:19px;transition:color .2s var(--ease),transform .2s var(--ease)}
+.provider-btn:hover .provider-arrow{color:var(--text);transform:translateX(2px)}
+.a{grid-template-rows:0fr;overflow:hidden;transition:grid-template-rows .28s var(--ease)}
+.qa[data-open] .a{grid-template-rows:1fr}
+.a>p{min-height:0;padding:0;overflow:hidden;opacity:0;transition:padding .28s var(--ease),opacity .2s var(--ease)}
+.qa[data-open] .a>p{padding-bottom:22px;opacity:1}
