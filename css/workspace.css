@@ -556,7 +556,7 @@ html.sheet-on{overflow:hidden}
 @media(max-width:620px){
   .setp,.setp .sgroup,.setp .slist,.setp .srow,.setp .sv{min-width:0;max-width:100%;box-sizing:border-box}
   .setp .srow{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 14px}
-  .setp .sv>.seg{display:flex;flex-wrap:wrap;width:100%;height:auto;gap:4px}
+  .setp .sv>.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));width:100%;height:auto;gap:4px}
   .setp .sv>.seg>button{flex:1 1 0;min-width:0;height:auto;min-height:36px;padding:8px 7px;white-space:normal;text-align:center;line-height:1.25}
   .setp .sv>.row-in,.setp .sv>.row-in input,.setp .sv>input,.setp .sv>.field,.setp .sv>.field textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
   .setp .acc-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
