@@ -126,7 +126,7 @@
   const themeQuick = $('sideThemeSeg');
   const setPanel = on => { sidePanel.classList.toggle('open', on); sidePanel.inert = !on; who.setAttribute('aria-expanded', String(on)); };
   const paintThemeSeg = () => themeQuick.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === UI.themeMode())));
-  who.onclick = () => setPanel(!sidePanel.classList.contains('open'));
+  who.onclick = () => { if (matchMedia('(max-width: 860px)').matches) { setPanel(false); go('#/profile'); } else setPanel(!sidePanel.classList.contains('open')); };
   $('swBtn').onclick = () => setOrgPanel(!orgSwitcherPanel.classList.contains('open'));
   orgSwitcherPanel.addEventListener('click', e => {
     const b = e.target.closest('[data-switch-org]');
@@ -392,7 +392,7 @@
     orgAva($('swAva'), o);
     $('swName').textContent = o?.name || '';
     const options = $('orgOptions');
-    options.innerHTML = S.orgs.map(x => '<button type="button" class="org-option" data-switch-org="' + esc(x.id) + '" aria-pressed="' + (x.id === S.org) + '"><span class="org-ava" data-switch-avatar="' + esc(x.id) + '"></span><span class="org-option-copy"><b>' + esc(x.name) + '</b><small>' + (ROLE_NAME[x.role] || x.role) + '</small></span>' + (x.id === S.org ? '<i class="bx bx-check org-option-check"></i>' : '') + '</button>').join('');
+    options.innerHTML = S.orgs.map(x => '<button type="button" class="org-option" data-switch-org="' + esc(x.id) + '" aria-pressed="' + (x.id === S.org) + '"><span class="org-ava" data-switch-avatar="' + esc(x.id) + '"></span><span class="org-option-copy"><b>' + esc(x.name) + '</b><small>Организация</small></span>' + (x.id === S.org ? '<i class="bx bx-check org-option-check"></i>' : '') + '</button>').join('');
     options.querySelectorAll('[data-switch-avatar]').forEach(el => orgAva(el, S.orgs.find(x => x.id === el.dataset.switchAvatar)));
   };
   document.addEventListener('click', e => {
@@ -541,7 +541,7 @@
     const list = filtered();
     $('formList').innerHTML = list.length
       ? `<div class="fr-head"><span>Название</span><span>Статус</span><span>Ответы</span><span>Изменена</span><span></span></div>${list.map(formRow).join('')}`
-      : '<div class="flist-empty"><b>Ничего не нашлось</b><span>Стоит проверить фильтр или написать название иначе.</span></div>';
+      : `<div class="flist-empty"><b>Ничего не нашлось</b>${query() ? '<span>Попробуйте изменить запрос или проверить написание.</span>' : ''}</div>`;
   };
   $('fFilter').onclick = e => { const b = e.target.closest('[data-flt]'); if (b) { flt = b.dataset.flt; renderForms(); } };
   $('fq').oninput = () => renderForms();
@@ -837,7 +837,7 @@
       </section>
       <section class="t-sec">
         <div class="t-head"><h2>Роли</h2><p>Что может каждый участник организации.</p></div>
-        <div class="t-body"><ul class="role-list">${['viewer', 'editor', 'admin', 'owner'].map(r => `<li${r === mine ? ' class="on"' : ''}><span class="check-box">${r === mine ? '<i class="bx bx-check"></i>' : ''}</span><b>${ROLE_NAME[r]}${r === mine ? '<em>ваша роль</em>' : ''}</b><span>${ROLE_DESC[r]}</span></li>`).join('')}</ul></div>
+        <div class="t-body"><ul class="role-list">${['viewer', 'editor', 'admin', 'owner'].map(r => `<li${r === mine ? ' class="on"' : ''}><div class="role-list-head"><b>${ROLE_NAME[r]}</b>${r === mine ? '<em>Ваша роль</em>' : ''}</div><span>${ROLE_DESC[r]}</span></li>`).join('')}</ul></div>
       </section>
       ${admin ? `<section class="t-sec">
         <div class="t-head"><h2>Организация</h2><p>${S.hasDesc === false ? 'Название' : 'Название и описание'} видят все участники.</p></div>
