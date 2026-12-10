@@ -539,3 +539,16 @@ html.sheet-on{overflow:hidden}
   .fhead-r{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
   .fhead-r .btn{height:36px}
 }
+
+.profile-view .pf-id,.profile-view .pf-id b,.profile-view .pf-id small{user-select:none;-webkit-user-select:none}
+.profile-logout:hover:where(:not(:disabled)),.profile-logout:active:where(:not(:disabled)){--b-bg:color-mix(in srgb,var(--bad) 12%,var(--surface));--b-bd:var(--bad);--b-fg:var(--bad)}
+.profile-logout:active:where(:not(:disabled))::before{transform:scale(.97)}
+.role-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.role-list li{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:18px 0;border-top:1px solid var(--line)}
+.role-list li.on{padding-inline:14px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:13px;background:var(--accent-subtle)}
+.role-list-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.role-list b{font:600 15px/1.3 var(--head)}
+.role-list-head em{padding:3px 8px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font:600 11px/1.4 var(--ui);font-style:normal}
+.role-list li>span:last-child{color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:860px){.side-panel{display:none!important}}
+@media(max-width:700px){.role-list{grid-template-columns:1fr}}
