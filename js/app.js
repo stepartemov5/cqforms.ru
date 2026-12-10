@@ -124,7 +124,7 @@
     $('swBtn').setAttribute('aria-expanded', String(on));
   };
   const themeQuick = $('sideThemeSeg');
-  const setPanel = on => { sidePanel.classList.toggle('open', on); who.setAttribute('aria-expanded', String(on)); };
+  const setPanel = on => { sidePanel.classList.toggle('open', on); sidePanel.inert = !on; who.setAttribute('aria-expanded', String(on)); };
   const paintThemeSeg = () => themeQuick.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === UI.themeMode())));
   who.onclick = () => setPanel(!sidePanel.classList.contains('open'));
   $('swBtn').onclick = () => setOrgPanel(!orgSwitcherPanel.classList.contains('open'));
@@ -408,7 +408,17 @@
     show();
   };
 
-  const closeMenus = () => document.querySelectorAll('.menu:not([hidden])').forEach(m => { m.hidden = true; m.previousElementSibling?.setAttribute('aria-expanded', 'false'); });
+  const closeMenus = () => document.querySelectorAll('.menu:not([hidden])').forEach(m => {
+    m.classList.add('closing');
+    m.inert = true;
+    m.previousElementSibling?.setAttribute('aria-expanded', 'false');
+    clearTimeout(m._closeTimer);
+    m._closeTimer = setTimeout(() => {
+      if (!m.classList.contains('closing')) return;
+      m.hidden = true;
+      m.classList.remove('closing');
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220);
+  });
   const capCopy = value => { const text = String(value ?? ''); const at = text.search(/[а-яёa-z]/iu); return at < 0 ? text : text.slice(0, at) + text[at].toLocaleUpperCase('ru') + text.slice(at + 1); };
   $('tplGrid').innerHTML = TEMPLATES.map(([k, l, ic, d]) => `<button class="tpl-i${k === 'blank' ? ' blank' : ''}" type="button" data-tpl="${k}"><span class="tpl-ic"><i class="bx ${k === 'blank' ? 'bx-plus' : ic}"></i></span><b>${esc(capCopy(l))}</b><span>${esc(capCopy(d))}</span></button>`).join('');
   $('tplGrid').onclick = e => { const b = e.target.closest('[data-tpl]'); if (b) createForm(b.dataset.tpl, null, b); };
@@ -628,7 +638,7 @@
     $('fSub').innerHTML = `<span class="st ${STATUS[st][1]}">${STATUS[st][0]}</span><span>${nf(qn)} ${plural(qn, 'вопрос', 'вопроса', 'вопросов')}</span>${f.settings?.quiz ? '<span class="tagx"><i class="bx bx-trophy"></i>Тест</span>' : ''}`;
     $('fOpen').href = formLink(f);
     $('fOpen').hidden = !f.slug;
-    $('fPreview').href = new URL(ROOT + 'f/?id=' + encodeURIComponent(f.slug) + '&preview=1', location.href).href;
+    $('fPreview').href = formLink(f) + '?preview=1';
     $('fPreview').hidden = !f.slug;
     $('fCnt').textContent = f.response_count ? nf(f.response_count) : '';
     const sb2 = $('fStatus');
