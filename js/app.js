@@ -628,7 +628,7 @@
     $('fSub').innerHTML = `<span class="st ${STATUS[st][1]}">${STATUS[st][0]}</span><span>${nf(qn)} ${plural(qn, 'вопрос', 'вопроса', 'вопросов')}</span>${f.settings?.quiz ? '<span class="tagx"><i class="bx bx-trophy"></i>Тест</span>' : ''}`;
     $('fOpen').href = formLink(f);
     $('fOpen').hidden = !f.slug;
-    $('fPreview').href = formLink(f) + '/preview';
+    $('fPreview').href = new URL(ROOT + 'f/?id=' + encodeURIComponent(f.slug) + '&preview=1', location.href).href;
     $('fPreview').hidden = !f.slug;
     $('fCnt').textContent = f.response_count ? nf(f.response_count) : '';
     const sb2 = $('fStatus');
