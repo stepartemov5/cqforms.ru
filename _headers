@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://tsnjgxgzytixebuxxbdz.supabase.co wss://tsnjgxgzytixebuxxbdz.supabase.co; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https://oauth.yandex.ru https://tsnjgxgzytixebuxxbdz.supabase.co
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://tsnjgxgzytixebuxxbdz.supabase.co wss://tsnjgxgzytixebuxxbdz.supabase.co; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://oauth.yandex.ru https://tsnjgxgzytixebuxxbdz.supabase.co
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
