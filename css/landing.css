@@ -23,10 +23,11 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .intro-description{color:var(--muted);font-size:clamp(16px,1.25vw,19px);line-height:1.6}
 .intro-auth{display:grid;justify-items:start;gap:12px;width:100%}
 
-.provider-btn{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;height:58px;padding:0 18px;border:1px solid var(--accent);border-radius:14px;background:var(--accent);color:var(--accent-fg);box-shadow:none;font:600 15px/1.2 var(--ui);letter-spacing:0;text-align:left;cursor:pointer;transform:none;-webkit-user-select:none;user-select:none;transition:background-color .2s var(--ease),border-color .2s var(--ease),opacity .2s var(--ease),scale .16s var(--ease)}
-.provider-btn::before{content:none}
+.provider-btn{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;height:58px;padding:0 18px;border:1px solid var(--accent);border-radius:14px;background:transparent;color:var(--accent-fg);box-shadow:none;font:600 15px/1.2 var(--ui);letter-spacing:0;text-align:left;cursor:pointer;transform:none;-webkit-user-select:none;user-select:none;transition:background-color .2s var(--ease),border-color .2s var(--ease),opacity .2s var(--ease),scale .16s var(--ease)}
+.provider-btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--accent);transform:scale(1);transition:transform .18s var(--ease),background-color .2s var(--ease)}
 .provider-btn::after{display:none}
-.provider-btn:hover:where(:not(:disabled)){border-color:color-mix(in srgb,var(--accent) 88%,var(--text));background:color-mix(in srgb,var(--accent) 88%,var(--text));color:var(--accent-fg)}
+.provider-btn:hover:where(:not(:disabled)){border-color:color-mix(in srgb,var(--accent) 88%,var(--text));color:var(--accent-fg)}
+.provider-btn:hover:where(:not(:disabled))::before{background:color-mix(in srgb,var(--accent) 88%,var(--text))}
 
 .provider-btn:active:where(:not(:disabled)){scale:1;background:color-mix(in srgb,var(--accent) 78%,var(--text))}
 .provider-btn:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
