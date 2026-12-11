@@ -881,9 +881,11 @@ html.sheet-on{overflow:hidden}
 @media(max-width:860px){
   .app-sidebar{
     display:grid;
-    grid-template-columns:auto minmax(0,1fr) auto auto;
+    grid-template-columns:auto minmax(0,132px) auto auto;
     grid-template-rows:auto auto;
     align-items:center;
+    justify-content:center;
+    justify-items:center;
     column-gap:9px;
     row-gap:0;
     padding:10px 12px;
@@ -907,8 +909,9 @@ html.sheet-on{overflow:hidden}
     grid-row:1;
     display:flex;
     align-items:center;
-    justify-self:stretch;
+    justify-self:center;
     width:100%;
+    max-width:132px;
     min-width:0;
     height:32px;
     min-height:32px;
@@ -969,6 +972,10 @@ html.sheet-on{overflow:hidden}
   }
   .org-switch-panel.open{grid-template-rows:1fr;opacity:1;pointer-events:auto}
   .org-switch-panel-in{
+    width:100%;
+    max-width:360px;
+    justify-self:center;
+    margin-inline:auto;
     min-height:0;
     padding:8px 0 2px;
     overflow:hidden;
@@ -978,15 +985,17 @@ html.sheet-on{overflow:hidden}
   }
   .org-options{
     display:grid;
+    justify-items:center;
     gap:3px;
     max-height:min(42vh,300px);
     padding:0;
     overflow-y:auto;
   }
-  .org-option{min-height:40px;padding:6px 9px;border-radius:9px}
+  .org-option{width:100%;min-height:40px;padding:6px 9px;border-radius:9px;text-align:center}
   .org-option[aria-pressed=true]{background:var(--accent-subtle)}
-  .org-switch-settings{margin-top:6px;padding:9px 9px 3px}
-  .side-panel{grid-column:1/-1;grid-row:3;width:100%}
+  .org-switch-settings{display:block;margin:6px auto 0;padding:9px 9px 3px;text-align:center}
+  .side-panel{grid-column:1/-1;grid-row:3;width:100%;justify-self:center}
+  .side-nav a{align-items:center;text-align:center}
 }
 @media(max-width:380px){
   .app-sidebar{column-gap:6px;padding-inline:10px}
