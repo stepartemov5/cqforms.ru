@@ -316,10 +316,15 @@
 
   const sysLight = matchMedia('(prefers-color-scheme: light)');
   const resolve = m => m === 'system' ? (sysLight.matches ? 'light' : 'dark') : m;
+  const accentColors = () => {
+    const styles = getComputedStyle(root);
+    return {
+      bg: styles.getPropertyValue('--accent').trim() || '#f2f4f7',
+      fg: styles.getPropertyValue('--accent-fg').trim() || '#0e1013'
+    };
+  };
   const paintLogo = () => {
-    const dark = root.dataset.theme === 'dark';
-    const bg = dark ? '#d0d1d4' : '#303238';
-    const fg = dark ? '#191a1e' : '#ffffff';
+    const { bg, fg } = accentColors();
     document.querySelectorAll('svg[data-cq-logo]').forEach(svg => {
       const rects = svg.querySelectorAll('rect');
       if (rects[0]) rects[0].setAttribute('fill', bg);
@@ -327,15 +332,16 @@
       svg.querySelectorAll('path').forEach(path => path.setAttribute('stroke', fg));
     });
   };
+  const paintFavicon = () => {
+    if (!favicon) return;
+    const { bg, fg } = accentColors();
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="44" height="44" rx="13" fill="${bg}"/><rect x="14" y="18" width="20" height="12" rx="4.5" stroke="${fg}"/><path d="M20.5 22V26" stroke="${fg}"/></svg>`;
+    favicon.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  };
   const paintTheme = () => {
     const dark = root.dataset.theme === 'dark';
     paintLogo();
-    if (favicon) {
-      const bg = dark ? '#d0d1d4' : '#303238';
-      const fg = dark ? '#191a1e' : '#ffffff';
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="44" height="44" rx="13" fill="${bg}"/><rect x="14" y="18" width="20" height="12" rx="4.5" stroke="${fg}"/><path d="M20.5 22V26" stroke="${fg}"/></svg>`;
-      favicon.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
-    }
+    paintFavicon();
     document.querySelectorAll('[data-theme-icon]').forEach(i => { i.className = 'bx ' + (dark ? 'bx-sun' : 'bx-moon'); });
     tint.content = dark ? '#111317' : '#f4f5f7';
   };
@@ -345,6 +351,7 @@
     document.dispatchEvent(new Event('themechange'));
   };
   UI.paintLogo = paintLogo;
+  document.addEventListener('themechange', () => { paintLogo(); paintFavicon(); });
   UI.themeMode = themeMode;
   UI.setTheme = mode => {
     try { localStorage.setItem('theme', mode); } catch (e) {}
