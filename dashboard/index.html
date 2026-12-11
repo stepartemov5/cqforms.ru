@@ -26,7 +26,7 @@
       <div class="org-switch" id="orgSwitcher">
         <button class="org-btn" id="swBtn" type="button" aria-expanded="false" aria-controls="orgSwitchPanel">
           <span class="org-ava" id="swAva"></span>
-          <span class="org-btn-copy"><b id="swName"></b><small>Организация</small></span>
+          <span class="org-btn-copy"><b id="swName"></b></span>
           <i class="bx bx-chevron-down org-chevron"></i>
         </button>
         <div class="org-switch-panel" id="orgSwitchPanel" inert>
@@ -145,7 +145,7 @@
                 <div class="ava-acts" id="pfActs" inert><div><span class="row-btns"><label class="btn sm" for="pfFile"><i class="bx bx-image-add"></i><span>Заменить</span></label><button class="btn sm ghost bad" id="pfRm" type="button"><i class="bx bx-trash"></i><span>Удалить</span></button></span><span class="hint">PNG, JPG или WebP до 2 МБ</span></div></div>
               </div>
             </div>
-            <div class="fld"><span>Отображаемое имя</span><div class="row-in"><input id="pfName" maxlength="50" autocomplete="name"><div class="profile-actions"><button class="btn" id="pfSave" type="button">Сохранить</button><button class="btn profile-logout" id="out" type="button"><i class="bx bx-log-out"></i><span>Выйти из аккаунта</span></button></div></div><p class="note" id="pfMsg" role="status"></p></div>
+            <div class="fld"><span>Отображаемое имя</span><div class="row-in"><input id="pfName" maxlength="50" autocomplete="name"><button class="btn" id="pfSave" type="button">Сохранить</button></div><p class="note" id="pfMsg" role="status"></p><div class="profile-account-actions"><button class="btn profile-logout" id="out" type="button"><i class="bx bx-log-out"></i><span>Выйти из аккаунта</span></button></div></div>
             <input type="file" id="pfFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
           </div>
         </section>
