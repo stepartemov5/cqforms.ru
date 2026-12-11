@@ -204,7 +204,7 @@ textarea.in{height:auto;min-height:96px;padding:11px 14px;line-height:1.5;resize
 .org-tab{--b-bg:transparent;--b-bd:var(--line);position:relative;isolation:isolate;display:flex;align-items:center;flex:none;gap:10px;height:56px;padding:0 16px 0 8px;border:0;border-radius:14px;background:none;color:var(--text);text-align:left}
 .org-tab::before{content:"";position:absolute;inset:0;z-index:-1;border:1px solid var(--b-bd);border-radius:inherit;background:var(--b-bg);transition:transform .16s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease)}
 .org-tab:hover{--b-bd:var(--line-strong);--b-bg:var(--surface)}
-.org-tab:active::before{transform:scale(.97)}
+
 .org-tab.on{--b-bd:var(--accent);--b-bg:var(--accent-subtle)}
 .org-tab-t{display:grid;gap:1px}
 .org-tab-t b{font-size:14px}
@@ -590,7 +590,7 @@ html.sheet-on{overflow:hidden}
   .side-nav a:hover{background:var(--hover)}
   .side-nav a[aria-current=page]{background:var(--accent);color:var(--accent-fg)}
   .side-nav a[aria-current=page]>.bx{color:var(--accent-fg)}
-  .side-nav a[aria-current=page]::before{content:"";position:absolute;left:-2px;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;background:var(--accent-fg);opacity:.75}
+  .side-nav a[aria-current=page]::before{content:none}
   .sidebar-bottom{gap:12px;padding-top:14px}
   .sidebar-theme{padding:4px 4px 8px}
   .panel-caption{font-size:12px;font-weight:600;letter-spacing:.02em}
@@ -634,6 +634,7 @@ html.sheet-on{overflow:hidden}
 
 /* compact organization switcher and mobile settings layout */
 @media(min-width:861px){
+  .org-btn-copy small{display:block}
   .org-btn{min-height:52px;padding:7px 9px;border-radius:13px;gap:8px}
   .org-btn .org-ava{width:32px;height:32px;border-radius:10px}
   .org-btn-copy{gap:1px}
@@ -896,6 +897,7 @@ html.sheet-on{overflow:hidden}
     grid-row:1;
     display:flex;
     align-items:center;
+    justify-self:start;
     gap:7px;
     min-width:0;
     min-height:32px;
@@ -903,7 +905,7 @@ html.sheet-on{overflow:hidden}
     white-space:nowrap;
   }
   .app-sidebar>.sidebar-top>.brand .brand-ic{width:32px;height:32px}
-  .app-sidebar .brand-name{font-size:16px}
+  .app-sidebar .brand-name{display:none}
   .org-btn{
     grid-column:2;
     grid-row:1;
@@ -912,8 +914,8 @@ html.sheet-on{overflow:hidden}
     justify-self:center;
     width:100%;
     min-width:0;
-    height:32px;
-    min-height:32px;
+    height:40px;
+    min-height:40px;
     padding:2px 7px;
     gap:6px;
     border:1px solid var(--line);
@@ -925,7 +927,7 @@ html.sheet-on{overflow:hidden}
   .org-btn:hover{background:var(--hover);border-color:var(--line-strong)}
   .org-btn .org-ava{width:22px;height:22px;flex:none;border-radius:6px}
   .org-btn-copy{flex:1;min-width:0;max-width:none;gap:0}
-  .org-btn-copy small{display:none}
+  .org-btn-copy small{display:block;font-size:9.5px;line-height:1.05;color:var(--muted)}
   .org-btn-copy b{overflow:hidden;font-size:12px;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
   .org-chevron{flex:none;margin-left:auto;font-size:14px}
   .sidebar-theme{
@@ -934,8 +936,10 @@ html.sheet-on{overflow:hidden}
     align-self:center;
     padding:0;
   }
-  .theme-seg{display:flex;align-items:center;height:32px;padding:2px;gap:0;border-radius:10px}
-  .theme-seg button{width:27px;height:26px;border-radius:7px}
+  .sidebar-theme{gap:12px;padding:0 2px 0 4px}
+  .panel-caption{font-size:12px;line-height:1.2;letter-spacing:.01em;color:var(--subtle);white-space:nowrap}
+  .theme-seg{position:relative;display:flex;align-items:center;height:32px;padding:2px;gap:0;border-radius:10px}
+  .theme-seg button{position:relative;z-index:1;width:27px;height:26px;border-radius:7px}
   .account-button{
     grid-column:4;
     grid-row:1;
@@ -1003,6 +1007,26 @@ html.sheet-on{overflow:hidden}
   .app-sidebar .brand-name{font-size:14px}
   .org-btn{padding-inline:5px;gap:5px}
   .org-btn .org-ava{width:21px;height:21px}
+  .org-btn-copy small{font-size:9px}
   .org-btn-copy b{font-size:11.5px}
   .theme-seg button{width:24px}
+}
+
+
+/* final dashboard refinements */
+.app-sidebar .brand{transition:none}
+.app-sidebar .brand:hover{opacity:1}
+.theme-seg>.glide-thumb{z-index:0;border:1px solid var(--line-strong);border-radius:8px;background:var(--accent-subtle)}
+.theme-seg.has-glide>button[aria-pressed=true]{border-color:transparent;background:transparent}
+#fFilter>.glide-thumb{border-color:var(--line-strong);background:var(--surface)}
+#fFilter.has-glide>button[aria-pressed=true]{border-color:transparent;background:transparent}
+.org-switch-panel .org-option-copy small{display:none}
+.org-tab:active::before{transform:none}
+.org-ava .bx{font-size:18px}
+.org-ava.lg .bx{font-size:22px}
+.org-ava.xl .bx{font-size:26px}
+@media(min-width:861px){
+  .app-sidebar>.sidebar-top>.brand{padding-left:0}
+  .sidebar-theme{gap:12px;padding-left:4px;padding-right:2px}
+  .panel-caption{font-size:12px;line-height:1.2;letter-spacing:.01em;color:var(--subtle)}
 }
