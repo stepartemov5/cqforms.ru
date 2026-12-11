@@ -528,7 +528,7 @@
     $('statOpen').textContent = nf(open);
     $('statDraft').textContent = nf(drafts);
     $('statResponses').textContent = nf(responses);
-    $('formsOrg').textContent = org()?.name || '';
+    $('formsOrg').textContent = '';
     $('newBtn').hidden = !can('editor');
     $('tplSec').hidden = !can('editor');
     $('fTool').hidden = !S.forms.length;
@@ -638,7 +638,7 @@
     const f = S.form; if (!f) return;
     const st = statusOf(f);
     const titleField = $('fTitle');
-    $('fContext').textContent = f.title || 'Без названия';
+    $('fContext').textContent = `${f.title || 'Без названия'} • ${org()?.name || 'Организация'}`;
     if (document.activeElement !== titleField) titleField.value = f.title || '';
     syncTitleSize();
     const qn = f.questions.filter(q => q.type !== 'section').length;
