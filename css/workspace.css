@@ -877,36 +877,37 @@ html.sheet-on{overflow:hidden}
 }
 
 
-/* mobile sidebar and organization list */
+/* mobile sidebar alignment */
 @media(max-width:860px){
   .app-sidebar{
     display:grid;
     grid-template-columns:auto minmax(0,1fr) auto auto;
-    grid-template-areas:"brand org theme account";
+    grid-template-rows:auto auto;
     align-items:center;
     column-gap:9px;
     row-gap:0;
     padding:10px 12px;
   }
-  .sidebar-top,.sidebar-bottom{display:contents}
+  .sidebar-top,.sidebar-bottom,.org-switch{display:contents}
   .app-sidebar>.sidebar-top>.brand{
-    grid-area:brand;
+    grid-column:1;
+    grid-row:1;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    min-width:0;
+    min-height:32px;
     padding:0;
     white-space:nowrap;
   }
-  .org-switch{
-    grid-area:org;
-    display:grid;
-    width:100%;
-    min-width:0;
-    max-width:210px;
-    justify-self:end;
-    margin-left:8px;
-    gap:0;
-  }
+  .app-sidebar>.sidebar-top>.brand .brand-ic{width:32px;height:32px}
+  .app-sidebar .brand-name{font-size:16px}
   .org-btn{
+    grid-column:2;
+    grid-row:1;
     display:flex;
     align-items:center;
+    justify-self:stretch;
     width:100%;
     min-width:0;
     height:32px;
@@ -925,21 +926,29 @@ html.sheet-on{overflow:hidden}
   .org-btn-copy small{display:none}
   .org-btn-copy b{overflow:hidden;font-size:12px;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
   .org-chevron{flex:none;margin-left:auto;font-size:14px}
-  .sidebar-theme{grid-area:theme;padding:0}
-  .theme-seg{height:32px;padding:2px;gap:0;border-radius:10px}
+  .sidebar-theme{
+    grid-column:3;
+    grid-row:1;
+    align-self:center;
+    padding:0;
+  }
+  .theme-seg{display:flex;align-items:center;height:32px;padding:2px;gap:0;border-radius:10px}
   .theme-seg button{width:27px;height:26px;border-radius:7px}
-  .account-button{grid-area:account;width:auto;min-height:32px;padding:4px}
+  .account-button{
+    grid-column:4;
+    grid-row:1;
+    align-self:center;
+    width:32px;
+    min-width:32px;
+    height:32px;
+    min-height:32px;
+    padding:4px;
+  }
   .account-button .me-txt{display:none}
-  .side-panel{grid-column:1/-1;grid-row:2;width:100%}
-  .org-switch:has(.org-switch-panel.open){
+  .org-switch-panel{
     grid-column:1/-1;
     grid-row:2;
-    width:100%;
-    max-width:none;
-    margin:0;
-    justify-self:stretch;
-  }
-  .org-switch-panel{
+    align-self:start;
     position:static;
     display:grid;
     grid-template-rows:0fr;
@@ -947,6 +956,7 @@ html.sheet-on{overflow:hidden}
     min-width:0;
     max-width:none;
     max-height:none;
+    margin:0;
     padding:0;
     overflow:hidden;
     border:0;
@@ -960,7 +970,7 @@ html.sheet-on{overflow:hidden}
   .org-switch-panel.open{grid-template-rows:1fr;opacity:1;pointer-events:auto}
   .org-switch-panel-in{
     min-height:0;
-    padding:5px 0 0;
+    padding:8px 0 2px;
     overflow:hidden;
     border:0;
     border-radius:0;
@@ -976,13 +986,13 @@ html.sheet-on{overflow:hidden}
   .org-option{min-height:40px;padding:6px 9px;border-radius:9px}
   .org-option[aria-pressed=true]{background:var(--accent-subtle)}
   .org-switch-settings{margin-top:6px;padding:9px 9px 3px}
+  .side-panel{grid-column:1/-1;grid-row:3;width:100%}
 }
 @media(max-width:380px){
-  .app-sidebar{grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:6px;padding-inline:10px}
+  .app-sidebar{column-gap:6px;padding-inline:10px}
   .app-sidebar>.sidebar-top>.brand{gap:5px}
-  .app-sidebar .brand-name{font-size:14px}
   .app-sidebar>.sidebar-top>.brand .brand-ic{width:29px;height:29px}
-  .org-switch{max-width:180px;margin-left:6px}
+  .app-sidebar .brand-name{font-size:14px}
   .org-btn{padding-inline:5px;gap:5px}
   .org-btn .org-ava{width:21px;height:21px}
   .org-btn-copy b{font-size:11.5px}
