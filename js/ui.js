@@ -3,7 +3,7 @@
   const R = root.dataset.root || '';
   const head = document.head;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const logo = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19l6.5 6.5L26 13"/><path d="M36 20h20"/><circle cx="17" cy="44" r="7"/><path d="M36 44h20"/></svg>';
+  const logo = '<svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="var(--logo-bg)"/><rect x="14" y="18" width="20" height="12" rx="4.5" stroke="var(--logo-fg)"/><path d="M20.5 22V26" stroke="var(--logo-fg)"/></svg>';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
   let tEl = null, tTimer = null;
@@ -302,12 +302,19 @@
 
   if (!head.querySelector('link[rel="manifest"]')) head.insertAdjacentHTML('beforeend', `<link rel="manifest" href="${R}manifest.json">`);
   const tint = head.querySelector('meta[name="theme-color"]') || head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color' }));
+  const favicon = head.querySelector('link[rel="icon"][type="image/svg+xml"]');
   document.querySelectorAll('[data-logo]').forEach(el => { el.innerHTML = logo; });
 
   const sysLight = matchMedia('(prefers-color-scheme: light)');
   const resolve = m => m === 'system' ? (sysLight.matches ? 'light' : 'dark') : m;
   const paintTheme = () => {
     const dark = root.dataset.theme === 'dark';
+    if (favicon) {
+      const bg = dark ? '#d0d1d4' : '#303238';
+      const fg = dark ? '#191a1e' : '#ffffff';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="44" height="44" rx="13" fill="${bg}"/><rect x="14" y="18" width="20" height="12" rx="4.5" stroke="${fg}"/><path d="M20.5 22V26" stroke="${fg}"/></svg>`;
+      favicon.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    }
     document.querySelectorAll('[data-theme-icon]').forEach(i => { i.className = 'bx ' + (dark ? 'bx-sun' : 'bx-moon'); });
     tint.content = dark ? '#111317' : '#f4f5f7';
   };
