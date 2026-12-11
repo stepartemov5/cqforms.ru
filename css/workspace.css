@@ -390,7 +390,6 @@ html.sheet-on{overflow:hidden}
   .fhead-r .btn span{display:none}
 }
 
-
 .team-view .page-title h1,.profile-view .page-title h1{font-size:clamp(30px,2.6vw,39px);line-height:1.08}
 .team-view .t-sec,.profile-view .t-sec{grid-template-columns:minmax(190px,250px) minmax(0,1fr);column-gap:clamp(24px,3vw,40px);padding:26px 0}
 .team-view .t-body,.profile-view .t-body{max-width:none}
@@ -452,7 +451,6 @@ html.sheet-on{overflow:hidden}
   .setp .danger-zone .dz-row{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}
   .setp .danger-zone .btn{justify-self:start}
 }
-
 
 .org-btn:hover .org-chevron{transform:none}
 .profile-actions{display:flex;flex-direction:column;flex:none;gap:6px;min-width:136px}
@@ -575,7 +573,6 @@ html.sheet-on{overflow:hidden}
 
 .f-context{min-width:0;color:var(--muted);font:500 13px/1.3 var(--ui);letter-spacing:.01em;overflow-wrap:anywhere}
 
-
 @media(min-width:861px){
   .app-shell{grid-template-columns:272px minmax(0,1fr)}
   .app-sidebar{gap:24px;padding:24px 16px 16px;border-right:1px solid var(--line);background:var(--surface)}
@@ -605,7 +602,6 @@ html.sheet-on{overflow:hidden}
   .side-panel-card{border-radius:14px}
 }
 
-
 @media(max-width:860px){
   .app-sidebar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "org org";align-items:center;column-gap:12px;row-gap:10px;padding:12px 14px}
   .sidebar-top{display:contents}
@@ -634,8 +630,6 @@ html.sheet-on{overflow:hidden}
   .account-button{width:34px;min-width:34px}
 }
 
-
-/* compact organization switcher and mobile settings layout */
 @media(min-width:861px){
   .org-btn-copy small{display:block}
   .org-btn{min-height:52px;padding:7px 9px;border-radius:13px;gap:8px}
@@ -660,8 +654,6 @@ html.sheet-on{overflow:hidden}
   .setp .srow .hint{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
 
-
-/* organization selector and profile account action */
 @media(min-width:861px){
   .org-btn{min-height:44px;padding:6px 9px;gap:8px;border-radius:12px;background:var(--surface-2)}
   .org-btn .org-ava{width:30px;height:30px;border-radius:9px}
@@ -687,8 +679,6 @@ html.sheet-on{overflow:hidden}
   .profile-account-actions .profile-logout{width:100%;justify-content:center}
 }
 
-
-/* mobile navigation layout */
 @media(max-width:860px){
   .app-sidebar{
     display:grid;
@@ -826,8 +816,6 @@ html.sheet-on{overflow:hidden}
   .side-nav{padding-inline:7px}
 }
 
-
-/* compact organization selector */
 .org-switch{position:relative;display:grid;gap:6px;min-width:0}
 .org-btn{min-height:44px;padding:6px 9px;gap:8px;border-radius:12px}
 .org-btn .org-ava{width:28px;height:28px;border-radius:8px}
@@ -882,8 +870,6 @@ html.sheet-on{overflow:hidden}
   .tpl-i{padding:14px}
 }
 
-
-/* mobile sidebar alignment */
 @media(max-width:860px){
   .app-sidebar{
     display:grid;
@@ -1019,8 +1005,6 @@ html.sheet-on{overflow:hidden}
   .tpl-i{padding:14px}
 }
 
-
-/* final dashboard refinements */
 .app-sidebar .brand{transition:none}
 .app-sidebar .brand:hover{opacity:1}
 .theme-seg{position:relative}
@@ -1040,10 +1024,6 @@ html.sheet-on{overflow:hidden}
   .panel-caption{font-size:12px;line-height:1.2;letter-spacing:.01em;color:var(--subtle)}
 }
 
-
-/* keep the first settings section aligned with the team page */
 .profile-view > .t-sec:first-of-type{border-top:0}
 
-
-/* align the editable form title with team and settings page headings */
 .f-title-input{font-size:clamp(30px,2.6vw,39px);line-height:1.08}
