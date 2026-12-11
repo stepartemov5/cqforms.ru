@@ -7,6 +7,7 @@
   const nf = n => new Intl.NumberFormat('ru').format(n);
   const plural = (n, a, b, c) => { const m = Math.abs(n) % 100, k = m % 10; return m > 10 && m < 20 ? c : k > 1 && k < 5 ? b : k === 1 ? a : c; };
   $('lvBrand').innerHTML = '<span class="brand-ic">' + UI.logo + '</span><span>forms</span>';
+  UI.paintLogo();
   const id = new URLSearchParams(location.search).get('id') || '';
   const sb = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
   const fail = (title, text, link) => {
