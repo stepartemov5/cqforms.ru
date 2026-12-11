@@ -23,7 +23,7 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .intro-description{color:var(--muted);font-size:clamp(16px,1.25vw,19px);line-height:1.6}
 .intro-auth{display:grid;justify-items:start;gap:12px;width:100%}
 
-.provider-btn{display:inline-flex;align-items:center;gap:12px;width:max-content;max-width:100%;height:58px;padding:0 18px;white-space:nowrap}
+.provider-btn{display:inline-flex;align-items:center;gap:12px;width:max-content;min-width:284px;max-width:100%;height:58px;padding:0 22px;white-space:nowrap}
 .provider-btn .provider-ic{position:relative;display:grid;place-items:center;flex:none;width:34px;height:34px}
 .provider-btn .provider-copy{display:flex;align-items:center;flex:none;min-width:0}
 .provider-btn .provider-lbl{display:block;width:auto;margin:0;white-space:nowrap}
