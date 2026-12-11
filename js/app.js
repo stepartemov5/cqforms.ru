@@ -688,15 +688,15 @@
 
   const ACCENTS = [
     ['mono', 'Обсидиан', ['#f2f4f7', '#13161b']],
-    ['flame', 'Терракота', ['#ff7448', '#ff5520']],
-    ['indigo', 'Ирис', ['#818cf8', '#4f46e5']],
-    ['blue', 'Фьорд', ['#6690ff', '#2962ff']],
-    ['violet', 'Вереск', ['#b6a2ff', '#8b5cf6']],
-    ['teal', 'Бирюза', ['#5eead4', '#0d9488']],
-    ['mint', 'Шалфей', ['#7fe0c0', '#2fa889']],
-    ['cobalt', 'Лазурит', ['#8eabff', '#315fe8']],
-    ['amber', 'Охра', ['#fbd438', '#e0a800']],
-    ['rose', 'Шиповник', ['#fda4af', '#e11d48']]
+    ['flame', 'Терракота', ['#f18a65', '#e56b45']],
+    ['indigo', 'Ирис', ['#a6a9ff', '#675bd6']],
+    ['blue', 'Фьорд', ['#8db1ff', '#4776d4']],
+    ['violet', 'Вереск', ['#c1a9f2', '#9568d4']],
+    ['teal', 'Бирюза', ['#80dcd1', '#168f86']],
+    ['mint', 'Шалфей', ['#9bdcc2', '#3b9d7d']],
+    ['cobalt', 'Лазурит', ['#a2bbff', '#4268c8']],
+    ['amber', 'Охра', ['#f1d27b', '#c18a34']],
+    ['rose', 'Шиповник', ['#f2adba', '#d64d70']]
   ];
   C.ACCENTS = ACCENTS;
   const renderProfile = () => {
@@ -908,11 +908,14 @@
     }
     const descIn = $('orgDesc');
     if (descIn) {
-      descIn.oninput = () => {
+      const syncDescSave = () => {
         descIn.classList.remove('is-invalid');
         descIn.removeAttribute('aria-invalid');
-        $('orgDescSave').disabled = descIn.value.trim() === (o.description || '');
+        const value = descIn.value.trim();
+        $('orgDescSave').disabled = !!value && value === (o.description || '');
       };
+      syncDescSave();
+      descIn.oninput = syncDescSave;
       $('orgDescSave').onclick = e => withBusy(e.currentTarget, async () => {
         const v = descIn.value.trim();
         if (!v) {
