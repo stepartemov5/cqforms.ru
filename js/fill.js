@@ -283,7 +283,7 @@
     if (s.once && !s.login) store.set(doneKey, '1');
     const again = !s.once && !s.login;
     const score = res.max != null ? `<div class="score"><b>${fmtN(res.score)}</b><span>из ${fmtN(res.max)} ${plural(res.max, 'балла', 'баллов', 'баллов')}</span></div>` : '';
-    box.innerHTML = `<section class="card fill-msg done"><i class="bx bx-check-circle"></i><h1>${esc(s.thanks ? 'Готово' : 'Спасибо!')}</h1><p class="mut pre">${esc(s.thanks || 'Ответ записан.')}</p>${score}${reviewHtml(res)}${again ? '<button class="btn" type="button" id="again">Отправить ещё один ответ</button>' : ''}</section>`;
+    box.innerHTML = `<section class="card fill-msg done"><i class="bx bx-check-circle"></i><h1>${esc(s.thanks ? 'Готово' : 'Ответ принят')}</h1><p class="mut pre">${esc(s.thanks || 'Ваш ответ успешно отправлен.')}</p>${score}${reviewHtml(res)}${again ? '<button class="btn" type="button" id="again">Заполнить форму ещё раз</button>' : ''}</section>`;
     document.getElementById('again')?.addEventListener('click', () => location.reload());
     scrollTo({ top: 0 });
     postHeight();
