@@ -177,9 +177,10 @@
     const orgGrid = trigger?.closest('.org-card')?.parentElement;
     const row = trigger?.closest('.qc,.frow,.srow,.mrow,.dz-row,.org-card,.rcard,.rrow');
     const list = row?.closest('.slist');
+    const group = list?.closest('.sgroup');
     const anchor = orgGrid?.classList.contains('org-grid')
       ? orgGrid
-      : list || row || trigger?.parentElement;
+      : group || list || row || trigger?.parentElement;
     if (anchor?.isConnected && anchor.parentElement && !d.contains(anchor)) {
       anchor.parentElement.insertBefore(d, anchor.nextSibling);
     } else {
@@ -673,6 +674,7 @@
     if (!S.form) return;
     syncTitleSize();
     S.form.title = e.currentTarget.value;
+    $('fContext').textContent = `${S.form.title || 'Без названия'} • ${org()?.name || 'Организация'}`;
     document.title = `${S.form.title || 'Без названия'} · forms`;
     save();
   });
@@ -728,7 +730,7 @@
     document.dispatchEvent(new Event('themechange'));
     renderProfile();
   };
-  document.addEventListener('themechange', () => { if (route === 'profile') renderProfile(); if (route === 'form' && tab === 'answers') results.render(); });
+  document.addEventListener('themechange', () => { if (route === 'profile') renderProfile(); if (route === 'form' && tab === 'answers') results.render(); if (route === 'form' && tab === 'settings') share.renderSettings(); });
   const saveMeta = async data => {
     const { data: res, error } = await sb.auth.updateUser({ data });
     if (error) throw error;
