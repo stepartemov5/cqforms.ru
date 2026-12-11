@@ -1,4 +1,4 @@
-.landing-page{background:radial-gradient(960px 440px at 84% -8%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%),var(--bg)}
+.landing-page{background:var(--bg)}
 #topLogin,.header-login,#ctaLogin,.cta-login,.provider-btn,.btn,.icon-btn{transform:none!important}
 #topLogin:active,.header-login:active,#ctaLogin:active,.cta-login:active,.provider-btn:active,.btn:active,.icon-btn:active{transform:none!important}
 .cta-login .bx-right-arrow-alt{display:none!important}
