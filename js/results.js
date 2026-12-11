@@ -71,7 +71,7 @@ window.FormResults = C => {
       const rows = [...counts].map(([id, c]) => ({ id, label: optLabel(q, id), c, good: (q.quiz?.correct || []).includes(id) }));
       if (otherN || q.other) rows.push({ id: '=', label: 'Другое', c: otherN });
       const max = Math.max(1, ...rows.map(r => r.c));
-      bodyHtml = `<ol class="rk">${rows.map(r => `<li style="--p:${Math.max(2, r.c / max * 100).toFixed(1)}%"><span class="rk-n">${quiz && r.good ? '<i class="bx bx-check good"></i>' : ''}<span>${esc(r.label)}</span></span><b>${nf(r.c)}<small>${pct(r.c, n)}%</small></b></li>`).join('')}</ol>` +
+      bodyHtml = `<ol class="rk">${rows.map(r => `<li style="--p:${r.c ? Math.max(2, r.c / max * 100).toFixed(1) : 0}%"><span class="rk-n">${quiz && r.good ? '<i class="bx bx-check good"></i>' : ''}<span>${esc(r.label)}</span></span><b>${nf(r.c)}<small>${pct(r.c, n)}%</small></b></li>`).join('')}</ol>` +
         (others.length ? `<div class="others"><span class="lbl">свои варианты</span>${[...new Set(others)].slice(0, 12).map(o => `<span class="chip-a">${esc(o)}</span>`).join('')}</div>` : '');
     } else if (q.type === 'scale') {
       const min = L.num(q.min) ?? 1, max = L.num(q.max) ?? 5;
