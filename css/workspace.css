@@ -956,3 +956,88 @@ html.sheet-on{overflow:hidden}
   .org-btn .org-ava{width:23px;height:23px}
   .org-btn-copy b{font-size:12px}
 }
+
+
+/* compact organization control aligned with theme controls */
+@media(max-width:860px){
+  .app-sidebar{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"brand org actions";
+    column-gap:9px;
+    padding:10px 12px;
+  }
+  .org-switch{
+    position:relative;
+    width:100%;
+    min-width:0;
+    max-width:190px;
+    justify-self:end;
+    margin:0;
+    gap:0;
+  }
+  .org-btn{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    width:100%;
+    min-width:0;
+    height:32px;
+    min-height:32px;
+    padding:2px 7px;
+    gap:6px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--surface-2);
+    color:var(--text);
+    transition:background-color .18s var(--ease),border-color .18s var(--ease);
+  }
+  .org-btn:hover{background:var(--hover);border-color:var(--line-strong)}
+  .org-btn .org-ava{width:22px;height:22px;border-radius:6px;flex:none}
+  .org-btn-copy{flex:1;min-width:0;max-width:none;gap:0}
+  .org-btn-copy b{font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .org-chevron{margin-left:auto;font-size:14px}
+  .theme-seg{height:32px;padding:2px;gap:0;border-radius:10px}
+  .theme-seg button{width:27px;height:26px;border-radius:7px}
+  .org-switch-panel{
+    position:absolute;
+    top:calc(100% + 7px);
+    left:0;
+    z-index:280;
+    display:grid;
+    grid-template-rows:0fr;
+    width:min(290px,calc(100vw - 20px));
+    min-width:0;
+    max-width:calc(100vw - 20px);
+    max-height:none;
+    padding:0;
+    overflow:hidden;
+    border:0;
+    border-radius:13px;
+    background:transparent;
+    opacity:0;
+    pointer-events:none;
+    filter:drop-shadow(0 8px 20px rgba(0,0,0,.14));
+    transition:grid-template-rows .2s var(--ease),opacity .16s var(--ease);
+  }
+  .org-switch-panel.open{grid-template-rows:1fr;opacity:1;pointer-events:auto}
+  .org-switch-panel-in{
+    min-height:0;
+    padding:7px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:13px;
+    background:var(--surface);
+  }
+  .org-options{display:grid;gap:3px;max-height:min(42vh,300px);padding:0;overflow-y:auto}
+  .org-option{min-height:42px;padding:6px 8px;border-radius:9px}
+  .org-option[aria-pressed=true]{background:var(--accent-subtle)}
+  .org-switch-settings{margin-top:6px;padding:9px 8px 3px}
+}
+@media(max-width:380px){
+  .app-sidebar{column-gap:7px;padding-inline:10px}
+  .org-switch{max-width:150px}
+  .org-btn{padding-inline:5px;gap:5px}
+  .org-btn .org-ava{width:21px;height:21px}
+  .org-btn-copy b{font-size:11.5px}
+  .theme-seg button{width:24px}
+}
