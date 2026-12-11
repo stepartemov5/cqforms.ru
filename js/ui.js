@@ -3,7 +3,7 @@
   const R = root.dataset.root || '';
   const head = document.head;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const logo = '<svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="var(--logo-bg)"/><rect x="14" y="18" width="20" height="12" rx="4.5" stroke="var(--logo-fg)"/><path d="M20.5 22V26" stroke="var(--logo-fg)"/></svg>';
+  const logo = '<svg data-cq-logo viewBox="0 0 48 48" width="32" height="32" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13"/><rect x="14" y="18" width="20" height="12" rx="4.5"/><path d="M20.5 22V26"/></svg>';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
   let tEl = null, tTimer = null;
@@ -307,8 +307,20 @@
 
   const sysLight = matchMedia('(prefers-color-scheme: light)');
   const resolve = m => m === 'system' ? (sysLight.matches ? 'light' : 'dark') : m;
+  const paintLogo = () => {
+    const dark = root.dataset.theme === 'dark';
+    const bg = dark ? '#d0d1d4' : '#303238';
+    const fg = dark ? '#191a1e' : '#ffffff';
+    document.querySelectorAll('svg[data-cq-logo]').forEach(svg => {
+      const rects = svg.querySelectorAll('rect');
+      if (rects[0]) rects[0].setAttribute('fill', bg);
+      if (rects[1]) rects[1].setAttribute('stroke', fg);
+      svg.querySelectorAll('path').forEach(path => path.setAttribute('stroke', fg));
+    });
+  };
   const paintTheme = () => {
     const dark = root.dataset.theme === 'dark';
+    paintLogo();
     if (favicon) {
       const bg = dark ? '#d0d1d4' : '#303238';
       const fg = dark ? '#191a1e' : '#ffffff';
@@ -323,6 +335,7 @@
     paintTheme();
     document.dispatchEvent(new Event('themechange'));
   };
+  UI.paintLogo = paintLogo;
   UI.themeMode = themeMode;
   UI.setTheme = mode => {
     try { localStorage.setItem('theme', mode); } catch (e) {}
