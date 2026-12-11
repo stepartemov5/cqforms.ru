@@ -875,3 +875,84 @@ html.sheet-on{overflow:hidden}
   .org-btn-copy{max-width:calc(29vw - 47px)}
   .theme-seg button{width:24px}
 }
+
+
+/* organization switcher layout correction */
+@media(max-width:860px){
+  .app-sidebar{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"brand org actions";
+    align-items:center;
+    column-gap:10px;
+    row-gap:0;
+  }
+  .app-sidebar>.sidebar-top>.brand{
+    padding:0;
+    white-space:nowrap;
+  }
+  .org-switch{
+    width:100%;
+    min-width:0;
+    max-width:none;
+    justify-self:stretch;
+    margin:0;
+    gap:5px;
+  }
+  .org-btn{
+    display:flex;
+    align-items:center;
+    width:100%;
+    min-width:0;
+    min-height:40px;
+    height:40px;
+    padding:5px 9px;
+    gap:8px;
+    border:1px solid var(--line);
+    border-radius:11px;
+    background:var(--surface-2);
+  }
+  .org-btn .org-ava{width:26px;height:26px;flex:none}
+  .org-btn-copy{flex:1;min-width:0;max-width:none}
+  .org-btn-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .org-chevron{flex:none;margin-left:auto}
+  .org-switch-panel{
+    position:static;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    padding-top:5px;
+    overflow:hidden;
+  }
+  .org-switch-panel-in{
+    padding:7px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--surface-2);
+  }
+  .org-options{
+    display:grid;
+    gap:3px;
+    max-height:min(42vh,300px);
+    padding:0;
+    overflow-y:auto;
+  }
+  .org-option{
+    min-height:42px;
+    padding:6px 8px;
+    border-radius:8px;
+  }
+  .org-option[aria-pressed=true]{background:var(--accent-subtle)}
+  .org-switch-settings{
+    margin-top:6px;
+    padding:9px 8px 3px;
+  }
+}
+@media(max-width:380px){
+  .app-sidebar{grid-template-columns:auto minmax(0,1fr) auto;column-gap:7px;padding-inline:10px}
+  .app-sidebar>.sidebar-top>.brand{padding:0;gap:5px}
+  .app-sidebar .brand-name{font-size:14px}
+  .app-sidebar>.sidebar-top>.brand .brand-ic{width:29px;height:29px}
+  .org-btn{padding-inline:6px;gap:5px}
+  .org-btn .org-ava{width:23px;height:23px}
+  .org-btn-copy b{font-size:12px}
+}
