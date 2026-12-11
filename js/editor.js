@@ -200,7 +200,7 @@ window.FormEditor = C => {
     el.querySelectorAll('textarea').forEach(autosize);
     scrollTo({ top: scroll });
     if (focusNext) {
-      const t = el.querySelector(focusNext);
+      const t = focusNext === '#fTitle' ? document.getElementById('fTitle') : el.querySelector(focusNext);
       focusNext = null;
       if (t) { t.focus({ preventScroll: false }); if (t.setSelectionRange) t.setSelectionRange(t.value.length, t.value.length); }
     }
@@ -272,6 +272,10 @@ window.FormEditor = C => {
     const f = t.dataset.f; if (!f) return;
     if (f === 'title' || f === 'description') {
       if (t.value) q[f] = t.value; else delete q[f];
+      if (f === 'title') {
+        const item = pane().querySelector(`.ol-list [data-go="${q.id}"] ${q.type === 'section' ? 'span' : '.ol-t'}`);
+        if (item) item.textContent = q.title || (q.type === 'section' ? 'Раздел без названия' : 'Без названия');
+      }
       return save();
     }
     if (f === 'min_label' || f === 'max_label') { if (t.value.trim()) q[f] = t.value; else delete q[f]; return save(); }
@@ -546,6 +550,6 @@ window.FormEditor = C => {
 
   return {
     render: () => { wire(); render(); },
-    focusFirst: () => { focusNext = '.qh-title'; }
+    focusFirst: () => { focusNext = '#fTitle'; }
   };
 };
