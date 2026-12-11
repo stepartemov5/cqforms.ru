@@ -629,11 +629,16 @@
     S.form = data; S.responses = null; setSaveState('');
     return true;
   };
+  const syncTitleSize = () => {
+    const titleField = $('fTitle');
+    titleField.size = Math.max(1, (titleField.value || titleField.placeholder || '').length + 1);
+  };
   const renderFormHead = () => {
     const f = S.form; if (!f) return;
     const st = statusOf(f);
     const titleField = $('fTitle');
     if (document.activeElement !== titleField) titleField.value = f.title || '';
+    syncTitleSize();
     const qn = f.questions.filter(q => q.type !== 'section').length;
     $('fSub').innerHTML = `<span class="st ${STATUS[st][1]}">${STATUS[st][0]}</span><span>${nf(qn)} ${plural(qn, 'вопрос', 'вопроса', 'вопросов')}</span>${f.settings?.quiz ? '<span class="tagx"><i class="bx bx-trophy"></i>Тест</span>' : ''}`;
     $('fOpen').href = formLink(f);
@@ -664,6 +669,7 @@
   };
   $('fTitle').addEventListener('input', e => {
     if (!S.form) return;
+    syncTitleSize();
     S.form.title = e.currentTarget.value;
     document.title = `${S.form.title || 'Без названия'} · forms`;
     save();
