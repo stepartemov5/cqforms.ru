@@ -243,3 +243,21 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .provider-btn.loading:hover .provider-arrow{transform:none}
 .provider-btn:disabled{cursor:wait;opacity:.82}
 @media(max-width:420px){.provider-btn{height:56px}}
+
+.provider-btn{position:relative;height:58px;padding:0 14px 0 17px;gap:13px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:none;transition:border-color .18s var(--ease),background-color .18s var(--ease)}
+.provider-btn::before,.provider-btn::after{display:none}
+.provider-btn::after{content:"";position:absolute;top:10px;bottom:10px;left:0;display:block;width:3px;border-radius:0 3px 3px 0;background:#fc3f1d;opacity:.95}
+.provider-btn:hover:where(:not(:disabled)){border-color:color-mix(in srgb,#fc3f1d 58%,var(--line-strong));background:var(--surface-2);color:var(--text)}
+.provider-btn:active:where(:not(:disabled)){background:var(--surface-3)}
+.provider-btn:focus-visible{outline:2px solid #fc3f1d;outline-offset:3px}
+.provider-ic{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:0;background:transparent}
+.provider-ic svg{display:block;width:26px;height:26px}
+.provider-copy{display:flex;align-items:center;flex:1;min-width:0}
+.provider-lbl{color:var(--text);font:600 15px/1.2 var(--ui);letter-spacing:0}
+.provider-arrow{display:grid!important;place-items:center;flex:none;width:30px;height:30px;margin-left:auto;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);font-size:17px;transition:border-color .18s var(--ease),background-color .18s var(--ease),color .18s var(--ease)}
+.provider-btn:hover .provider-arrow{border-color:#fc3f1d;background:#fc3f1d;color:#fff;transform:none}
+.provider-btn.loading .provider-ic{opacity:.55}
+.provider-btn.loading .provider-arrow{display:block!important;width:18px;height:18px;margin:0 6px;border:2px solid #fc3f1d;border-right-color:transparent;border-radius:50%;background:transparent;color:transparent;font-size:0;animation:provider-spin .7s linear infinite}
+.provider-btn.loading:hover .provider-arrow{border-color:#fc3f1d;background:transparent;transform:none}
+.provider-btn:disabled{cursor:wait;opacity:.78}
+@media(max-width:420px){.provider-btn{height:56px;padding-inline:13px}.provider-lbl{font-size:14px}}
