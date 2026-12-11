@@ -53,7 +53,7 @@
   if (error || !form) return card(...ERR.not_found);
   const previewMode = params.has('preview') || form.reason === 'draft';
   const s = form.settings || {};
-  root.dataset.accent = s.accent || 'mono'; root.dataset.lockAccent = '1';
+  root.dataset.accent = s.accent || 'mono'; root.dataset.lockAccent = '1'; document.dispatchEvent(new Event('themechange'));
   document.title = `${form.title || 'Форма'} · forms`;
   const qs = form.questions || [];
 
@@ -324,6 +324,7 @@
     ff.reset();
     box.querySelectorAll('.scale [aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', 'false'));
     box.querySelectorAll('input[type=radio]').forEach(r => { r.dataset.was = ''; });
+    box.querySelectorAll('textarea').forEach(x => { x.style.height = ''; });
     box.querySelectorAll('select').forEach(x => x.dispatchEvent(new Event('change')));
     for (const k of Object.keys(A)) delete A[k];
     for (const k of Object.keys(files)) { files[k] = []; drawFiles(qs.find(x => x.id === k)); }
