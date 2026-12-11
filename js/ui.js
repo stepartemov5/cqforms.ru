@@ -64,7 +64,7 @@
     else put(th, r);
     glideMem.set(key, r);
   };
-  const GLIDE = '.seg, .ptabs, .theme-pick, .acc-pick';
+  const GLIDE = '.seg, .ptabs, .theme-pick, .acc-pick, .theme-seg';
   const glideAll = scope => (scope.matches?.(GLIDE) ? [scope] : []).concat([...(scope.querySelectorAll?.(GLIDE) || [])]).forEach(b => glide(b));
 
   let openCs = null;
