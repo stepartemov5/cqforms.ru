@@ -8,25 +8,34 @@
 
   let tEl = null, tTimer = null;
   const tHide = () => {
+    clearTimeout(tTimer);
+    tTimer = null;
     if (!tEl) return;
-    const old = tEl; tEl = null;
+    const old = tEl;
+    tEl = null;
     old.classList.remove('show');
-    setTimeout(() => old.remove(), 300);
+    setTimeout(() => old.remove(), 240);
   };
   const toast = (text, kind = 'ok') => {
     let box = document.getElementById('toasts');
     if (!box) { box = document.createElement('div'); box.id = 'toasts'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
     if (tEl && kind !== 'bad' && tEl.classList.contains('bad')) return;
     if (!tEl) {
-      tEl = document.createElement('div');
-      tEl.innerHTML = '<span class="toast-ic"><i></i></span><span class="toast-txt"></span>';
-      box.appendChild(tEl);
-      requestAnimationFrame(() => requestAnimationFrame(() => tEl?.classList.add('show')));
+      const current = document.createElement('div');
+      current.className = 'toast ' + kind;
+      current.innerHTML = '<span class="toast-ic"><i></i></span><span class="toast-txt"></span><button class="toast-close" type="button"><i class="bx bx-x"></i></button>';
+      current.querySelector('.toast-close').addEventListener('click', tHide);
+      tEl = current;
+      box.appendChild(current);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (tEl === current && current.isConnected) current.classList.add('show');
+      }));
     }
     tEl.className = 'toast ' + kind + (tEl.classList.contains('show') ? ' show' : '');
-    tEl.querySelector('i').className = 'bx ' + (kind === 'bad' ? 'bx-error-circle' : 'bx-check');
+    tEl.querySelector('.toast-ic i').className = 'bx ' + (kind === 'bad' ? 'bx-error-circle' : 'bx-check');
     tEl.querySelector('.toast-txt').textContent = text;
-    clearTimeout(tTimer); tTimer = setTimeout(tHide, kind === 'bad' ? 4600 : 3200);
+    clearTimeout(tTimer);
+    tTimer = setTimeout(tHide, kind === 'bad' ? 4600 : 3200);
   };
 
   const glideMem = new Map();
