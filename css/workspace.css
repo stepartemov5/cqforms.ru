@@ -888,7 +888,7 @@ html.sheet-on{overflow:hidden}
     justify-items:center;
     column-gap:9px;
     row-gap:0;
-    padding:10px 12px;
+    padding:16px 12px 10px;
   }
   .sidebar-top,.sidebar-bottom,.org-switch{display:contents}
   .app-sidebar>.sidebar-top>.brand{
