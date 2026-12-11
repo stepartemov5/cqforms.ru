@@ -29,14 +29,10 @@
     const saved = localStorage.getItem('cqforms.landing.demoVote');
     if (saved !== null && /^[0-4]$/.test(saved)) demoVote = Number(saved);
   } catch {}
-  if (demoVote !== null) {
-    counts[demoVote]++;
-    demo?.querySelectorAll('.demo-scale button').forEach((x, i) => {
-      x.disabled = true;
-      x.setAttribute('aria-disabled', 'true');
-      x.setAttribute('aria-pressed', String(i === demoVote));
-    });
-  }
+  if (demoVote !== null) counts[demoVote]++;
+  demo?.querySelectorAll('.demo-scale button').forEach((x, i) => {
+    x.setAttribute('aria-pressed', String(i === demoVote));
+  });
   const paint = hot => {
     if (!demo) return;
     const total = counts.reduce((a, b) => a + b, 0), max = Math.max(...counts);
@@ -51,14 +47,20 @@
   };
   demo?.querySelector('.demo-scale').addEventListener('click', e => {
     const b = e.target.closest('button[data-v]');
-    if (!b || demoVote !== null) return;
+    if (!b) return;
     const i = +b.dataset.v - 1;
-    demoVote = i;
-    counts[i]++;
-    try { localStorage.setItem('cqforms.landing.demoVote', String(i)); } catch {}
-    demo.querySelectorAll('.demo-scale button').forEach(x => { x.disabled = true; x.setAttribute('aria-disabled', 'true'); });
-    demo.querySelectorAll('.demo-scale button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    paint(i);
+    if (demoVote === i) {
+      counts[i]--;
+      demoVote = null;
+      try { localStorage.removeItem('cqforms.landing.demoVote'); } catch {}
+    } else {
+      if (demoVote !== null) counts[demoVote]--;
+      counts[i]++;
+      demoVote = i;
+      try { localStorage.setItem('cqforms.landing.demoVote', String(i)); } catch {}
+    }
+    demo.querySelectorAll('.demo-scale button').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.v - 1 === demoVote)));
+    paint(demoVote);
   });
 
   const items = [...document.querySelectorAll('[data-rise]')];
