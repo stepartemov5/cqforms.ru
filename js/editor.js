@@ -45,6 +45,7 @@ window.FormEditor = C => {
         ${t === 'multi' ? `<div class="q-row"><span class="mut">Выбрать можно</span><span class="mut">от</span>${numIn('min_sel', q.min_sel, '1', { min: 0, max: 100 })}<span class="mut">до</span>${numIn('max_sel', q.max_sel, 'Всех', { min: 1, max: 100 })}</div>` : ''}
         <p class="hint">Можно вставить список из буфера: каждая строка станет отдельным вариантом.</p>`;
     }
+    if (t === 'range') return `<div class="q-row"><span class="mut">От</span>${numIn('min', q.min, '0')}<span class="mut">до</span>${numIn('max', q.max, '100')}</div>`;
     if (t === 'scale') {
       const min = L.num(q.min) ?? 1, max = L.num(q.max) ?? 5;
       return `<div class="q-row"><span class="mut">От</span><select class="sel sm" data-f="min">${[0, 1].map(v => `<option${v === min ? ' selected' : ''}>${v}</option>`).join('')}</select><span class="mut">до</span><select class="sel sm" data-f="max">${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<option${v === max ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
@@ -223,6 +224,7 @@ window.FormEditor = C => {
     const q = { id: uid('q'), type, title: '', required: false };
     if (L.CHOICE.includes(type)) q.options = [{ id: uid('o'), label: '' }, { id: uid('o'), label: '' }];
     if (type === 'scale') { q.min = 1; q.max = 5; }
+    if (type === 'range') { q.min = 0; q.max = 100; }
     return q;
   };
   const add = (type, at) => {
@@ -244,6 +246,7 @@ window.FormEditor = C => {
     if (type === 'select') delete q.other;
     ['min', 'max', 'min_label', 'max_label', 'min_sel', 'max_sel'].forEach(k => delete q[k]);
     if (type === 'scale') { q.min = 1; q.max = 5; }
+    if (type === 'range') { q.min = 0; q.max = 100; }
     if (wasChoice !== isChoice || !QUIZ_TYPES.includes(type)) delete q.quiz;
     if (type === 'single' || type === 'select') { if (q.quiz?.correct?.length > 1) q.quiz.correct = q.quiz.correct.slice(0, 1); }
     for (const x of qs()) if (x.logic?.q === q.id) {
@@ -296,6 +299,7 @@ window.FormEditor = C => {
     if (f === 'required') { q.required = t.checked; if (!q.required) delete q.required; return changed(false, q); }
     if (f === 'min' || f === 'max') {
       if (q.type === 'scale') { q[f] = +t.value; return changed(true); }
+      if (q.type === 'range') { setNum(q, f, t.value, -1e9, 1e9); if (q.min !== undefined && q.max !== undefined && q.max <= q.min) q.max = q.min + 1; return changed(true); }
       if (q.type === 'number') { setNum(q, f, t.value, -1e12, 1e12); return changed(false, q); }
       setNum(q, f, t.value, 1, q.type === 'long' ? 5000 : 500); if (q[f] !== undefined) q[f] = Math.round(q[f]);
       return changed(false, q);
