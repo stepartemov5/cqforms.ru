@@ -1032,3 +1032,7 @@ html.sheet-on{overflow:hidden}
   .sidebar-theme{gap:12px;padding-left:4px;padding-right:2px}
   .panel-caption{font-size:12px;line-height:1.2;letter-spacing:.01em;color:var(--subtle)}
 }
+
+
+/* keep the first settings section aligned with the team page */
+.profile-view > .t-sec:first-of-type{border-top:0}
