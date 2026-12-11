@@ -49,7 +49,7 @@ window.FormLogic = (() => {
     text: [['eq', 'равно'], ['neq', 'не равно'], ['has', 'содержит'], ['answered', 'есть ответ'], ['empty', 'нет ответа']],
     other: [['answered', 'есть ответ'], ['empty', 'нет ответа']]
   };
-  const opsFor = type => CHOICE.includes(type) ? OPS.choice : ['number', 'scale', 'date'].includes(type) ? OPS.numeric : ['text', 'long', 'email', 'phone'].includes(type) ? OPS.text : OPS.other;
+  const opsFor = type => CHOICE.includes(type) ? OPS.choice : ['number', 'scale', 'range', 'date'].includes(type) ? OPS.numeric : ['text', 'long', 'email', 'phone'].includes(type) ? OPS.text : OPS.other;
   const TYPES = {
     text: ['Короткий ответ', 'bx-text'],
     long: ['Длинный ответ', 'bx-align-left'],
@@ -57,6 +57,8 @@ window.FormLogic = (() => {
     multi: ['Несколько из списка', 'bx-checkbox-checked'],
     select: ['Выпадающий список', 'bx-list-ul'],
     scale: ['Шкала', 'bx-slider-alt'],
+    range: ['Ползунок', 'bx-slider'],
+    toggle: ['Переключатель', 'bx-toggle-right'],
     number: ['Число', 'bx-hash'],
     date: ['Дата', 'bx-calendar'],
     email: ['Почта', 'bx-envelope'],
