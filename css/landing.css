@@ -244,9 +244,8 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .provider-btn:disabled{cursor:wait;opacity:.82}
 @media(max-width:420px){.provider-btn{height:56px}}
 
-.provider-btn{position:relative;height:58px;padding:0 14px 0 17px;gap:13px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:none;transition:border-color .18s var(--ease),background-color .18s var(--ease)}
+.provider-btn{position:relative;height:58px;padding:0 14px;border:1px solid var(--line-strong);border-left:3px solid #fc3f1d;border-radius:14px;background:var(--surface);color:var(--text);box-shadow:none;transition:border-color .18s var(--ease),background-color .18s var(--ease)}
 .provider-btn::before,.provider-btn::after{display:none}
-.provider-btn::after{content:"";position:absolute;top:10px;bottom:10px;left:0;display:block;width:3px;border-radius:0 3px 3px 0;background:#fc3f1d;opacity:.95}
 .provider-btn:hover:where(:not(:disabled)){border-color:color-mix(in srgb,#fc3f1d 58%,var(--line-strong));background:var(--surface-2);color:var(--text)}
 .provider-btn:active:where(:not(:disabled)){background:var(--surface-3)}
 .provider-btn:focus-visible{outline:2px solid #fc3f1d;outline-offset:3px}
