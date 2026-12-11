@@ -655,3 +655,30 @@ html.sheet-on{overflow:hidden}
   .setp .sv .tg{max-width:100%;white-space:normal}
   .setp .srow .hint{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
+
+
+/* organization selector and profile account action */
+@media(min-width:861px){
+  .org-btn{min-height:44px;padding:6px 9px;gap:8px;border-radius:12px;background:var(--surface-2)}
+  .org-btn .org-ava{width:30px;height:30px;border-radius:9px}
+  .org-btn-copy{flex:1;gap:0}
+  .org-btn-copy b{font-size:13px}
+}
+@media(max-width:860px){
+  .org-switch{width:fit-content;max-width:100%;justify-self:start;gap:6px}
+  .org-btn{width:auto;max-width:100%;min-height:40px;padding:5px 8px;gap:8px;border-radius:11px;background:var(--surface-2)}
+  .org-btn .org-ava{width:28px;height:28px;border-radius:8px}
+  .org-btn-copy{flex:0 1 auto;max-width:min(220px,calc(100vw - 112px))}
+  .org-btn-copy b{font-size:12.5px}
+  .org-chevron{font-size:16px}
+  .org-switch-panel{width:min(320px,calc(100vw - 28px));max-width:calc(100vw - 28px)}
+}
+.profile-actions{display:flex;align-items:center;flex:none;min-width:0}
+.profile-actions .btn{width:auto}
+.profile-account-actions{display:flex;justify-content:flex-start;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.profile-account-actions .profile-logout{--b-bg:transparent;--b-bd:var(--line);--b-fg:var(--muted);min-height:38px;padding-inline:12px}
+.profile-account-actions .profile-logout:hover:where(:not(:disabled)){--b-bg:color-mix(in srgb,var(--bad) 9%,var(--surface));--b-bd:color-mix(in srgb,var(--bad) 45%,var(--line));--b-fg:var(--bad)}
+@media(max-width:620px){
+  .profile-account-actions{margin-top:12px;padding-top:12px}
+  .profile-account-actions .profile-logout{width:100%;justify-content:center}
+}
