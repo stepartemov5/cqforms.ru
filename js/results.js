@@ -81,6 +81,13 @@ window.FormResults = C => {
       const top = Math.max(1, ...counts);
       bodyHtml = `<div class="scale-sum"><div class="sc-avg"><b>${n ? fmtN(sum / n) : 'нет'}</b><span>в среднем из ${max}</span></div><div class="sc-bars">${counts.map((c, i) => `<div class="sc-col"><span class="sc-c">${c ? nf(c) : ''}</span><i style="height:${Math.max(3, c / top * 100)}%"></i><span class="sc-k">${min + i}</span></div>`).join('')}</div></div>` +
         (q.min_label || q.max_label ? `<div class="sc-labels"><span>${esc(q.min_label || '')}</span><span>${esc(q.max_label || '')}</span></div>` : '');
+    } else if (q.type === 'range') {
+      const nums = vals.map(Number).filter(Number.isFinite);
+      const min = L.num(q.min) ?? 0, max = L.num(q.max) ?? 100;
+      bodyHtml = nums.length ? `<div class="scale-sum"><div class="sc-avg"><b>${fmtN(nums.reduce((a, b) => a + b, 0) / nums.length)}</b><span>в среднем</span></div><div class="sc-labels"><span>${min}</span><span>${max}</span></div></div>` : '';
+    } else if (q.type === 'toggle') {
+      const yes = vals.filter(Boolean).length, no = n - yes;
+      bodyHtml = `<ol class="rk"><li><span class="rk-n">Да</span><b>${nf(yes)}<small>${pct(yes, n)}%</small></b></li><li><span class="rk-n">Нет</span><b>${nf(no)}<small>${pct(no, n)}%</small></b></li></ol>`;
     } else if (q.type === 'number') {
       const nums = vals.map(Number).filter(Number.isFinite);
       bodyHtml = nums.length ? `<div class="num-sum">${[['среднее', nums.reduce((a, b) => a + b, 0) / nums.length], ['медиана', median(nums)], ['минимум', Math.min(...nums)], ['максимум', Math.max(...nums)]].map(([l, v]) => `<div><span class="lbl">${l}</span><b>${fmtN(v)}</b></div>`).join('')}</div>` : '';
@@ -109,7 +116,7 @@ window.FormResults = C => {
       return a === b;
     }
     const acc = q.quiz?.accept || [];
-    if (q.type === 'number' || q.type === 'scale') return acc.some(x => L.num(x) !== null && L.num(x) === Number(v));
+    if (q.type === 'number' || q.type === 'scale' || q.type === 'range') return acc.some(x => L.num(x) !== null && L.num(x) === Number(v));
     return acc.some(x => x.trim().toLowerCase() === String(v).trim().toLowerCase());
   };
 
