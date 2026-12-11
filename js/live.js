@@ -17,7 +17,7 @@
   if (!session) return fail('Нужно войти', 'Живой экран открывается из аккаунта forms.', '../');
   const { data: form } = await sb.from('forms').select('id, slug, title, questions, settings, status').eq('id', id).maybeSingle();
   if (!form) return fail('Форма не нашлась', 'Её удалили или к ней нет доступа.', '../dashboard/');
-  root.dataset.accent = form.settings?.accent || 'mono'; root.dataset.lockAccent = '1';
+  root.dataset.accent = form.settings?.accent || 'mono'; root.dataset.lockAccent = '1'; document.dispatchEvent(new Event('themechange'));
   document.title = `${form.title || 'Без названия'} · живой экран`;
   const link = new URL('../f/' + form.slug, location.href).href;
   const qr = qrcode(0, 'M'); qr.addData(link); qr.make();
