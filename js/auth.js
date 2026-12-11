@@ -59,18 +59,6 @@
       ready();
     }
   };
-  const yandexButton = document.getElementById('yandex');
-  if (yandexButton) {
-    const clearPressed = () => yandexButton.classList.remove('pressed');
-    yandexButton.addEventListener('pointerdown', () => yandexButton.classList.add('pressed'));
-    document.addEventListener('pointerup', clearPressed, true);
-    document.addEventListener('pointercancel', clearPressed, true);
-    yandexButton.addEventListener('keydown', e => {
-      if (e.key === ' ' || e.key === 'Enter') yandexButton.classList.add('pressed');
-    });
-    yandexButton.addEventListener('keyup', clearPressed);
-    yandexButton.addEventListener('blur', clearPressed);
-  }
   buttons.forEach(button => button.addEventListener('click', beginLogin));
 
   sb.auth.onAuthStateChange((event, session) => {
