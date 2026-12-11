@@ -24,7 +24,8 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .intro-auth{display:grid;justify-items:start;gap:12px;width:100%}
 
 .provider-btn{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;height:58px;padding:0 18px;border:1px solid var(--accent);border-radius:14px;background:transparent;color:var(--accent-fg);box-shadow:none;font:600 15px/1.2 var(--ui);letter-spacing:0;text-align:left;cursor:pointer;transform:none;-webkit-user-select:none;user-select:none;transition:background-color .2s var(--ease),border-color .2s var(--ease),opacity .2s var(--ease),scale .16s var(--ease)}
-.provider-btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--accent);transform:scale(1);transition:transform .18s var(--ease),background-color .2s var(--ease)}
+.provider-btn::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:var(--accent);transform:scale(1);transition:transform .18s var(--ease),background-color .2s var(--ease)}
+.provider-btn>*{position:relative;z-index:1}
 .provider-btn::after{display:none}
 .provider-btn:hover:where(:not(:disabled)){border-color:color-mix(in srgb,var(--accent) 88%,var(--text));color:var(--accent-fg)}
 .provider-btn:hover:where(:not(:disabled))::before{background:color-mix(in srgb,var(--accent) 88%,var(--text))}
@@ -40,7 +41,7 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .provider-arrow{position:relative;display:grid!important;place-items:center;flex:none;width:30px;height:30px;margin-left:auto;border:1px solid color-mix(in srgb,var(--bg) 24%,transparent);border-radius:50%;background:transparent;color:color-mix(in srgb,var(--bg) 78%,transparent);font-size:17px;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
 .provider-btn:hover:where(:not(:disabled)) .provider-arrow{border-color:var(--bg);background:var(--bg);color:var(--text);transform:translateX(2px)}
 .provider-btn.loading .provider-ic{opacity:1}
-.provider-btn.loading .provider-ic::after{content:"";position:absolute;width:19px;height:19px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:provider-spin .7s linear infinite}
+.provider-btn.loading .provider-ic::after{content:"";position:absolute;z-index:2;width:19px;height:19px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:provider-spin .7s linear infinite;pointer-events:none}
 .provider-btn.loading .provider-ic svg{opacity:0}
 @keyframes provider-spin{to{transform:rotate(360deg)}}
 .terms{max-width:48ch;color:var(--muted);font-size:12.5px;line-height:1.55}
