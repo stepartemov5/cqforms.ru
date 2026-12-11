@@ -24,7 +24,19 @@
   const counts = [4, 7, 19, 46, 52];
   const avgFmt = new Intl.NumberFormat('ru', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const word = n => { const m = n % 100, k = n % 10; return m > 10 && m < 20 ? 'ответов' : k === 1 ? 'ответ' : k > 1 && k < 5 ? 'ответа' : 'ответов'; };
-  let demoVoted = false;
+  let demoVote = null;
+  try {
+    const saved = localStorage.getItem('cqforms.landing.demoVote');
+    if (saved !== null && /^[0-4]$/.test(saved)) demoVote = Number(saved);
+  } catch {}
+  if (demoVote !== null) {
+    counts[demoVote]++;
+    demo?.querySelectorAll('.demo-scale button').forEach((x, i) => {
+      x.disabled = true;
+      x.setAttribute('aria-disabled', 'true');
+      x.setAttribute('aria-pressed', String(i === demoVote));
+    });
+  }
   const paint = hot => {
     if (!demo) return;
     const total = counts.reduce((a, b) => a + b, 0), max = Math.max(...counts);
@@ -39,10 +51,11 @@
   };
   demo?.querySelector('.demo-scale').addEventListener('click', e => {
     const b = e.target.closest('button[data-v]');
-    if (!b || demoVoted) return;
-    demoVoted = true;
+    if (!b || demoVote !== null) return;
     const i = +b.dataset.v - 1;
+    demoVote = i;
     counts[i]++;
+    try { localStorage.setItem('cqforms.landing.demoVote', String(i)); } catch {}
     demo.querySelectorAll('.demo-scale button').forEach(x => { x.disabled = true; x.setAttribute('aria-disabled', 'true'); });
     demo.querySelectorAll('.demo-scale button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     paint(i);
