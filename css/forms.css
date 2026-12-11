@@ -603,6 +603,13 @@ input[type=date].fi{color-scheme:inherit;max-width:260px}
 .ch>span{overflow-wrap:anywhere}
 .ch.other{flex-wrap:wrap}
 .other-in{flex:1;min-width:160px;min-height:38px;padding:6px 10px}
+.range-control{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:14px}
+.range-input{width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
+.range-control output{display:grid;place-items:center;min-height:38px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-variant-numeric:tabular-nums;font-weight:600}
+.fill-toggle{width:max-content;max-width:100%}
+.fill-toggle i{width:46px;height:28px}
+.fill-toggle i::after{width:22px;height:22px}
+.fill-toggle input:checked+i::after{transform:translateX(18px)}
 .scale{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
 .scale button{height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:600 16px var(--mono);cursor:pointer;transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
 .scale button:hover{border-color:var(--accent);background:var(--surface-2)}
