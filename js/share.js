@@ -161,7 +161,7 @@ window.FormShare = C => {
         <p class="mut">Страница для проектора: большой QR-код и результаты, которые меняются сразу после каждого ответа. Лучше всего работает с вопросами «один из списка», «несколько» и шкалой.</p></article>
       <article class="card"><div class="ib-h"><h3><i class="bx bx-code-alt"></i> Встроить на сайт</h3><button class="btn sm" type="button" data-copy="embed"><i class="bx bx-copy"></i><span>Скопировать</span></button></div>
         <p class="mut">Код для страницы сайта: форма появится прямо на ней.</p>
-        <pre class="code" id="shEmbed">${esc(`<iframe src="${link}?embed=1" width="100%" height="760" style="border:0;max-width:760px" loading="lazy"></iframe>`)}</pre></article>
+        <pre class="code" id="shEmbed">${esc(`<iframe src="${link}?embed=1" width="100%" height="760" style="display:block;width:100%;max-width:760px;height:760px;border:0" loading="eager" title="Форма"></iframe>`)}</pre></article>
       <article class="card own"><div class="ib-h"><h3><i class="bx bx-code-block"></i> Своя форма на сайте</h3>${editor ? tg('site', s.site, s.site ? 'Включено' : 'Выключено') : ''}</div>
         <p class="mut">Для сайтов, где форма уже свёрстана. Заявки с неё попадут сюда так же, как ответы по ссылке, вместе с файлами.</p>
         <div id="sitePanel" class="own-panel${s.site ? ' open' : ''}"${s.site ? '' : ' inert'}>
