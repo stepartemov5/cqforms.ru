@@ -881,10 +881,10 @@ html.sheet-on{overflow:hidden}
 @media(max-width:860px){
   .app-sidebar{
     display:grid;
-    grid-template-columns:auto minmax(0,132px) auto auto;
+    grid-template-columns:auto minmax(0,1fr) auto auto;
     grid-template-rows:auto auto;
     align-items:center;
-    justify-content:center;
+    justify-content:stretch;
     justify-items:center;
     column-gap:9px;
     row-gap:0;
@@ -911,7 +911,6 @@ html.sheet-on{overflow:hidden}
     align-items:center;
     justify-self:center;
     width:100%;
-    max-width:132px;
     min-width:0;
     height:32px;
     min-height:32px;
