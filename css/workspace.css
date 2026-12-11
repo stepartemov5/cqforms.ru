@@ -821,3 +821,53 @@ html.sheet-on{overflow:hidden}
   .org-btn-copy b{font-size:12px}
   .side-nav{padding-inline:7px}
 }
+
+
+@media(max-width:860px){
+  .app-sidebar{
+    grid-template-columns:minmax(0,1fr) auto auto;
+    column-gap:9px;
+  }
+  .org-switch{
+    width:fit-content;
+    max-width:min(190px,32vw);
+    justify-self:end;
+    margin-right:2px;
+  }
+  .org-btn{
+    width:fit-content;
+    min-width:0;
+    min-height:32px;
+    height:32px;
+    padding:2px 7px;
+    gap:6px;
+    border-radius:9px;
+  }
+  .org-btn .org-ava{
+    width:22px;
+    height:22px;
+    border-radius:6px;
+  }
+  .org-btn-copy{
+    flex:0 1 auto;
+    max-width:calc(min(190px,32vw) - 54px);
+  }
+  .org-btn-copy b{font-size:12px}
+  .org-chevron{font-size:15px}
+  .theme-seg{
+    height:32px;
+    padding:2px;
+  }
+  .theme-seg button{
+    width:27px;
+    height:26px;
+  }
+}
+@media(max-width:380px){
+  .app-sidebar{column-gap:7px}
+  .org-switch{max-width:29vw;margin-right:1px}
+  .org-btn{padding-inline:5px;gap:4px}
+  .org-btn .org-ava{width:21px;height:21px}
+  .org-btn-copy{max-width:calc(29vw - 47px)}
+  .theme-seg button{width:24px}
+}
