@@ -630,3 +630,28 @@ html.sheet-on{overflow:hidden}
   .theme-seg button{width:28px}
   .account-button{width:34px;min-width:34px}
 }
+
+
+/* compact organization switcher and mobile settings layout */
+@media(min-width:861px){
+  .org-btn{min-height:52px;padding:7px 9px;border-radius:13px;gap:8px}
+  .org-btn .org-ava{width:32px;height:32px;border-radius:10px}
+  .org-btn-copy{gap:1px}
+  .org-btn-copy b{font-size:13px}
+  .org-btn-copy small{font-size:11px}
+}
+@media(max-width:860px){
+  .org-switch{width:min(100%,260px);justify-self:start}
+  .org-btn{min-height:40px;padding:5px 8px;gap:8px;border-radius:12px}
+  .org-btn .org-ava{width:30px;height:30px;border-radius:9px}
+  .org-btn-copy b{font-size:12.5px}
+  .org-chevron{font-size:16px}
+  .org-switch-panel{max-width:min(320px,calc(100vw - 28px))}
+  .setp .srow{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px}
+  .setp .sl,.setp .sv,.setp .sv *{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .setp .sv>.seg{display:flex;flex-wrap:wrap;align-items:stretch;width:100%;height:auto;max-width:100%;gap:4px}
+  .setp .sv>.seg>button{flex:1 1 auto;min-width:0;max-width:100%;height:auto;min-height:36px;padding:8px 9px;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.3}
+  .setp .sv>.row-in,.setp .sv>.row-in input,.setp .sv>input,.setp .sv>.field,.setp .sv>.field textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+  .setp .sv .tg{max-width:100%;white-space:normal}
+  .setp .srow .hint{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
