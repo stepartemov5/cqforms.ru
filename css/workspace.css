@@ -1036,3 +1036,7 @@ html.sheet-on{overflow:hidden}
 
 /* keep the first settings section aligned with the team page */
 .profile-view > .t-sec:first-of-type{border-top:0}
+
+
+/* align the editable form title with team and settings page headings */
+.f-title-input{font-size:clamp(30px,2.6vw,39px);line-height:1.08}
