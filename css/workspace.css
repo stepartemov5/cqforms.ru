@@ -564,3 +564,8 @@ html.sheet-on{overflow:hidden}
   .setp .sv .tg{max-width:100%;flex-wrap:wrap}
   .setp .srow .hint{overflow-wrap:anywhere}
 }
+
+.f-title-field{width:fit-content;max-width:min(100%,760px)}
+.f-title-input{width:auto;flex:0 1 auto;max-width:calc(100% - 26px);min-width:1ch;padding-right:8px}
+.f-title-field>.bx{position:static;flex:none;margin-left:7px;opacity:0}
+.f-title-field:hover>.bx,.f-title-input:focus+.bx{opacity:.75}
