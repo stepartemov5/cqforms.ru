@@ -775,40 +775,56 @@ html.sheet-on{overflow:hidden}
   .side-panel{display:none!important}
   .side-nav{
     position:fixed;
-    right:0;
-    bottom:0;
-    left:0;
+    right:12px;
+    bottom:calc(8px + env(safe-area-inset-bottom));
+    left:12px;
     z-index:190;
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    width:100%;
-    gap:4px;
-    padding:6px 10px calc(6px + env(safe-area-inset-bottom));
-    border-top:1px solid var(--line);
+    width:auto;
+    gap:5px;
+    padding:6px;
+    border:1px solid var(--line);
+    border-radius:17px;
     background:var(--surface);
+    box-shadow:0 5px 22px rgba(0,0,0,.09);
   }
   .side-nav a{
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap:3px;
+    gap:4px;
     min-width:0;
-    min-height:52px;
+    min-height:54px;
     padding:5px 4px;
-    border-radius:10px;
-    font-size:12px;
+    border-radius:12px;
+    color:var(--muted);
+    font-size:11.5px;
+    font-weight:500;
+    transition:background-color .18s var(--ease),color .18s var(--ease);
   }
-  .side-nav a>.bx{font-size:20px}
+  .side-nav a>.bx{
+    display:grid;
+    place-items:center;
+    width:34px;
+    height:27px;
+    border-radius:9px;
+    font-size:20px;
+    transition:background-color .18s var(--ease),color .18s var(--ease);
+  }
   .side-nav a[aria-current=page]{
     background:var(--accent-subtle);
     color:var(--accent-ink);
     font-weight:600;
   }
-  .side-nav a[aria-current=page]>.bx{color:var(--accent-ink)}
+  .side-nav a[aria-current=page]>.bx{
+    background:var(--accent);
+    color:var(--accent-fg);
+  }
   .app-main{
     min-height:calc(100dvh - 60px);
-    padding-bottom:calc(68px + env(safe-area-inset-bottom));
+    padding-bottom:calc(94px + env(safe-area-inset-bottom));
   }
 }
 @media(max-width:380px){
@@ -821,7 +837,9 @@ html.sheet-on{overflow:hidden}
   .org-btn{padding-inline:6px;gap:5px}
   .org-btn .org-ava{width:25px;height:25px}
   .org-btn-copy b{font-size:12px}
-  .side-nav{padding-inline:7px}
+  .side-nav{right:8px;left:8px;gap:3px;padding:5px}
+  .side-nav a{min-height:51px;font-size:11px}
+  .side-nav a>.bx{width:31px;height:25px;font-size:19px}
 }
 
 .org-switch{position:relative;display:grid;gap:6px;min-width:0}
