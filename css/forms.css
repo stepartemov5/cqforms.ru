@@ -80,7 +80,6 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .fill-foot a{color:var(--muted)}
 
 .brand{display:inline-flex;align-items:center;gap:10px;min-width:0;color:var(--text);font:600 18px/1 var(--head);letter-spacing:-.025em;text-decoration:none;user-select:none;transition:opacity .2s var(--ease)}
-.brand:hover{opacity:.82}
 .brand-ic{display:grid;place-items:center;flex:none;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--accent-ink)}
 .brand-ic svg{display:block;width:34px;height:34px}
 
