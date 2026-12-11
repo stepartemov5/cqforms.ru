@@ -28,7 +28,7 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .provider-btn::after{display:none}
 .provider-btn:hover:where(:not(:disabled)){border-color:color-mix(in srgb,var(--accent) 88%,var(--text));background:color-mix(in srgb,var(--accent) 88%,var(--text));color:var(--accent-fg)}
 
-.provider-btn:active:where(:not(:disabled)){scale:.99;background:color-mix(in srgb,var(--accent) 84%,var(--text))}
+.provider-btn:active:where(:not(:disabled)){scale:1;background:color-mix(in srgb,var(--accent) 78%,var(--text))}
 .provider-btn:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
 .provider-btn:disabled{cursor:wait;opacity:.8}
 .provider-ic{position:relative;display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:0;background:transparent;box-shadow:none;transition:opacity .2s var(--ease)}
