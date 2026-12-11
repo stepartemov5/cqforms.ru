@@ -324,7 +324,9 @@
     };
   };
   const paintLogo = () => {
-    const { bg, fg } = accentColors();
+    const { bg, fg } = root.classList.contains('landing-page') || document.body.classList.contains('landing-page')
+      ? { bg: '#d0d1d4', fg: '#191a1e' }
+      : accentColors();
     document.querySelectorAll('svg[data-cq-logo]').forEach(svg => {
       const rects = svg.querySelectorAll('rect');
       if (rects[0]) rects[0].setAttribute('fill', bg);
