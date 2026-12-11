@@ -16,7 +16,7 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .landing-brand .brand-ic svg{width:27px;height:27px}
 
 .hero{padding-top:clamp(36px,5.5vw,96px)}
-.hero h1{font:600 clamp(36px,4.9vw,84px)/1 var(--display);letter-spacing:-.045em}
+.hero h1{font:600 clamp(36px,4.9vw,84px)/1 var(--display);letter-spacing:-.045em;text-wrap:balance}
 .hero h1 span{display:block}
 .hero-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;gap:clamp(28px,4vw,72px);margin-top:clamp(32px,4vw,64px);padding-top:clamp(24px,3vw,40px);border-top:1px solid var(--line)}
 .hero-copy{display:grid;gap:28px;max-width:540px}
@@ -70,12 +70,13 @@ html.booting body.landing-page>:not(.landing-boot){visibility:hidden}
 .section-head p{max-width:56ch;color:var(--muted);font-size:clamp(16px,1.15vw,18px);line-height:1.6}
 
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin:0;padding:0;list-style:none}
-.step{display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid var(--line-strong)}
-.step-n{display:grid;place-items:center;width:32px;height:32px;margin-bottom:6px;border:1px solid var(--line-strong);border-radius:50%;color:var(--text);font:600 14px/1 var(--ui)}
+.step{display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid var(--line-strong);transition:border-color .2s var(--ease)}
+.step-n{display:grid;place-items:center;width:32px;height:32px;margin-bottom:6px;border:1px solid var(--line-strong);border-radius:50%;color:var(--text);font:600 14px/1 var(--ui);transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
 .step h3{font:600 clamp(19px,1.5vw,23px)/1.25 var(--head);letter-spacing:-.02em}
 .step>p{flex:1;max-width:46ch;color:var(--muted);font-size:15.5px;line-height:1.6}
-.frag{margin-top:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.frag{margin-top:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);transition:border-color .2s var(--ease)}
 .step>.frag{margin-top:14px}
+@media(hover:hover){.step:hover{border-top-color:var(--accent)}.step:hover .step-n{border-color:var(--accent);background:var(--accent-subtle);color:var(--accent-ink)}.step:hover .frag{border-color:var(--line-strong)}}
 .frag-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .frag-types span{display:flex;align-items:center;gap:9px;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--muted);font:500 13.5px var(--ui);white-space:nowrap;overflow:hidden}
 .frag-types span .bx{flex:none;color:var(--accent-ink);font-size:17px}
