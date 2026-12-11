@@ -569,3 +569,5 @@ html.sheet-on{overflow:hidden}
 .f-title-input{width:auto;flex:0 1 auto;max-width:calc(100% - 26px);min-width:1ch;padding-right:8px}
 .f-title-field>.bx{position:static;flex:none;margin-left:7px;opacity:0}
 .f-title-field:hover>.bx,.f-title-input:focus+.bx{opacity:.75}
+
+.f-context{min-width:0;color:var(--muted);font:500 13px/1.3 var(--ui);letter-spacing:.01em;overflow-wrap:anywhere}
