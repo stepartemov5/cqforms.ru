@@ -73,7 +73,7 @@
     if (!entry.isIntersecting) return;
     entry.target.classList.add('in');
     io.unobserve(entry.target);
-    if (entry.target === demo) setTimeout(() => paint(-1), 380);
+    if (entry.target === demo) setTimeout(() => paint(demoVote ?? -1), 380);
   }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
   items.forEach(el => io.observe(el));
 })();
