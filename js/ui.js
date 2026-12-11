@@ -360,7 +360,11 @@
     const next = resolve(mode);
     if (next === root.dataset.theme) { paintTheme(); document.dispatchEvent(new Event('themechange')); return; }
     if (document.startViewTransition && !calm()) document.startViewTransition(() => applyTheme(next));
-    else applyTheme(next);
+    else if (!calm()) {
+      root.classList.add('theme-transition');
+      applyTheme(next);
+      setTimeout(() => root.classList.remove('theme-transition'), 380);
+    } else applyTheme(next);
   };
   sysLight.addEventListener('change', () => { if (themeMode() === 'system') applyTheme(resolve('system')); });
   document.addEventListener('click', e => {
