@@ -149,7 +149,7 @@ window.FormShare = C => {
     const off = f.status !== 'open' || C.statusOf(f) !== 'open';
     const el = $('paneShare');
     el.innerHTML = `<div class="sharep">
-      ${off ? `<div class="card warn-c"><i class="bx bx-info-circle"></i><div><b>${f.status === 'draft' ? 'Форма пока черновик' : 'Форма сейчас не принимает ответы'}</b><p class="mut">${f.status === 'draft' ? 'Публичная ссылка станет доступна после публикации формы.' : 'Форма откроется по ссылке, но отправить ответ будет нельзя.'}</p></div>${editor ? `<button class="btn solid acc-btn" type="button" id="shOpen"><i class="bx bx-globe"></i><span>${f.status === 'draft' ? 'Опубликовать' : 'Открыть приём'}</span></button>` : ''}</div>` : ''}
+      ${off ? `<div class="card warn-c"><i class="bx bx-info-circle"></i><div><b>${f.status === 'draft' ? 'Форма ещё не опубликована' : 'Приём ответов закрыт'}</b><p class="mut">${f.status === 'draft' ? 'Публичная ссылка станет доступна после публикации.' : 'Ссылка доступна, но отправка ответов отключена.'}</p></div>${editor ? `<button class="btn solid acc-btn" type="button" id="shOpen"><i class="bx bx-globe"></i><span>${f.status === 'draft' ? 'Опубликовать' : 'Открыть приём'}</span></button>` : ''}</div>` : ''}
       <div class="share-grid">
         <article class="card sh-link"><div class="ib-h"><h3>Ссылка</h3></div>
           <div class="link-box"><code id="shUrl">${esc(link)}</code></div>
