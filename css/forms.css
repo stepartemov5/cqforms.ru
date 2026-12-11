@@ -603,13 +603,33 @@ input[type=date].fi{color-scheme:inherit;max-width:260px}
 .ch>span{overflow-wrap:anywhere}
 .ch.other{flex-wrap:wrap}
 .other-in{flex:1;min-width:160px;min-height:38px;padding:6px 10px}
-.range-control{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:14px}
-.range-input{width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
-.range-control output{display:grid;place-items:center;min-height:38px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-variant-numeric:tabular-nums;font-weight:600}
-.fill-toggle{width:max-content;max-width:100%}
-.fill-toggle i{width:46px;height:28px}
-.fill-toggle i::after{width:22px;height:22px}
-.fill-toggle input:checked+i::after{transform:translateX(18px)}
+.range-control{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:14px;min-height:42px}
+.range-input{display:block;width:100%;height:30px;margin:0;padding:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y}
+.range-input::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--range-progress,50%),var(--line-strong) var(--range-progress,50%),var(--line-strong) 100%)}
+.range-input::-moz-range-track{height:6px;border-radius:999px;background:var(--line-strong)}
+.range-input::-moz-range-progress{height:6px;border-radius:999px;background:var(--accent)}
+.range-input::-webkit-slider-thumb{width:20px;height:20px;margin-top:-7px;border:3px solid var(--surface);border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 65%,transparent),0 2px 5px rgba(0,0,0,.18);appearance:none;-webkit-appearance:none;transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.range-input::-moz-range-thumb{width:14px;height:14px;border:3px solid var(--surface);border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 65%,transparent),0 2px 5px rgba(0,0,0,.18);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.range-input:hover::-webkit-slider-thumb{transform:scale(1.12)}
+.range-input:hover::-moz-range-thumb{transform:scale(1.12)}
+.range-input:active::-webkit-slider-thumb{transform:scale(1.2);box-shadow:0 0 0 5px var(--accent-subtle)}
+.range-input:active::-moz-range-thumb{transform:scale(1.2);box-shadow:0 0 0 5px var(--accent-subtle)}
+.range-input:focus-visible{outline:none}
+.range-input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--accent-subtle),0 0 0 1px var(--accent)}
+.range-input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px var(--accent-subtle),0 0 0 1px var(--accent)}
+.range-input:disabled{opacity:.45;cursor:default}
+.range-control output{display:grid;place-items:center;min-height:38px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-variant-numeric:tabular-nums;font-weight:600;transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
+.fill-toggle{width:max-content;max-width:100%;min-height:36px;gap:11px;padding:3px 0}
+.fill-toggle i{width:48px;height:28px;padding:3px;border:1px solid var(--line-strong);background:var(--surface-2);transition:background-color .22s var(--ease),border-color .22s var(--ease)}
+.fill-toggle i::after{width:20px;height:20px;background:var(--muted);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.fill-toggle input:checked+i{border-color:var(--accent);background:var(--accent)}
+.fill-toggle input:checked+i::after{transform:translateX(20px);background:var(--accent-fg)}
+.fill-toggle:hover i{border-color:var(--accent)}
+.fill-toggle:active i::after{width:24px}
+.fill-toggle:has(input:checked):active i::after{transform:translateX(16px)}
+.fill-toggle span{font-weight:500;line-height:1.3}
+.fill-toggle input:focus-visible+i{outline:2px solid var(--accent);outline-offset:3px}
+.fill-toggle input:disabled+i{opacity:.45}
 .scale{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
 .scale button{height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:600 16px var(--mono);cursor:pointer;transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
 .scale button:hover{border-color:var(--accent);background:var(--surface-2)}
