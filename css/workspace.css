@@ -1016,6 +1016,8 @@ html.sheet-on{overflow:hidden}
 /* final dashboard refinements */
 .app-sidebar .brand{transition:none}
 .app-sidebar .brand:hover{opacity:1}
+.theme-seg{position:relative}
+.theme-seg button{position:relative;z-index:1}
 .theme-seg>.glide-thumb{z-index:0;border:1px solid var(--line-strong);border-radius:8px;background:var(--accent-subtle)}
 .theme-seg.has-glide>button[aria-pressed=true]{border-color:transparent;background:transparent}
 #fFilter>.glide-thumb{border-color:var(--line-strong);background:var(--surface)}
