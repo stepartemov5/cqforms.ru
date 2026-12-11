@@ -762,3 +762,5 @@ textarea:hover::-webkit-resizer,textarea:active::-webkit-resizer{background:radi
 
 .in.is-invalid,.field textarea.is-invalid{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 5%,var(--bg))}
 .in.is-invalid:focus,.field textarea.is-invalid:focus{border-color:var(--bad)!important}
+
+html.theme-transition body,html.theme-transition .app-sidebar,html.theme-transition .app-main,html.theme-transition .main,html.theme-transition .card,html.theme-transition .btn,html.theme-transition .in,html.theme-transition input,html.theme-transition .slist,html.theme-transition .org-btn,html.theme-transition .theme-seg,html.theme-transition .side-nav,html.theme-transition .side-nav a{transition:background-color .34s var(--ease),color .34s var(--ease),border-color .34s var(--ease)}
