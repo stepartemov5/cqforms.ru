@@ -163,7 +163,7 @@
   };
 
   const syncGlide = (container, silent) => { if (container) UI.glide(container, silent); };
-  const syncAllGlides = () => document.querySelectorAll('.seg, .ptabs, .acc-pick, .theme-pick').forEach(box => UI.glide(box, true));
+  const syncAllGlides = () => document.querySelectorAll('.seg, .ptabs, .acc-pick, .theme-pick, .theme-seg').forEach(box => UI.glide(box, true));
   addEventListener('resize', syncAllGlides, { passive: true });
 
   let dialogResolve = null, lastActionElement = null;
@@ -381,18 +381,19 @@
   };
 
   const orgAva = (el, o) => {
+    const icon = () => { el.dataset.shown = ''; el.innerHTML = '<i class="bx bx-buildings"></i>'; };
     const url = /^https:\/\//.test(o?.avatar || '') ? o.avatar : '';
-    const letter = ((o?.name || '?').trim()[0] || '?').toUpperCase();
-    if (!url) { el.dataset.shown = ''; el.textContent = letter; return; }
+    if (!url) { icon(); return; }
     if (el.dataset.shown === url && el.firstElementChild) return;
-    if (!pic(url, img => { if (el.isConnected) { el.dataset.shown = url; el.replaceChildren(img); } })) el.textContent = letter;
+    icon();
+    pic(url, img => { if (el.isConnected) { el.dataset.shown = url; el.replaceChildren(img); } });
   };
   const renderSwitcher = () => {
     const o = org();
     orgAva($('swAva'), o);
     $('swName').textContent = o?.name || '';
     const options = $('orgOptions');
-    options.innerHTML = S.orgs.map(x => '<button type="button" class="org-option" data-switch-org="' + esc(x.id) + '" aria-pressed="' + (x.id === S.org) + '"><span class="org-ava" data-switch-avatar="' + esc(x.id) + '"></span><span class="org-option-copy"><b>' + esc(x.name) + '</b><small>Организация</small></span>' + (x.id === S.org ? '<i class="bx bx-check org-option-check"></i>' : '') + '</button>').join('');
+    options.innerHTML = S.orgs.map(x => '<button type="button" class="org-option" data-switch-org="' + esc(x.id) + '" aria-pressed="' + (x.id === S.org) + '"><span class="org-ava" data-switch-avatar="' + esc(x.id) + '"></span><span class="org-option-copy"><b>' + esc(x.name) + '</b></span>' + (x.id === S.org ? '<i class="bx bx-check org-option-check"></i>' : '') + '</button>').join('');
     options.querySelectorAll('[data-switch-avatar]').forEach(el => orgAva(el, S.orgs.find(x => x.id === el.dataset.switchAvatar)));
   };
   document.addEventListener('click', e => {
@@ -724,6 +725,7 @@
   $('accentSeg').onclick = e => {
     const b = e.target.closest('[data-accent-set]'); if (!b) return;
     root.dataset.accent = b.dataset.accentSet; store.set('accent', b.dataset.accentSet);
+    document.dispatchEvent(new Event('themechange'));
     renderProfile();
   };
   document.addEventListener('themechange', () => { if (route === 'profile') renderProfile(); if (route === 'form' && tab === 'answers') results.render(); });
@@ -819,7 +821,7 @@
       const who = p.status === 'invited' ? `<span class="person"><span class="me-dot ghost"><i class="bx bx-envelope"></i></span><span class="person-t"><b>${esc(p.email)}</b><small>Ждёт ответа</small></span></span>` : personHtml({ name: p.name, email: p.email, avatar: p.avatar });
       return `<div class="mrow">${who}<div class="mrow-r">${manage ? roleSelect(p, mine) : `<span class="role-tag">${ROLE_NAME[p.role]}</span>`}${manage ? `<button class="btn sm ghost" type="button" data-rm="${p.id}">${p.status === 'invited' ? 'Отменить' : 'Убрать'}</button>` : p.me ? '<span class="me-tag">вы</span>' : ''}</div></div>`;
     }).join('');
-    const strip = S.orgs.map(x => `<button type="button" class="org-tab${x.id === S.org ? ' on' : ''}" data-org="${x.id}"><span class="org-ava" data-oava="${x.id}"></span><span class="org-tab-t"><b>${esc(x.name)}</b><small>${ROLE_NAME[x.role]}</small></span></button>`).join('');
+    const strip = S.orgs.map(x => `<button type="button" class="org-tab${x.id === S.org ? ' on' : ''}" data-org="${x.id}"><span class="org-ava" data-oava="${x.id}"></span><span class="org-tab-t"><b>${esc(x.name)}</b></span></button>`).join('');
     const photo = admin
       ? `<button type="button" class="ava-btn" id="orgAvaBtn"><span class="org-ava hero" id="orgAvaBig"></span><span class="ava-pen"><i class="bx bx-pencil"></i></span></button><input type="file" id="orgFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>`
       : '<span class="org-ava hero" id="orgAvaBig"></span>';
@@ -906,10 +908,22 @@
     }
     const descIn = $('orgDesc');
     if (descIn) {
-      descIn.oninput = () => { $('orgDescSave').disabled = descIn.value.trim() === (o.description || ''); };
+      descIn.oninput = () => {
+        descIn.classList.remove('is-invalid');
+        descIn.removeAttribute('aria-invalid');
+        $('orgDescSave').disabled = descIn.value.trim() === (o.description || '');
+      };
       $('orgDescSave').onclick = e => withBusy(e.currentTarget, async () => {
         const v = descIn.value.trim();
-        const { error } = await sb.from('orgs').update({ description: v || null }).eq('id', o.id);
+        if (!v) {
+          descIn.classList.add('is-invalid');
+          descIn.setAttribute('aria-invalid', 'true');
+          descIn.focus();
+          return;
+        }
+        descIn.classList.remove('is-invalid');
+        descIn.removeAttribute('aria-invalid');
+        const { error } = await sb.from('orgs').update({ description: v }).eq('id', o.id);
         if (error) return toast(errText(error), 'bad');
         o.description = v; renderTeam(); toast('Описание сохранено.');
       });
@@ -1158,9 +1172,9 @@
       });
       renderSwitcher();
       finishBoot();
-      if (route === 'forms') { document.title = 'Формы · forms'; renderForms(); }
-      if (route === 'team') { document.title = 'Команда · forms'; renderTeam(); }
-      if (route === 'profile') { document.title = 'Настройки · forms'; renderProfile(); }
+      if (route === 'forms') { document.title = 'Формы | cq forms'; renderForms(); }
+      if (route === 'team') { document.title = 'Команда | cq forms'; renderTeam(); }
+      if (route === 'profile') { document.title = 'Настройки | cq forms'; renderProfile(); }
       closeSheet();
       if (route === 'form') {
         document.querySelectorAll('#fTabs [data-t]').forEach(b => {
