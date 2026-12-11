@@ -638,7 +638,7 @@
     const f = S.form; if (!f) return;
     const st = statusOf(f);
     const titleField = $('fTitle');
-    $('fContext').textContent = `${f.title || 'Без названия'} • ${org()?.name || 'Организация'}`;
+    $('fContext').textContent = f.title || 'Без названия';
     if (document.activeElement !== titleField) titleField.value = f.title || '';
     syncTitleSize();
     const qn = f.questions.filter(q => q.type !== 'section').length;
