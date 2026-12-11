@@ -92,6 +92,11 @@
         (t === 'multi' && (q.min_sel || q.max_sel) ? `<p class="hint">${q.min_sel && q.max_sel ? `Выберите от ${q.min_sel} до ${q.max_sel}` : q.max_sel ? `Можно выбрать не больше ${q.max_sel}` : `Выберите хотя бы ${q.min_sel}`}</p>` : '');
     }
     if (t === 'select') return `<select class="sel full" id="${id}"><option value="">Выберите вариант</option>${(q.options || []).map(o => `<option value="${esc(o.id)}">${esc(o.label || 'Без текста')}</option>`).join('')}</select>`;
+    if (t === 'range') {
+      const min = L.num(q.min) ?? 0, max = L.num(q.max) ?? 100, mid = min + (max - min) / 2;
+      return `<div class="range-control"><input class="range-input" id="${id}" type="range" min="${min}" max="${max}" value="${mid}" step="any"><output for="${id}">${mid}</output></div>`;
+    }
+    if (t === 'toggle') return `<label class="tg fill-toggle"><input id="${id}" type="checkbox"><i></i><span>Да</span></label>`;
     if (t === 'scale') {
       const min = L.num(q.min) ?? 1, max = L.num(q.max) ?? 5;
       return `<div class="scale" style="--n:${max - min + 1}">${Array.from({ length: max - min + 1 }, (_, i) => `<button type="button" data-v="${min + i}" aria-pressed="false">${min + i}</button>`).join('')}</div>` +
@@ -157,6 +162,8 @@
     if (L.CHOICE.includes(t) && t !== 'select') return readChoice(q);
     if (t === 'select') { const v = document.getElementById('q_' + q.id).value; return v ? [v] : []; }
     if (t === 'scale') { const b = cardOf(q.id).querySelector('.scale [aria-pressed=true]'); return b ? Number(b.dataset.v) : null; }
+    if (t === 'toggle') return document.getElementById('q_' + q.id).checked;
+    if (t === 'range') return Number(document.getElementById('q_' + q.id).value);
     if (t === 'file') return (files[q.id] || []).filter(f => f.p).map(({ p, n, s, t }) => ({ p, n, s, t }));
     return document.getElementById('q_' + q.id).value;
   };
@@ -170,6 +177,8 @@
       if (r && e.target.value.trim() && !r.checked) r.checked = true;
     }
     if (e.target.tagName === 'TEXTAREA') { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; }
+    if (q.type === 'range') c.querySelector('output').textContent = e.target.value;
+    if (q.type === 'toggle') c.querySelector('.fill-toggle span').textContent = e.target.checked ? 'Да' : 'Нет';
     A[q.id] = read(q);
     if (c.classList.contains('err')) setErr(q.id, '');
     apply();
@@ -323,6 +332,8 @@
   document.getElementById('clear').onclick = () => {
     ff.reset();
     box.querySelectorAll('.scale [aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    box.querySelectorAll('.range-control').forEach(c => { const input = c.querySelector('input'); c.querySelector('output').textContent = input.value; });
+    box.querySelectorAll('.fill-toggle span').forEach(x => x.textContent = 'Нет');
     box.querySelectorAll('input[type=radio]').forEach(r => { r.dataset.was = ''; });
     box.querySelectorAll('textarea').forEach(x => { x.style.height = ''; });
     box.querySelectorAll('select').forEach(x => x.dispatchEvent(new Event('change')));
