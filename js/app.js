@@ -633,7 +633,13 @@
   };
   const syncTitleSize = () => {
     const titleField = $('fTitle');
-    titleField.size = Math.max(1, (titleField.value || titleField.placeholder || '').length + 1);
+    const value = titleField.value || titleField.placeholder || '';
+    const style = getComputedStyle(titleField);
+    const canvas = syncTitleSize.canvas || (syncTitleSize.canvas = document.createElement('canvas'));
+    const context = canvas.getContext('2d');
+    context.font = style.font;
+    titleField.style.width = Math.ceil(context.measureText(value).width + 3) + 'px';
+    titleField.size = Math.max(1, value.length + 1);
   };
   const renderFormHead = () => {
     const f = S.form; if (!f) return;
