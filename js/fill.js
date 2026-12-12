@@ -10,7 +10,9 @@
   const pathParts = location.pathname.split('/').filter(Boolean);
   const fIndex = pathParts.lastIndexOf('f');
   const pathSlug = fIndex >= 0 ? pathParts[fIndex + 1] || '' : pathParts[pathParts.length - 1] || '';
-  const slug = String(params.get('id') || (pathSlug !== 'index.html' ? pathSlug : '') || '').toLowerCase();
+  const requestedId = params.get('id') || '';
+  const previewById = params.has('preview') && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestedId);
+  const slug = String(previewById ? '' : (params.get('id') || (pathSlug !== 'index.html' ? pathSlug : '') || '')).toLowerCase();
   const started = new Date().toISOString();
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -37,7 +39,7 @@
     busy: ['bx-time', 'Слишком много ответов сразу', 'Через минуту отправка снова заработает.']
   };
 
-  if (!slug) return card('bx-search', 'Форма не нашлась', 'В ссылке нет кода формы.');
+  if (!slug && !previewById) return card('bx-search', 'Форма не нашлась', 'В ссылке нет кода формы.');
 
   if (params.get('done')) {
     const e = params.get('e');
@@ -49,7 +51,17 @@
   }
 
   const { data: { session } } = await sb.auth.getSession();
-  const { data: form, error } = await sb.rpc('get_form', { p_slug: slug });
+  let form, error;
+  if (previewById) {
+    if (!session) return card('bx-lock-alt', 'Нужно войти', 'Предпросмотр доступен после входа в аккаунт.');
+    const result = await sb.from('forms').select('id, slug, title, description, questions, settings, status').eq('id', requestedId).maybeSingle();
+    form = result.data ? { ...result.data, reason: 'draft' } : null;
+    error = result.error;
+  } else {
+    const result = await sb.rpc('get_form', { p_slug: slug });
+    form = result.data;
+    error = result.error;
+  }
   if (error || !form) return card(...ERR.not_found);
   const previewMode = params.has('preview') || form.reason === 'draft';
   const s = form.settings || {};
