@@ -1045,7 +1045,7 @@
   $('nsName').onkeydown = e => { if (e.key === 'Enter') $('nsGo').click(); };
   $('nsGo').onclick = e => withBusy(e.currentTarget, async () => {
     const name = $('nsName').value.trim();
-    if (!name) { $('nsName').focus(); return toast('Нужно название организации.', 'bad'); }
+    if (!name) { $('nsName').focus(); return toast('Необходимо указать название организации.', 'bad'); }
     if ($('nsMail').value.trim()) nsAdd();
     const { data: id, error } = await sb.rpc('create_org', { p_name: name });
     if (error || !id) return toast(errText(error), 'bad');
