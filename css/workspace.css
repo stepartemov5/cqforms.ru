@@ -1072,6 +1072,7 @@ html.sheet-on{overflow:hidden}
 .side-panel-card{box-shadow:none}
 
 
+.f-description-mobile{display:none}
 @media(max-width:620px){
   .form-view>.fhead>.back{display:none}
   .fhead{gap:10px}
