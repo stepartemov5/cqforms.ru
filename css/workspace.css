@@ -291,7 +291,7 @@ html.sheet-on{overflow:hidden}
 .sheet-bar{display:flex;align-items:center;gap:12px;flex:none;height:64px;padding:0 var(--gutter);border-bottom:1px solid var(--line)}
 .sheet-bar .btn{height:42px;border-radius:12px}
 .sheet-scroll{flex:1;overflow-y:auto}
-.sheet-in{width:100%;max-width:1180px;margin:0 auto;padding:clamp(28px,4vw,56px) var(--gutter) 72px}
+.sheet-in{width:100%;max-width:none;margin:0 auto;padding:clamp(28px,4vw,56px) 0 72px}
 .sheet-head{display:grid;gap:10px;padding-bottom:32px}
 .sheet-head h1{font:600 clamp(32px,3.6vw,54px)/1.03 var(--display);letter-spacing:-.04em}
 .sheet-head p{max-width:56ch;color:var(--muted);font-size:16px;line-height:1.55}
@@ -1032,4 +1032,3 @@ html.sheet-on{overflow:hidden}
 
 .f-title-input{font-size:clamp(30px,2.6vw,39px);line-height:1.08}
 
-#orgSheet .sheet-in{max-width:none;padding-inline:0}
