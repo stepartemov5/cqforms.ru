@@ -342,7 +342,7 @@ html.sheet-on{overflow:hidden}
   .app-shell{grid-template-columns:1fr}
   .app-sidebar{position:sticky;top:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;height:auto;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
   .sidebar-top{display:contents}
-  .org-btn{flex:1;min-width:140px;min-height:44px;padding:5px 8px}
+  .org-btn{flex:1;min-width:140px;min-height:44px;margin-left:4px;padding:5px 8px}
   .org-btn-copy small,.sidebar-footnote,.panel-caption{display:none}
   .sidebar-bottom{display:contents}
   .sidebar-theme{order:3;padding:0}
