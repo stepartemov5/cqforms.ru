@@ -168,6 +168,13 @@
     return document.getElementById('q_' + q.id).value;
   };
 
+  const syncRange = input => {
+    const min = Number(input.min || 0), max = Number(input.max || 100), value = Number(input.value);
+    const progress = max > min ? Math.max(0, Math.min(100, (value - min) / (max - min) * 100)) : 0;
+    input.style.setProperty('--range-progress', `${progress}%`);
+  };
+  box.querySelectorAll('.range-input').forEach(syncRange);
+
   const ff = document.getElementById('ff');
   ff.addEventListener('input', e => {
     const c = e.target.closest('[data-q]'); if (!c) return;
@@ -177,7 +184,7 @@
       if (r && e.target.value.trim() && !r.checked) r.checked = true;
     }
     if (e.target.tagName === 'TEXTAREA') { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; }
-    if (q.type === 'range') c.querySelector('output').textContent = e.target.value;
+    if (q.type === 'range') { c.querySelector('output').textContent = e.target.value; syncRange(e.target); }
     if (q.type === 'toggle') c.querySelector('.fill-toggle span').textContent = e.target.checked ? 'Да' : 'Нет';
     A[q.id] = read(q);
     if (c.classList.contains('err')) setErr(q.id, '');
@@ -332,7 +339,7 @@
   document.getElementById('clear').onclick = () => {
     ff.reset();
     box.querySelectorAll('.scale [aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-    box.querySelectorAll('.range-control').forEach(c => { const input = c.querySelector('input'); c.querySelector('output').textContent = input.value; });
+    box.querySelectorAll('.range-control').forEach(c => { const input = c.querySelector('input'); c.querySelector('output').textContent = input.value; syncRange(input); });
     box.querySelectorAll('.fill-toggle span').forEach(x => x.textContent = 'Нет');
     box.querySelectorAll('input[type=radio]').forEach(r => { r.dataset.was = ''; });
     box.querySelectorAll('textarea').forEach(x => { x.style.height = ''; });
