@@ -31,10 +31,10 @@
 
   const ERR = {
     closed: ['bx-lock-alt', 'Форма закрыта', 'Ответы больше не принимаются.'],
-    full: ['bx-lock-alt', 'Мест больше нет', 'Форма набрала нужное число ответов и закрылась.'],
+    full: ['bx-lock-alt', 'Мест больше нет', 'Форма достигла установленного лимита ответов и закрылась.'],
     not_found: ['bx-search', 'Форма не нашлась', 'Форму удалили или в ссылке опечатка.'],
-    site_off: ['bx-error', 'Приём со сторонних сайтов выключен', 'Автору формы нужно включить его в разделе «Отправка».'],
-    domain: ['bx-error', 'Этот сайт не может отправлять ответы', 'Автору формы нужно добавить домен в настройки.'],
+    site_off: ['bx-error', 'Приём со сторонних сайтов выключен', 'Автору формы необходимо включить его в разделе «Отправка».'],
+    domain: ['bx-error', 'Этот сайт не может отправлять ответы', 'Автору формы необходимо добавить домен в настройки.'],
     file_big: ['bx-error', 'Файл слишком большой', 'Каждый файл должен быть не больше 10 МБ.'],
     busy: ['bx-time', 'Слишком много ответов сразу', 'Через минуту отправка снова заработает.']
   };
@@ -43,7 +43,7 @@
 
   if (params.get('done')) {
     const e = params.get('e');
-    if (!e) return card('bx-check-circle', 'Спасибо!', 'Ответ записан.');
+    if (!e) return card('bx-check-circle', 'Ответ зарегистрирован', 'Ваш ответ успешно зарегистрирован.');
     const m = ERR[e] || ['bx-error', 'Ответ не отправился', ['required', 'bad', 'range', 'long'].includes(e) ? 'Одно из полей заполнено не так, стоит вернуться и проверить форму.' : 'Сервер не принял ответ.'];
     card(m[0], m[1], m[2], '<button class="btn" type="button" id="goBack">Назад</button>');
     document.getElementById('goBack').onclick = () => history.back();
@@ -53,7 +53,7 @@
   const { data: { session } } = await sb.auth.getSession();
   let form, error;
   if (previewById) {
-    if (!session) return card('bx-lock-alt', 'Нужно войти', 'Предпросмотр доступен после входа в аккаунт.');
+    if (!session) return card('bx-lock-alt', 'Необходимо войти', 'Предпросмотр доступен после входа в аккаунт.');
     const result = await sb.from('forms').select('id, slug, title, description, questions, settings, status').eq('id', requestedId).maybeSingle();
     form = result.data ? { ...result.data, reason: 'draft' } : null;
     error = result.error;
@@ -82,7 +82,7 @@
     };
   };
   if (s.login && !session && form.reason !== 'draft') {
-    card('bx-user', form.title || 'Форма', 'Чтобы ответить, нужно войти. Один ответ от человека, автор формы видит имя и почту.', `<div class="fill-login">${loginBtn}</div>`);
+    card('bx-user', form.title || 'Форма', 'Для отправки ответа необходимо войти. Допускается один ответ от человека; автор формы видит имя и почту.', `<div class="fill-login">${loginBtn}</div>`);
     return wireLogin();
   }
   if (s.login && form.answered && !previewMode) return card('bx-check-circle', 'Ответ уже отправлен', 'Форма принимает один ответ на аккаунт.');
@@ -288,7 +288,7 @@
       else if (q.type === 'phone' && (!/^[+0-9()\-\s.]{5,30}$/.test(v.trim()) || v.replace(/\D/g, '').length < 5)) msg = 'В номере телефона ошибка.';
       else if (q.type === 'number') {
         const n = L.num(v);
-        if (n === null) msg = 'Нужно число.';
+        if (n === null) msg = 'Необходимо указать число.';
         else if (L.num(q.min) !== null && n < L.num(q.min)) msg = `Не меньше ${q.min}.`;
         else if (L.num(q.max) !== null && n > L.num(q.max)) msg = `Не больше ${q.max}.`;
       } else if (q.type === 'multi' && L.num(q.min_sel) && v.length < L.num(q.min_sel)) msg = `Выберите хотя бы ${q.min_sel}.`;
@@ -311,7 +311,7 @@
     if (s.once && !s.login) store.set(doneKey, '1');
     const again = !s.once && !s.login;
     const score = res.max != null ? `<div class="score"><b>${fmtN(res.score)}</b><span>из ${fmtN(res.max)} ${plural(res.max, 'балла', 'баллов', 'баллов')}</span></div>` : '';
-    box.innerHTML = `<section class="card fill-msg done"><i class="bx bx-check-circle"></i><h1>${esc(s.thanks ? 'Готово' : 'Ответ принят')}</h1><p class="mut pre">${esc(s.thanks || 'Ваш ответ успешно отправлен.')}</p>${score}${reviewHtml(res)}${again ? '<button class="btn" type="button" id="again">Заполнить форму ещё раз</button>' : ''}</section>`;
+    box.innerHTML = `<section class="card fill-msg done"><i class="bx bx-check-circle"></i><h1>${esc(s.thanks ? 'Готово' : 'Ответ принят')}</h1><p class="mut pre">${esc(s.thanks || 'Ваш ответ успешно зарегистрирован.')}</p>${score}${reviewHtml(res)}${again ? '<button class="btn" type="button" id="again">Заполнить форму ещё раз</button>' : ''}</section>`;
     document.getElementById('again')?.addEventListener('click', () => location.reload());
     scrollTo({ top: 0 });
     postHeight();
