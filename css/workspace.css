@@ -465,7 +465,7 @@ html.sheet-on{overflow:hidden}
 .f-title-input:hover,.f-title-input:focus,.f-title-input:active{border-color:transparent;background:transparent;box-shadow:none}
 .f-title-input::placeholder{color:var(--muted);opacity:.7}
 .f-title-field>.bx{position:absolute;right:12px;color:var(--muted);font-size:17px;opacity:0;pointer-events:none;transition:opacity .18s var(--ease)}
-.f-title-field:hover>.bx,.f-title-input:focus+.bx{opacity:.75}
+.f-title-field:hover>.bx,.f-title-input:focus+.bx{opacity:1}
 .fhead-row{align-items:center}
 #paneEdit .bd{grid-template-columns:minmax(0,1fr);gap:22px}
 #paneEdit .bd-side{grid-template-columns:200px minmax(0,1fr);gap:22px}
@@ -815,8 +815,8 @@ html.sheet-on{overflow:hidden}
   .org-btn{padding-inline:6px;gap:5px}
   .org-btn .org-ava{width:25px;height:25px}
   .org-btn-copy b{font-size:12px}
-  .side-nav{gap:3px;padding:4px 0 0}
-  .side-nav a{min-height:35px;font-size:11px}
+  .side-nav{gap:3px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  .side-nav a{min-height:42px;padding:10px 4px 2px;font-size:11px}
   .side-nav a>.bx{width:auto;height:auto;font-size:16px}
 }
 
@@ -1046,9 +1046,9 @@ html.sheet-on{overflow:hidden}
 .fr-st .st{max-width:100%;white-space:normal}
 .fr-n{min-width:0;gap:4px}
 .fr-n span{white-space:nowrap}
-.f-title-field{display:inline-flex;align-items:center;gap:0;max-width:100%}
-.f-title-input{padding-right:0}
-.f-title-field>.bx{margin-left:-3px}
+.f-title-field{display:inline-flex;align-items:center;gap:0;width:fit-content;max-width:100%}
+.f-title-input{width:auto;flex:0 1 auto;max-width:calc(100% - 20px);min-width:1ch;padding-right:0}
+.f-title-field>.bx{position:static;flex:none;margin:0 0 0 1px;opacity:.7}
 @media(min-width:861px) and (max-width:1240px){
   .fr-head,.frow{grid-template-columns:minmax(0,1fr) minmax(130px,150px) minmax(88px,105px) 112px;gap:10px;padding-inline:8px}
   .fr-d{display:none}
