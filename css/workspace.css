@@ -1047,9 +1047,8 @@ html.sheet-on{overflow:hidden}
 .fr-n{min-width:0;gap:4px}
 .fr-n span{white-space:nowrap}
 .f-title-field{display:inline-flex;align-items:center;gap:0;width:fit-content;max-width:100%}
-.f-title-input{width:auto;flex:0 1 auto;max-width:calc(100% - 20px);min-width:1ch;padding-right:0}
-.f-title-field>.bx{position:static;order:0;flex:none;margin:0 8px 0 0;opacity:.7}
-.f-title-input{order:1;margin-left:0;padding-left:0}
+.f-title-input{width:auto;flex:0 1 auto;max-width:calc(100% - 26px);min-width:1ch;padding-right:0;order:0;margin-left:0;padding-left:0}
+.f-title-field>.bx{position:static;order:1;flex:none;margin:0 0 0 8px;opacity:.7}
 .f-title-field:hover>.bx,.f-title-field:focus-within>.bx{opacity:1}
 @media(min-width:861px) and (max-width:1240px){
   .fr-head,.frow{grid-template-columns:minmax(0,1fr) minmax(130px,150px) minmax(88px,105px) 112px;gap:10px;padding-inline:8px}
