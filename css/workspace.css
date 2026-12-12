@@ -291,7 +291,6 @@ html.sheet-on{overflow:hidden}
 .sheet-bar{display:flex;align-items:center;gap:12px;flex:none;height:64px;padding:0 var(--gutter);border-bottom:1px solid var(--line)}
 .sheet-bar .btn{height:42px;border-radius:12px}
 .sheet-scroll{flex:1;overflow-y:auto}
-.sheet-in{width:100%;max-width:none;margin:0 auto;padding:clamp(28px,4vw,56px) 0 72px}
 .sheet-head{display:grid;gap:10px;padding-bottom:32px}
 .sheet-head h1{font:600 clamp(32px,3.6vw,54px)/1.03 var(--display);letter-spacing:-.04em}
 .sheet-head p{max-width:56ch;color:var(--muted);font-size:16px;line-height:1.55}
@@ -421,7 +420,7 @@ html.sheet-on{overflow:hidden}
 .org-switch-settings .bx{font-size:16px}
 
 .sheet-bar{padding-inline:clamp(16px,2vw,28px)}
-.sheet-in{max-width:1440px;padding:clamp(24px,3vw,40px) clamp(16px,2vw,28px) 56px}
+.sheet-in{width:100%;max-width:none;margin:0 auto;padding:clamp(24px,3vw,40px) 0 56px}
 #orgSheet .t-sec{grid-template-columns:minmax(190px,250px) minmax(0,1fr);column-gap:32px;padding:26px 0}
 #orgSheet .t-body{max-width:none}
 #orgSheet .sheet-head{padding-bottom:24px}
@@ -447,7 +446,6 @@ html.sheet-on{overflow:hidden}
 @media(max-width:860px){
   .org-switch{flex:1;min-width:140px}
   .org-btn{width:100%;min-width:0}
-  .sheet-in{padding-inline:16px}
 }
 @media(max-width:700px){
   #orgSheet .t-sec{gap:14px;padding:22px 0}
