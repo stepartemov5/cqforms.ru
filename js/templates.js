@@ -15,7 +15,7 @@ window.FormTemplates = (uid, opts) => [
       { id: uid('q'), type: 'single', title: 'Формат участия', required: true, options: opts(['Приду лично', 'Подключусь онлайн']) },
       { id: uid('q'), type: 'long', title: 'Есть вопросы заранее?' }
     ] })],
-  ['bug', 'Сообщение об ошибке', 'bx-bug', 'Описание ошибки и снимок экрана.', () => ({
+  ['bug', 'Сообщение об ошибке', 'bx-error-circle', 'Описание ошибки и снимок экрана.', () => ({
     title: 'Сообщение об ошибке', description: 'Чем подробнее, тем быстрее получится исправить.',
     questions: [
       { id: uid('q'), type: 'long', title: 'Что случилось?', required: true },
@@ -29,7 +29,7 @@ window.FormTemplates = (uid, opts) => [
     questions: [
       { id: uid('q'), type: 'text', title: 'Как зовут', required: true },
       { id: uid('q'), type: 'phone', title: 'Телефон или почта для связи', required: true },
-      { id: uid('q'), type: 'long', title: 'Что нужно сделать?', required: true },
+      { id: uid('q'), type: 'long', title: 'Что необходимо сделать?', required: true },
       { id: uid('q'), type: 'single', title: 'Когда удобно связаться', options: opts(['Утром', 'Днём', 'Вечером']) }
     ] })],
   ['vote', 'Голосование', 'bx-poll', 'Выбор из вариантов и свой вариант.', () => ({
