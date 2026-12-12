@@ -1067,3 +1067,5 @@ html.sheet-on{overflow:hidden}
 @media(max-width:380px){
   #orgSheet .sheet-in{padding-inline:14px}
 }
+
+.side-panel-card{box-shadow:none}
