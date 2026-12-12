@@ -794,3 +794,15 @@ textarea:hover::-webkit-resizer,textarea:active::-webkit-resizer{background:radi
 .in.is-invalid:focus,.field textarea.is-invalid:focus{border-color:var(--bad)!important}
 
 html.theme-transition body,html.theme-transition body *{transition-property:background-color,color,border-color,box-shadow;transition-duration:.34s;transition-timing-function:var(--ease)}
+
+
+/* compact, flat popovers and mobile question controls */
+.cs-menu,.dp-pop,.dp.panel .dp-pop{box-shadow:none}
+@media(max-width:700px){
+  #paneEdit .type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #paneEdit .type-chip{display:flex;width:100%;min-width:0;min-height:40px;height:auto;box-sizing:border-box;justify-content:flex-start;padding:8px 10px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+  #paneEdit .type-chip span{min-width:0;overflow-wrap:anywhere}
+  #paneEdit .qc-top{flex-wrap:wrap;min-width:0}
+  #paneEdit .qc-top .cs,#paneEdit .qc-top .cs.wide{width:min(100%,220px);min-width:0;max-width:100%;flex:0 1 220px}
+  #paneEdit .qc-top .cs-menu{box-sizing:border-box;max-width:calc(100vw - 24px)}
+}
