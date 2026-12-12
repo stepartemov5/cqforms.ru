@@ -1070,3 +1070,21 @@ html.sheet-on{overflow:hidden}
 }
 
 .side-panel-card{box-shadow:none}
+
+
+@media(max-width:620px){
+  .form-view>.fhead>.back{display:none}
+  .fhead{gap:10px}
+  .fhead-row{gap:8px}
+  .fhead-l{gap:6px}
+  .f-context{display:none}
+  .f-description-mobile{display:block;width:100%;min-height:38px;max-height:110px;box-sizing:border-box;padding:9px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--muted);font:400 14px/1.45 var(--ui);outline:none;resize:none}
+  .f-description-mobile:focus{border-bottom-color:var(--accent);color:var(--text)}
+  #paneEdit .bd-head{display:none}
+  .form-tabs{position:fixed;right:0;bottom:0;left:0;z-index:180;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:5px 8px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;background:var(--surface)}
+  .form-tabs button{display:flex;flex-direction:column;justify-content:center;gap:2px;height:46px;padding:3px 2px;font-size:10px;line-height:1.15}
+  .form-tabs button .bx{font-size:19px}
+  .form-tabs button::after{right:22%;left:22%;bottom:auto;top:0;height:2px}
+  .form-tabs .cnt{position:absolute;top:1px;margin-left:22px;min-width:15px;height:15px;padding:0 4px;font-size:9px;line-height:15px}
+  .app-main{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+}
