@@ -70,7 +70,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes menuIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.cq-load{display:flex;align-items:center;height:40px;color:var(--muted);font:500 22px/40px var(--ui);letter-spacing:-.01em;white-space:nowrap;-webkit-user-select:none;user-select:none}
+.cq-load{display:flex;align-items:center;height:40px;color:var(--muted);font:500 22px/40px var(--head);letter-spacing:-.01em;white-space:nowrap;-webkit-user-select:none;user-select:none}
 .cq-load-words{position:relative;height:40px;overflow:hidden}
 .cq-load-words::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--bg) 10%,transparent 30%,transparent 70%,var(--bg) 90%)}
 .cq-load-word{display:block;height:100%;padding-left:7px;color:var(--accent-ink);animation:cqWords 4s infinite}
