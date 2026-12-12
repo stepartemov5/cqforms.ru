@@ -118,7 +118,7 @@ window.FormEditor = C => {
       <div class="qc-top"><span class="qc-grip" data-grip><i class="bx bx-grid-vertical"></i></span>${mark}${sec ? '<span class="qc-kind">Раздел</span>' : `<select class="sel type-sel" data-f="type">${typeOptions(q.type)}</select>`}
         <span class="grow"></span>${sec ? '' : `<label class="tg"><input type="checkbox" data-f="required"${q.required ? ' checked' : ''}><i></i><span>Обязательный</span></label>`}</div>
       <textarea class="qc-title" data-f="title" rows="1" maxlength="500" placeholder="${sec ? 'Название раздела' : 'Вопрос'}">${esc(q.title || '')}</textarea>
-      <textarea class="qc-desc" data-f="description" rows="1" maxlength="2000" placeholder="Пояснение, если нужно">${esc(q.description || '')}</textarea>
+      <textarea class="qc-desc" data-f="description" rows="1" maxlength="2000" placeholder="Пояснение, если необходимо">${esc(q.description || '')}</textarea>
       ${sec ? '' : `<div class="qc-body">${body(q)}</div>`}
       ${(sec ? '' : quizBlock(q)) + logicBlock(q)}
       <div class="qc-foot">
@@ -181,7 +181,7 @@ window.FormEditor = C => {
     const list = qs().map((q, i) => (i ? gap(i) : '') + card(q)).join('');
     el.innerHTML = `<div class="bd${side ? ' bd-side' : ''}">${side ? `<aside class="bd-rail">${outline()}</aside>` : ''}<div class="bd-main">
       ${f.response_count ? `<p class="ed-note"><i class="bx bx-info-circle"></i>Уже есть ответы (${C.nf(f.response_count)}): удалённый вопрос или вариант пропадёт и из сводки.</p>` : ''}
-      <header class="bd-head"><textarea class="qh-desc" data-h="description" rows="1" maxlength="4000" placeholder="Описание, если нужно">${esc(f.description)}</textarea></header>
+      <header class="bd-head"><textarea class="qh-desc" data-h="description" rows="1" maxlength="4000" placeholder="Описание, если необходимо">${esc(f.description)}</textarea></header>
       ${qs().length ? `<div class="qlist" id="qList">${list}</div>` : '<div class="empty-q"><b>Вопросов пока нет</b><span>Первый вопрос добавляется ниже.</span></div>'}
       <section class="bd-add"><div class="bd-add-h"><b>Добавить вопрос</b><span>Новый вопрос появится в конце формы.</span></div><div class="type-grid">${chips(qs().length, true)}</div></section>
     </div></div>`;
