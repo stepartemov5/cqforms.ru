@@ -647,6 +647,8 @@
     const titleField = $('fTitle');
     $('fContext').textContent = `${f.title || 'Без названия'} • ${org()?.name || 'Организация'}`;
     if (document.activeElement !== titleField) titleField.value = f.title || '';
+    const descriptionField = $('fDescription');
+    if (descriptionField && document.activeElement !== descriptionField) descriptionField.value = f.description || '';
     syncTitleSize();
     const qn = f.questions.filter(q => q.type !== 'section').length;
     $('fSub').innerHTML = `<span class="st ${STATUS[st][1]}">${STATUS[st][0]}</span><span>${nf(qn)} ${plural(qn, 'вопрос', 'вопроса', 'вопросов')}</span>${f.settings?.quiz ? '<span class="tagx"><i class="bx bx-trophy"></i>Тест</span>' : ''}`;
@@ -683,6 +685,13 @@
     $('fContext').textContent = `${S.form.title || 'Без названия'} • ${org()?.name || 'Организация'}`;
     document.title = `${S.form.title || 'Без названия'} · forms`;
     save();
+  });
+  $('fDescription').addEventListener('input', e => {
+    if (!S.form) return;
+    S.form.description = e.currentTarget.value;
+    save();
+    const editorDescription = document.querySelector('#paneEdit .qh-desc');
+    if (editorDescription && document.activeElement !== editorDescription) editorDescription.value = e.currentTarget.value;
   });
   $('fTitle').addEventListener('keydown', e => {
     if (e.key !== 'Enter') return;
