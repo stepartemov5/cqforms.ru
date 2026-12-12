@@ -172,7 +172,7 @@ select.sel{height:40px;padding:0 30px 0 12px;border:1px solid var(--line);border
 .tg{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text);user-select:none}
 .tg input{position:absolute;opacity:0;pointer-events:none}
 .tg i{position:relative;display:flex;flex:none;align-items:center;width:42px;height:26px;padding:3px;border-radius:999px;background:var(--line-strong);transition:background-color .22s var(--ease)}
-.tg i::after{content:"";display:block;flex:none;width:20px;height:20px;border-radius:999px;background:var(--surface);transform:translateX(0);will-change:transform;transition:width .16s var(--ease-out),transform .34s cubic-bezier(.22,1,.36,1),background-color .18s var(--ease)}
+.tg i::after{content:"";display:block;flex:none;width:20px;height:20px;border-radius:999px;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.16);transform:translateX(0);will-change:transform;transition:transform .32s cubic-bezier(.3,1.35,.5,1),width .2s var(--ease),box-shadow .2s var(--ease),background-color .18s var(--ease)}
 .tg input:checked+i{background:var(--accent)}
 .tg input:checked+i::after{transform:translateX(16px);background:var(--accent-fg)}
 .tg:active:not(:has(input:checked)) i::after{width:27px}
@@ -183,7 +183,7 @@ select.sel{height:40px;padding:0 30px 0 12px;border:1px solid var(--line);border
 
 .seg,.ptabs,.acc-pick,.theme-pick{position:relative}
 .seg,.ptabs{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:4px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
-.glide-thumb{position:absolute;top:0;left:0;z-index:0;display:block;pointer-events:none;border-radius:9px;background:var(--surface);border:1px solid var(--line);transition:transform .44s cubic-bezier(.22,1,.36,1),width .44s cubic-bezier(.22,1,.36,1),height .44s cubic-bezier(.22,1,.36,1)}
+.glide-thumb{position:absolute;top:0;left:0;z-index:0;display:block;pointer-events:none;border-radius:9px;background:var(--surface);border:1px solid var(--line);transition:transform .36s cubic-bezier(.3,1.35,.5,1),width .3s cubic-bezier(.3,1.35,.5,1),height .3s cubic-bezier(.3,1.35,.5,1),border-radius .2s var(--ease)}
 .seg>button,.ptabs>button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 13px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font:600 13px/1 var(--ui);white-space:nowrap;transition:color .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease)}
 .seg>button:hover,.ptabs>button:hover{color:var(--text);background:var(--hover)}
 .seg>button[aria-pressed=true],.seg>button[aria-selected=true],.ptabs>button[aria-selected=true]{background:var(--surface);border-color:var(--line);color:var(--text)}
