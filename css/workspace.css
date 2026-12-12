@@ -816,9 +816,9 @@ html.sheet-on{overflow:hidden}
   .org-btn{padding-inline:6px;gap:5px}
   .org-btn .org-ava{width:25px;height:25px}
   .org-btn-copy b{font-size:12px}
-  .side-nav{right:8px;left:8px;gap:3px;padding:5px}
-  .side-nav a{min-height:51px;font-size:11px}
-  .side-nav a>.bx{width:31px;height:25px;font-size:19px}
+  .side-nav{gap:3px;padding:4px 0 0}
+  .side-nav a{min-height:35px;font-size:11px}
+  .side-nav a>.bx{width:auto;height:auto;font-size:16px}
 }
 
 .org-switch{position:relative;display:grid;gap:6px;min-width:0}
