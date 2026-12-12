@@ -646,8 +646,8 @@
     $('fSub').innerHTML = `<span class="st ${STATUS[st][1]}">${STATUS[st][0]}</span><span>${nf(qn)} ${plural(qn, 'вопрос', 'вопроса', 'вопросов')}</span>${f.settings?.quiz ? '<span class="tagx"><i class="bx bx-trophy"></i>Тест</span>' : ''}`;
     $('fOpen').href = formLink(f);
     $('fOpen').hidden = !f.slug;
-    $('fPreview').href = formLink(f) + '?preview=1';
-    $('fPreview').hidden = !f.slug;
+    $('fPreview').href = new URL(ROOT + 'f/?id=' + encodeURIComponent(f.id) + '&preview=1', location.href).href;
+    $('fPreview').hidden = !f.id;
     $('fCnt').textContent = f.response_count ? nf(f.response_count) : '';
     const sb2 = $('fStatus');
     sb2.hidden = !can('editor');
@@ -842,7 +842,7 @@
       <section class="t-sec">
         <div class="t-head"><h2>Участники</h2><p>${admin ? 'Приглашение появится у человека после входа с этой почтой.' : 'Люди, у которых есть доступ к формам организации.'}</p></div>
         <div class="t-body">
-          ${admin ? `<div class="inv-form"><input id="invMail" type="email" placeholder="login@yandex.ru" autocomplete="off" spellcheck="false"><div class="seg role-seg" id="invRole">${roles.map(r => `<button type="button" data-v="${r}" aria-pressed="${r === 'editor'}">${ROLE_NAME[r]}</button>`).join('')}</div><button class="btn solid" id="invGo" type="button">Пригласить</button></div>` : ''}
+          ${admin ? `<div class="inv-form"><input id="invMail" type="email" placeholder="name@example.com" autocomplete="off" spellcheck="false"><div class="seg role-seg" id="invRole">${roles.map(r => `<button type="button" data-v="${r}" aria-pressed="${r === 'editor'}">${ROLE_NAME[r]}</button>`).join('')}</div><button class="btn solid" id="invGo" type="button">Пригласить</button></div>` : ''}
           <div class="mlist">${rows}</div>
         </div>
       </section>
