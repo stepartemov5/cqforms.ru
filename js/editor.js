@@ -181,7 +181,6 @@ window.FormEditor = C => {
     const list = qs().map((q, i) => (i ? gap(i) : '') + card(q)).join('');
     el.innerHTML = `<div class="bd${side ? ' bd-side' : ''}">${side ? `<aside class="bd-rail">${outline()}</aside>` : ''}<div class="bd-main">
       ${f.response_count ? `<p class="ed-note"><i class="bx bx-info-circle"></i>Уже есть ответы (${C.nf(f.response_count)}): удалённый вопрос или вариант пропадёт и из сводки.</p>` : ''}
-      <header class="bd-head"><textarea class="qh-desc" data-h="description" rows="1" maxlength="4000" placeholder="Описание, если необходимо">${esc(f.description)}</textarea></header>
       ${qs().length ? `<div class="qlist" id="qList">${list}</div>` : '<div class="empty-q"><b>Вопросов пока нет</b><span>Первый вопрос добавляется ниже.</span></div>'}
       <section class="bd-add"><div class="bd-add-h"><b>Добавить вопрос</b><span>Новый вопрос появится в конце формы.</span></div><div class="type-grid">${chips(qs().length, true)}</div></section>
     </div></div>`;
@@ -264,7 +263,6 @@ window.FormEditor = C => {
   const onInput = e => {
     const t = e.target;
     if (t.matches('textarea')) autosize(t);
-    if (t.dataset.h) { S.form[t.dataset.h] = t.value; save(); C.head(); return; }
     const cardEl = t.closest('[data-q]'); if (!cardEl) return;
     const q = find(cardEl.dataset.q); if (!q) return;
     if (t.dataset.o) {

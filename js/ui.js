@@ -323,10 +323,10 @@
       fg: styles.getPropertyValue('--accent-fg').trim() || '#0e1013'
     };
   };
+  const landing = () => document.body?.classList.contains('landing-page');
+  const logoColors = () => landing() ? { bg: '#d0d1d4', fg: '#191a1e' } : accentColors();
   const paintLogo = () => {
-    const { bg, fg } = root.classList.contains('landing-page') || document.body.classList.contains('landing-page')
-      ? { bg: '#d0d1d4', fg: '#191a1e' }
-      : accentColors();
+    const { bg, fg } = logoColors();
     document.querySelectorAll('svg[data-cq-logo]').forEach(svg => {
       const rects = svg.querySelectorAll('rect');
       if (rects[0]) rects[0].setAttribute('fill', bg);
@@ -336,7 +336,7 @@
   };
   const paintFavicon = () => {
     if (!favicon) return;
-    const { bg, fg } = accentColors();
+    const { bg, fg } = logoColors();
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="44" height="44" rx="13" fill="${bg}"/><rect x="14" y="18" width="20" height="12" rx="4.5" stroke="${fg}"/><path d="M20.5 22V26" stroke="${fg}"/></svg>`;
     favicon.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
   };

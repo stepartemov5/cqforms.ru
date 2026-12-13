@@ -633,23 +633,32 @@
   };
   const syncTitleSize = () => {
     const titleField = $('fTitle');
-    const value = titleField.value || titleField.placeholder || '';
-    const style = getComputedStyle(titleField);
-    const canvas = syncTitleSize.canvas || (syncTitleSize.canvas = document.createElement('canvas'));
-    const context = canvas.getContext('2d');
-    context.font = style.font;
-    titleField.style.width = Math.ceil(context.measureText(value).width + 3) + 'px';
-    titleField.size = Math.max(1, value.length + 1);
+    const measure = syncTitleSize.measure || (syncTitleSize.measure = document.body.appendChild(Object.assign(document.createElement('span'), { className: 'f-title-measure' })));
+    measure.textContent = titleField.value || titleField.placeholder || '';
+    titleField.style.width = Math.ceil(measure.getBoundingClientRect().width + 4) + 'px';
+    titleField.style.height = 'auto';
+    titleField.style.height = titleField.scrollHeight + 'px';
   };
+  const syncDescSize = () => {
+    const field = $('fDescription');
+    if (!field || !field.offsetParent) return;
+    field.style.height = 'auto';
+    field.style.height = field.scrollHeight + 'px';
+  };
+  document.fonts?.ready.then(() => { if (S.form) { syncTitleSize(); syncDescSize(); } });
+  addEventListener('resize', () => { if (route === 'form') { syncTitleSize(); syncDescSize(); } }, { passive: true });
   const renderFormHead = () => {
     const f = S.form; if (!f) return;
     const st = statusOf(f);
     const titleField = $('fTitle');
     $('fContext').textContent = `${f.title || 'Без названия'} • ${org()?.name || 'Организация'}`;
     if (document.activeElement !== titleField) titleField.value = f.title || '';
+    titleField.readOnly = !can('editor');
     const descriptionField = $('fDescription');
     if (descriptionField && document.activeElement !== descriptionField) descriptionField.value = f.description || '';
+    if (descriptionField) descriptionField.readOnly = !can('editor');
     syncTitleSize();
+    requestAnimationFrame(syncDescSize);
     const qn = f.questions.filter(q => q.type !== 'section').length;
     $('fSub').innerHTML = `<span class="st ${STATUS[st][1]}">${STATUS[st][0]}</span><span>${nf(qn)} ${plural(qn, 'вопрос', 'вопроса', 'вопросов')}</span>${f.settings?.quiz ? '<span class="tagx"><i class="bx bx-trophy"></i>Тест</span>' : ''}`;
     $('fOpen').href = formLink(f);
@@ -680,6 +689,7 @@
   };
   $('fTitle').addEventListener('input', e => {
     if (!S.form) return;
+    if (/[\r\n]/.test(e.currentTarget.value)) e.currentTarget.value = e.currentTarget.value.replace(/[\r\n]+/g, ' ');
     syncTitleSize();
     S.form.title = e.currentTarget.value;
     $('fContext').textContent = `${S.form.title || 'Без названия'} • ${org()?.name || 'Организация'}`;
@@ -689,9 +699,8 @@
   $('fDescription').addEventListener('input', e => {
     if (!S.form) return;
     S.form.description = e.currentTarget.value;
+    syncDescSize();
     save();
-    const editorDescription = document.querySelector('#paneEdit .qh-desc');
-    if (editorDescription && document.activeElement !== editorDescription) editorDescription.value = e.currentTarget.value;
   });
   $('fTitle').addEventListener('keydown', e => {
     if (e.key !== 'Enter') return;
@@ -1192,9 +1201,9 @@
       });
       renderSwitcher();
       finishBoot();
-      if (route === 'forms') { document.title = 'Формы | cq forms'; renderForms(); }
-      if (route === 'team') { document.title = 'Команда | cq forms'; renderTeam(); }
-      if (route === 'profile') { document.title = 'Настройки | cq forms'; renderProfile(); }
+      if (route === 'forms') { document.title = 'Формы · forms'; renderForms(); }
+      if (route === 'team') { document.title = 'Команда · forms'; renderTeam(); }
+      if (route === 'profile') { document.title = 'Настройки · forms'; renderProfile(); }
       closeSheet();
       if (route === 'form') {
         document.querySelectorAll('#fTabs [data-t]').forEach(b => {
