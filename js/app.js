@@ -509,13 +509,13 @@
     const st = statusOf(f), [stl, stc] = STATUS[st];
     const qn = (f.questions || []).filter(q => q.type !== 'section').length;
     const href = can('editor') ? `#/form/${f.id}/edit` : `#/form/${f.id}/answers`;
-    return `<div class="frow" data-id="${f.id}">
-      <a class="fr-main" href="${href}"><span class="fr-ic"><i class="bx ${f.settings?.quiz ? 'bx-trophy' : 'bx-spreadsheet'}"></i></span><span class="fr-t"><b>${esc(f.title || 'Без названия')}</b><small>${nf(qn)} ${plural(qn, 'вопрос', 'вопроса', 'вопросов')}${f.settings?.quiz ? ' · Тест' : ''}</small></span></a>
-      <span class="fr-st"><span class="st ${stc}">${stl}</span></span>
-      <a class="fr-n" href="#/form/${f.id}/answers"><b>${nf(f.response_count)}</b><span>${plural(f.response_count, 'ответ', 'ответа', 'ответов')}</span></a>
-      <span class="fr-d">${esc(ago(f.updated_at))}</span>
-      ${can('editor') ? `<div class="fr-m"><a class="icon-sm" href="${esc(formLink(f))}" target="_blank" rel="noopener"><i class="bx bx-link-external"></i></a><button class="icon-sm" type="button" data-dup="${f.id}"><i class="bx bx-duplicate"></i></button><button class="icon-sm bad" type="button" data-del="${f.id}"><i class="bx bx-trash"></i></button></div>` : '<span></span>'}
-    </div>`;
+    return `<article class="frow fcard" data-id="${f.id}">
+      <a class="fc-link" href="${href}"></a>
+      <div class="fc-top"><span class="fr-ic"><i class="bx ${f.settings?.quiz ? 'bx-trophy' : 'bx-spreadsheet'}"></i></span><span class="st ${stc}">${stl}</span>
+        ${can('editor') ? `<div class="fr-m"><a class="icon-sm" href="${esc(formLink(f))}" target="_blank" rel="noopener"><i class="bx bx-link-external"></i></a><button class="icon-sm" type="button" data-dup="${f.id}"><i class="bx bx-duplicate"></i></button><button class="icon-sm bad" type="button" data-del="${f.id}"><i class="bx bx-trash"></i></button></div>` : ''}</div>
+      <div class="fr-t"><b>${esc(f.title || 'Без названия')}</b><small>${nf(qn)} ${plural(qn, 'вопрос', 'вопроса', 'вопросов')}${f.settings?.quiz ? ' · Тест' : ''}</small></div>
+      <div class="fc-foot"><a class="fr-n" href="#/form/${f.id}/answers"><b>${nf(f.response_count)}</b><span>${plural(f.response_count, 'ответ', 'ответа', 'ответов')}</span></a><span class="fr-d"><i class="bx bx-time-five"></i>${esc(ago(f.updated_at))}</span></div>
+    </article>`;
   };
   const query = () => $('fq').value.trim().toLowerCase();
   const filtered = () => S.forms.filter(f => (flt === 'all' || statusOf(f) === flt) && (!query() || (f.title || 'без названия').toLowerCase().includes(query())));
@@ -529,7 +529,7 @@
     $('statOpen').textContent = nf(open);
     $('statDraft').textContent = nf(drafts);
     $('statResponses').textContent = nf(responses);
-    $('formsOrg').textContent = '';
+    $('formsOrg').textContent = org()?.name || '';
     $('newBtn').hidden = !can('editor');
     $('tplSec').hidden = !can('editor');
     $('fTool').hidden = !S.forms.length;
@@ -542,7 +542,7 @@
     }
     const list = filtered();
     $('formList').innerHTML = list.length
-      ? `<div class="fr-head"><span>Название</span><span>Статус</span><span>Ответы</span><span>Изменена</span><span></span></div>${list.map(formRow).join('')}`
+      ? list.map(formRow).join('')
       : `<div class="flist-empty"><b>Ничего не нашлось</b>${query() ? '<span>Попробуйте изменить запрос или проверить написание.</span>' : ''}</div>`;
   };
   $('fFilter').onclick = e => { const b = e.target.closest('[data-flt]'); if (b) { flt = b.dataset.flt; renderForms(); } };

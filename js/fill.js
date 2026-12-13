@@ -39,6 +39,49 @@
     busy: ['bx-time', 'Слишком много ответов сразу', 'Через минуту отправка снова заработает.']
   };
 
+  const REASONS = [['fraud', 'Мошенничество или кража данных'], ['personal', 'Сбор лишних личных данных'], ['spam', 'Спам или реклама'], ['abuse', 'Оскорбления или запрещённый контент'], ['other', 'Другое']];
+  function setupReport() {
+    const btn = document.getElementById('reportBtn'), wrap = document.getElementById('report');
+    if (!btn || !wrap) return;
+    const key = 'forms:report:' + form.slug;
+    const inner = wrap.querySelector('.report-in');
+    const markSent = () => { btn.disabled = true; btn.querySelector('span').textContent = 'Жалоба отправлена'; };
+    const open = on => {
+      wrap.classList.toggle('open', on);
+      wrap.inert = !on;
+      btn.setAttribute('aria-expanded', String(on));
+      postHeight();
+      if (on) setTimeout(() => wrap.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 300);
+    };
+    inner.innerHTML = `<section class="card report-card"><div class="rp-h"><div><b>Жалоба на форму</b><p class="mut">Жалобу получит только администрация forms, автор формы о ней не узнает.</p></div><button class="icon-sm" type="button" data-rp-close><i class="bx bx-x"></i></button></div>
+      <div class="chs">${REASONS.map(([k, l]) => `<label class="ch"><input type="radio" name="rp" value="${k}"><i></i><span>${l}</span></label>`).join('')}</div>
+      <textarea class="fi" id="rpText" rows="2" maxlength="1000" placeholder="Подробности, если необходимо"></textarea>
+      <div class="rp-act"><button class="btn ghost" type="button" data-rp-close>Отмена</button><button class="btn solid" type="button" id="rpSend" disabled><span>Отправить жалобу</span></button></div></section>`;
+    btn.hidden = false;
+    if (store.get(key)) markSent();
+    btn.onclick = () => open(!wrap.classList.contains('open'));
+    inner.addEventListener('change', e => { if (e.target.name === 'rp') document.getElementById('rpSend').disabled = false; });
+    inner.addEventListener('input', e => { if (e.target.id === 'rpText') { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; postHeight(); } });
+    inner.addEventListener('click', async e => {
+      if (e.target.closest('[data-rp-close]')) return open(false);
+      const send = e.target.closest('#rpSend');
+      if (!send || send.disabled) return;
+      const reason = inner.querySelector('input[name="rp"]:checked')?.value;
+      if (!reason) return;
+      send.disabled = true; send.classList.add('loading');
+      const { error: err } = await sb.rpc('report_form', { p_slug: form.slug, p_reason: reason, p_details: document.getElementById('rpText').value.trim() || null });
+      send.disabled = false; send.classList.remove('loading');
+      if (err) {
+        console.error('[report]', err);
+        return toast(/busy/.test(err.message || '') ? 'Жалоб на эту форму сейчас слишком много, попробуйте позже.' : 'Жалоба не отправилась: нет связи с сервером.', 'bad');
+      }
+      store.set(key, '1');
+      markSent();
+      inner.innerHTML = '<section class="card report-card rp-done"><i class="bx bx-check-circle"></i><div><b>Жалоба отправлена</b><p class="mut">Спасибо, форму проверят.</p></div><button class="icon-sm" type="button" data-rp-close><i class="bx bx-x"></i></button></section>';
+      postHeight();
+    });
+  }
+
   if (!slug && !previewById) return card('bx-search', 'Форма не нашлась', 'В ссылке нет кода формы.');
 
   if (params.get('done')) {
@@ -65,6 +108,7 @@
   if (error || !form) return card(...ERR.not_found);
   const previewMode = params.has('preview') || form.reason === 'draft';
   const s = form.settings || {};
+  if (!previewMode && form.slug) setupReport();
   root.dataset.accent = s.accent || 'mono'; root.dataset.lockAccent = '1'; document.dispatchEvent(new Event('themechange'));
   document.title = `${form.title || 'Форма'} · forms`;
   const qs = form.questions || [];
