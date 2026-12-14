@@ -404,7 +404,7 @@ html.sheet-on{overflow:hidden}
 
 @media(max-width:860px){
   .app-shell{display:block}
-  .app-sidebar{position:sticky;top:0;z-index:210;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:0 10px;height:auto;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .app-sidebar{position:sticky;top:0;z-index:210;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:0 10px;height:auto;padding:16px 14px 10px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
   .sidebar-top,.sidebar-bottom,.org-switch{display:contents}
   .app-sidebar>.sidebar-top>.brand{grid-column:1;grid-row:1;min-height:38px;padding:0}
   .app-sidebar .brand-name{display:none}
